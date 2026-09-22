@@ -45,43 +45,43 @@ export function Sidebar() {
       heading: 'Menu Utama',
       items: [
         { title: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
-        { title: 'Onboarding Wizard', href: '/onboarding', icon: Compass, badge: 'Setup' },
-        { title: 'Cek Kesehatan Keuangan', href: '/kalkulator/health-check', icon: HeartPulse },
+        { title: 'Panduan Awal', href: '/onboarding', icon: Compass, badge: 'Setup' },
+        { title: 'Cek Keuangan', href: '/kalkulator/health-check', icon: HeartPulse },
       ],
     },
     {
       heading: 'Kalkulator Syariah',
       items: [
-        { title: 'Kalkulator Zakat', href: '/kalkulator/zakat', icon: Coins, badge: 'Wajib' },
-        { title: 'Dana Pensiun Syariah', href: '/kalkulator/dana-pensiun', icon: Hourglass },
-        { title: 'Investasi & Profil Risiko', href: '/kalkulator/investasi', icon: TrendingUp },
-        { title: 'Cicilan Murabahah', href: '/kalkulator/cicilan-syariah', icon: Scale },
-        { title: 'Waris Islam (Faraid)', href: '/kalkulator/waris-faraid', icon: Sparkles },
-        { title: 'Haji & Umrah', href: '/kalkulator/haji-umrah', icon: Plane },
+        { title: 'Hitung Zakat', href: '/kalkulator/zakat', icon: Coins, badge: 'Wajib' },
+        { title: 'Dana Pensiun', href: '/kalkulator/dana-pensiun', icon: Hourglass },
+        { title: 'Simulasi Investasi', href: '/kalkulator/investasi', icon: TrendingUp },
+        { title: 'Cicilan Syariah', href: '/kalkulator/cicilan-syariah', icon: Scale },
+        { title: 'Bagi Waris', href: '/kalkulator/waris-faraid', icon: Sparkles },
+        { title: 'Tabungan Haji', href: '/kalkulator/haji-umrah', icon: Plane },
       ],
     },
     {
       heading: 'Finansial Keluarga',
       items: [
-        { title: 'Arus Kas & Budgeting', href: '/kalkulator/arus-kas', icon: Wallet },
-        { title: 'Kekayaan Bersih', href: '/kalkulator/kekayaan', icon: Building2 },
+        { title: 'Arus Kas', href: '/kalkulator/arus-kas', icon: Wallet },
+        { title: 'Total Harta', href: '/kalkulator/kekayaan', icon: Building2 },
         { title: 'Dana Darurat', href: '/kalkulator/dana-darurat', icon: ShieldCheck },
-        { title: 'Dana Pendidikan Anak', href: '/kalkulator/dana-pendidikan', icon: GraduationCap },
-        { title: 'Kenaikan Inflasi', href: '/kalkulator/inflasi', icon: Percent },
+        { title: 'Dana Pendidikan', href: '/kalkulator/dana-pendidikan', icon: GraduationCap },
+        { title: 'Hitung Inflasi', href: '/kalkulator/inflasi', icon: Percent },
       ],
     },
     {
       heading: 'Laporan',
       items: [
         { title: 'Laporan Keuangan', href: '/laporan', icon: FileSpreadsheet },
-        { title: 'Riwayat Kalkulasi', href: '/riwayat', icon: History },
+        { title: 'Riwayat Hitungan', href: '/riwayat', icon: History },
       ],
     },
     {
       heading: 'Pengaturan',
       items: [
-        { title: 'Pengaturan Profil', href: '/pengaturan?tab=profil', icon: Users },
-        { title: 'Pengaturan Akun', href: '/pengaturan?tab=akun', icon: Settings },
+        { title: 'Profil Keluarga', href: '/pengaturan?tab=profil', icon: Users },
+        { title: 'Atur Akun', href: '/pengaturan?tab=akun', icon: Settings },
       ],
     },
   ];
