@@ -90,64 +90,62 @@ export function Sidebar() {
   const currentTab = searchParams.get('tab') || 'profil';
 
   return (
-    <aside className="hidden w-60 shrink-0 border-r border-gray-200 bg-white md:block">
-      <div className="flex h-full flex-col justify-between overflow-y-auto py-5 px-3">
-        <div className="space-y-6">
-          {sections.map((section, idx) => (
-            <div key={idx} className="space-y-0.5">
-              <h4 className="px-3 pb-1 text-[11px] font-semibold tracking-wider uppercase text-gray-400">
-                {section.heading}
-              </h4>
-              <nav className="space-y-px">
-                {section.items.map((item) => {
-                  let isActive = false;
-                  if (item.href.startsWith('/pengaturan')) {
-                    const isSettingsPath = pathname === '/pengaturan' || pathname === '/profil';
-                    if (item.href.includes('tab=akun')) {
-                      isActive = isSettingsPath && currentTab === 'akun';
-                    } else {
-                      isActive = isSettingsPath && currentTab === 'profil';
-                    }
+    <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-60 shrink-0 border-r border-gray-200 bg-white md:block">
+      <div className="flex h-full flex-col overflow-y-auto py-5 px-3 space-y-6">
+        {sections.map((section, idx) => (
+          <div key={idx} className="space-y-0.5">
+            <h4 className="px-3 pb-1 text-[11px] font-semibold tracking-wider uppercase text-gray-400">
+              {section.heading}
+            </h4>
+            <nav className="space-y-px">
+              {section.items.map((item) => {
+                let isActive = false;
+                if (item.href.startsWith('/pengaturan')) {
+                  const isSettingsPath = pathname === '/pengaturan' || pathname === '/profil';
+                  if (item.href.includes('tab=akun')) {
+                    isActive = isSettingsPath && currentTab === 'akun';
                   } else {
-                    isActive = pathname === item.href;
+                    isActive = isSettingsPath && currentTab === 'profil';
                   }
-                  const Icon = item.icon;
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className={`group flex items-center justify-between rounded-lg px-3 py-2 text-[13px] font-medium transition-colors ${
-                        isActive
-                          ? 'bg-emerald-50 text-emerald-900 font-semibold'
-                          : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
-                      }`}
-                    >
-                      <div className="flex items-center gap-2.5">
-                        <Icon
-                          className={`h-4 w-4 shrink-0 ${
-                            isActive ? 'text-emerald-700' : 'text-gray-400 group-hover:text-gray-600'
-                          }`}
-                        />
-                        <span>{item.title}</span>
-                      </div>
-                      {item.badge && (
-                        <span
-                          className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
-                            isActive
-                              ? 'bg-emerald-100 text-emerald-800'
-                              : 'bg-gray-100 text-gray-500'
-                          }`}
-                        >
-                          {item.badge}
-                        </span>
-                      )}
-                    </Link>
-                  );
-                })}
-              </nav>
-            </div>
-          ))}
-        </div>
+                } else {
+                  isActive = pathname === item.href;
+                }
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`group flex items-center justify-between rounded-lg px-3 py-2 text-[13px] font-medium transition-colors ${
+                      isActive
+                        ? 'bg-emerald-50 text-emerald-900 font-semibold'
+                        : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <Icon
+                        className={`h-4 w-4 shrink-0 ${
+                          isActive ? 'text-emerald-700' : 'text-gray-400 group-hover:text-gray-600'
+                        }`}
+                      />
+                      <span>{item.title}</span>
+                    </div>
+                    {item.badge && (
+                      <span
+                        className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
+                          isActive
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : 'bg-gray-100 text-gray-500'
+                        }`}
+                      >
+                        {item.badge}
+                      </span>
+                    )}
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
+        ))}
       </div>
     </aside>
   );
