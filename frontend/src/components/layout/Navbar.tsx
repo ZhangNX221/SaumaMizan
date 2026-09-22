@@ -105,9 +105,9 @@ export function Navbar() {
           title="Klik untuk menyesuaikan harga acuan emas nisab zakat"
         >
           <Coins className="h-3.5 w-3.5 text-amber-600" />
-          <span>Emas: <strong className="font-semibold text-gray-900 font-tabular">{formatRupiah(settings.goldPricePerGram)}/gr</strong></span>
+          <span>Emas: <strong className="font-semibold text-gray-900 font-tabular" suppressHydrationWarning>{formatRupiah(settings.goldPricePerGram)}/gr</strong></span>
           <span className="text-gray-400">•</span>
-          <span className="text-[12px] text-gray-500 font-tabular">Nisab: {formatRupiah(nisab85g)}</span>
+          <span className="text-[12px] text-gray-500 font-tabular" suppressHydrationWarning>Nisab: {formatRupiah(nisab85g)}</span>
         </button>
       </div>
 

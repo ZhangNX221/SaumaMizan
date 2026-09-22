@@ -17,6 +17,7 @@ import {
   ArrowUpRight,
   Building2,
   Sparkles,
+  Compass,
 } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
 import { useFamilyStore } from '@/lib/store/useFamilyStore';
@@ -29,6 +30,7 @@ export default function DashboardPage() {
     members,
     goals,
     settings,
+    hasCompletedOnboarding,
     getTotalMonthlyIncome,
     getTotalMonthlyExpense,
     getMonthlySurplus,
@@ -55,7 +57,7 @@ export default function DashboardPage() {
       emergencyFund,
       totalMonthlyDebtPayment: 4_500_000,
       monthlySavingsAndInvestments: Math.max(0, surplus),
-      totalInvestments: totalAssets - emergencyFund,
+      totalInvestments: Math.max(0, totalAssets - emergencyFund),
       totalZakatableAssets: zakatableAssets,
       hasPaidZakat: true,
       goldPricePerGram: settings.goldPricePerGram,
@@ -63,20 +65,21 @@ export default function DashboardPage() {
   }, [totalIncome, totalExpense, emergencyFund, totalAssets, surplus, zakatableAssets, settings.goldPricePerGram]);
 
   const quickCalculators = [
-    { title: 'Kalkulator Zakat', icon: Coins, href: '/kalkulator/zakat' },
-    { title: 'Dana Pensiun', icon: Hourglass, href: '/kalkulator/dana-pensiun' },
-    { title: 'Cicilan Murabahah', icon: Scale, href: '/kalkulator/cicilan-syariah' },
-    { title: 'Haji & Umrah', icon: Plane, href: '/kalkulator/haji-umrah' },
-    { title: 'Dana Darurat', icon: ShieldCheck, href: '/kalkulator/dana-darurat' },
-    { title: 'Pendidikan Anak', icon: GraduationCap, href: '/kalkulator/dana-pendidikan' },
-    { title: 'Waris (Faraid)', icon: Award, href: '/kalkulator/waris-faraid' },
-    { title: 'Dampak Inflasi', icon: Percent, href: '/kalkulator/inflasi' },
+    { title: 'Kalkulator Zakat', href: '/kalkulator/zakat', icon: Coins },
+    { title: 'Dana Pensiun', href: '/kalkulator/dana-pensiun', icon: Hourglass },
+    { title: 'Cicilan Syariah', href: '/kalkulator/cicilan-syariah', icon: Scale },
+    { title: 'Dana Darurat', href: '/kalkulator/dana-darurat', icon: ShieldCheck },
+    { title: 'Dana Pendidikan', href: '/kalkulator/dana-pendidikan', icon: GraduationCap },
+    { title: 'Simulasi Inflasi', href: '/kalkulator/inflasi', icon: Percent },
+    { title: 'Tabungan Haji', href: '/kalkulator/haji-umrah', icon: Plane },
+    { title: 'Financial Health', href: '/kalkulator/health-check', icon: HeartPulse },
   ];
 
   const getHealthColor = (score: number) => {
+    if (score >= 81) return { text: 'text-emerald-800', bg: 'bg-emerald-50', bar: 'bg-emerald-600' };
     if (score >= 61) return { text: 'text-emerald-800', bg: 'bg-emerald-50', bar: 'bg-emerald-600' };
     if (score >= 41) return { text: 'text-amber-800', bg: 'bg-amber-50', bar: 'bg-amber-500' };
-    return { text: 'text-rose-800', bg: 'bg-rose-50', bar: 'bg-rose-500' };
+    return { text: 'text-rose-800', bg: 'bg-rose-50', bar: 'bg-rose-600' };
   };
 
   const healthColors = getHealthColor(healthResult.totalScore);
@@ -99,12 +102,51 @@ export default function DashboardPage() {
             </p>
           </div>
 
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              href="/onboarding"
+              className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3.5 py-2 text-[13px] font-semibold text-gray-700 hover:bg-gray-50 hover:border-gray-300 transition-colors shadow-2xs"
+            >
+              <Compass className="h-4 w-4 text-emerald-600" />
+              <span>Panduan Awal</span>
+            </Link>
+
+            <Link
+              href="/kalkulator/health-check"
+              className="inline-flex items-center gap-2 rounded-lg bg-emerald-700 px-4 py-2 text-[13px] font-semibold text-white hover:bg-emerald-800 transition-colors shadow-2xs"
+            >
+              <HeartPulse className="h-4 w-4" />
+              <span>Audit Kesehatan Finansial</span>
+            </Link>
+          </div>
+        </div>
+
+        {/* ── Panduan Awal Banner Card ── */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-xl border border-emerald-100 bg-emerald-50/40 p-4 sm:p-5 shadow-2xs">
+          <div className="flex items-start gap-3.5">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
+              <Compass className="h-5 w-5" />
+            </div>
+            <div>
+              <h3 className="text-sm font-bold text-gray-900 flex items-center gap-2">
+                Panduan Awal Finansial Keluarga
+                {!hasCompletedOnboarding && (
+                  <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">
+                    Belum Setup
+                  </span>
+                )}
+              </h3>
+              <p className="mt-0.5 text-xs text-gray-600">
+                Langkah terpandu untuk mengatur profil keluarga, pos pemasukan & pengeluaran, serta target impian finansial Anda.
+              </p>
+            </div>
+          </div>
           <Link
-            href="/kalkulator/health-check"
-            className="inline-flex items-center gap-2 rounded-lg bg-emerald-700 px-4 py-2.5 text-[13px] font-semibold text-white hover:bg-emerald-800 transition-colors"
+            href="/onboarding"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-emerald-700 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-800 transition-colors shadow-xs"
           >
-            <HeartPulse className="h-4 w-4" />
-            Audit Kesehatan Finansial
+            <span>Buka Panduan Awal</span>
+            <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 

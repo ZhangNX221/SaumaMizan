@@ -11,7 +11,6 @@ import {
   X,
   Coins,
   Users,
-  Compass,
   Hourglass,
   TrendingUp,
   Scale,
@@ -49,8 +48,7 @@ export function MobileNav() {
     {
       heading: 'Menu Utama',
       items: [
-        { title: 'Dashboard', href: '/dashboard', icon: LayoutDashboard, desc: 'Ringkasan finansial keluarga' },
-        { title: 'Panduan Awal', href: '/onboarding', icon: Compass, badge: 'Setup', desc: 'Panduan setup data awal' },
+        { title: 'Beranda', href: '/dashboard', icon: LayoutDashboard, desc: 'Ringkasan finansial keluarga' },
         { title: 'Cek Keuangan', href: '/kalkulator/health-check', icon: HeartPulse, desc: 'Audit 5 rasio finansial' },
       ],
     },

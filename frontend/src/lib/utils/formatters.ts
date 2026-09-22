@@ -1,10 +1,8 @@
 export function formatRupiah(amount: number): string {
   if (isNaN(amount) || amount === null || amount === undefined) return 'Rp 0';
-  return new Intl.NumberFormat('id-ID', {
-    style: 'currency',
-    currency: 'IDR',
-    maximumFractionDigits: 0,
-  }).format(amount);
+  const rounded = Math.round(amount);
+  const formatted = Math.abs(rounded).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return rounded < 0 ? `-Rp ${formatted}` : `Rp ${formatted}`;
 }
 
 export function formatCompactRupiah(amount: number): string {

@@ -19,7 +19,6 @@ import {
   FileSpreadsheet,
   History,
   Sparkles,
-  Compass,
   Settings,
   Users,
 } from 'lucide-react';
@@ -44,8 +43,7 @@ export function Sidebar() {
     {
       heading: 'Menu Utama',
       items: [
-        { title: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
-        { title: 'Panduan Awal', href: '/onboarding', icon: Compass, badge: 'Setup' },
+        { title: 'Beranda', href: '/dashboard', icon: LayoutDashboard },
         { title: 'Cek Keuangan', href: '/kalkulator/health-check', icon: HeartPulse },
       ],
     },
