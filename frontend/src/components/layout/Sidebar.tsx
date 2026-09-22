@@ -148,16 +148,6 @@ export function Sidebar() {
             </div>
           ))}
         </div>
-
-        {/* Compliance footer */}
-        <div className="mt-6 px-3 py-3 text-center">
-          <p className="text-[11px] font-medium text-gray-400">
-            100% Prinsip Syariah
-          </p>
-          <p className="mt-0.5 text-[10px] text-gray-300">
-            Bebas Riba, Gharar & Maysir
-          </p>
-        </div>
       </div>
     </aside>
   );
