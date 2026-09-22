@@ -28,6 +28,7 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import { useFamilyStore } from '@/lib/store/useFamilyStore';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 export function MobileNav() {
   const pathname = usePathname();
@@ -232,6 +233,14 @@ export function MobileNav() {
                   </div>
                 </div>
               ))}
+            </div>
+
+            {/* Theme switcher */}
+            <div className="border-t border-gray-100 px-4 py-3">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs font-semibold text-gray-500">Mode Tampilan</span>
+              </div>
+              <ThemeToggle variant="segmented" />
             </div>
 
             {/* Footer */}

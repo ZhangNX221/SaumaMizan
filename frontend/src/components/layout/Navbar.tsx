@@ -14,6 +14,7 @@ import {
 import { useFamilyStore } from '@/lib/store/useFamilyStore';
 import { formatRupiah } from '@/lib/utils/formatters';
 import { Modal } from '@/components/ui/Modal';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 export function Navbar() {
   const { familyName, members, settings, updateSettings, resetToSampleData } = useFamilyStore();
@@ -72,6 +73,8 @@ export function Navbar() {
         >
           <RotateCcw className="h-4 w-4" />
         </button>
+
+        <ThemeToggle variant="compact" />
 
         <Link
           href="/pengaturan"

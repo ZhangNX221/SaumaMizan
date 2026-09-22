@@ -29,6 +29,9 @@ import {
   Mail,
   ShieldAlert,
   HelpCircle,
+  Sun,
+  Moon,
+  Laptop,
 } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
 import { useFamilyStore } from '@/lib/store/useFamilyStore';
@@ -826,6 +829,107 @@ function PengaturanContent() {
                   <CheckCircle2 className="h-4 w-4 text-emerald-700" /> Parameter Tersimpan!
                 </span>
               )}
+            </div>
+
+            {/* Theme Selector */}
+            <div className="space-y-3 pb-5 border-b border-gray-100">
+              <div>
+                <label className="block text-xs font-bold text-gray-900">
+                  Tema Tampilan Aplikasi
+                </label>
+                <p className="text-[11px] text-gray-500 mt-0.5">
+                  Pilih gaya visual yang paling nyaman untuk mata Anda saat mengelola keuangan keluarga.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {/* Mode Terang */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTheme('light');
+                    updateSettings({ theme: 'light' });
+                  }}
+                  className={`flex items-start gap-3 rounded-xl border p-3.5 text-left transition-all ${
+                    (settings.theme || 'light') === 'light'
+                      ? 'border-emerald-600 bg-emerald-50/50 ring-1 ring-emerald-600 dark:border-emerald-500'
+                      : 'border-gray-200 bg-white hover:border-gray-300'
+                  }`}
+                >
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-600">
+                    <Sun className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="font-bold text-gray-900 text-sm">Mode Terang</span>
+                      {(settings.theme || 'light') === 'light' && (
+                        <span className="rounded bg-emerald-600 px-1.5 py-0.5 text-[9px] font-bold text-white">Aktif</span>
+                      )}
+                    </div>
+                    <p className="mt-0.5 text-[11px] text-gray-500 leading-snug">
+                      Cerah, bersih, dan kontras tajam untuk penggunaan siang hari.
+                    </p>
+                  </div>
+                </button>
+
+                {/* Mode Gelap */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTheme('dark');
+                    updateSettings({ theme: 'dark' });
+                  }}
+                  className={`flex items-start gap-3 rounded-xl border p-3.5 text-left transition-all ${
+                    settings.theme === 'dark'
+                      ? 'border-emerald-600 bg-emerald-50/50 ring-1 ring-emerald-600'
+                      : 'border-gray-200 bg-white hover:border-gray-300'
+                  }`}
+                >
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-100 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400">
+                    <Moon className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="font-bold text-gray-900 text-sm">Mode Gelap</span>
+                      {settings.theme === 'dark' && (
+                        <span className="rounded bg-emerald-600 px-1.5 py-0.5 text-[9px] font-bold text-white">Aktif</span>
+                      )}
+                    </div>
+                    <p className="mt-0.5 text-[11px] text-gray-500 leading-snug">
+                      Nuansa obsidian & slate yang teduh, nyaman di mata saat minim cahaya.
+                    </p>
+                  </div>
+                </button>
+
+                {/* Ikuti Sistem */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTheme('system');
+                    updateSettings({ theme: 'system' });
+                  }}
+                  className={`flex items-start gap-3 rounded-xl border p-3.5 text-left transition-all ${
+                    settings.theme === 'system'
+                      ? 'border-emerald-600 bg-emerald-50/50 ring-1 ring-emerald-600'
+                      : 'border-gray-200 bg-white hover:border-gray-300'
+                  }`}
+                >
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
+                    <Laptop className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="font-bold text-gray-900 text-sm">Ikuti Sistem</span>
+                      {settings.theme === 'system' && (
+                        <span className="rounded bg-emerald-600 px-1.5 py-0.5 text-[9px] font-bold text-white">Aktif</span>
+                      )}
+                    </div>
+                    <p className="mt-0.5 text-[11px] text-gray-500 leading-snug">
+                      Otomatis berganti terang/gelap mengikuti setelan sistem perangkat Anda.
+                    </p>
+                  </div>
+                </button>
+              </div>
             </div>
 
             <form onSubmit={handleSavePreferences} className="space-y-4 text-xs font-semibold text-gray-700">
