@@ -63,18 +63,18 @@ export default function EmergencyFundPage() {
           </Link>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl flex items-center gap-2">
+              <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl flex items-center gap-2">
                 <ShieldCheck className="h-7 w-7 text-blue-600" />
                 Kalkulator Dana Darurat Keluarga
               </h1>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-gray-500">
                 Hitung batas aman cadangan likuiditas keluarga sebelum memulai investasi berisiko tinggi.
               </p>
             </div>
 
             <button
               onClick={handleSave}
-              className="flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow hover:bg-emerald-700 transition self-start sm:self-auto"
+              className="flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white shadow hover:bg-emerald-800 transition self-start sm:self-auto"
             >
               <Save className="h-3.5 w-3.5" />
               <span>{saveSuccess ? 'Tersimpan!' : 'Simpan Target'}</span>
@@ -84,26 +84,26 @@ export default function EmergencyFundPage() {
 
         {/* Highlight Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-slate-500">Kebutuhan Cadangan Ideal</span>
-            <p className="mt-1 text-3xl font-black text-slate-900">{result.recommendedMonths} Bulan</p>
-            <span className="text-[10px] text-slate-400 mt-1 block">
+          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+            <span className="text-[11px] font-semibold text-gray-500">Kebutuhan Cadangan Ideal</span>
+            <p className="mt-1 text-3xl font-black text-gray-900">{result.recommendedMonths} Bulan</p>
+            <span className="text-[10px] text-gray-400 mt-1 block">
               Berdasarkan status keluarga & tanggungan
             </span>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-slate-500">Nominal Target Ideal</span>
+          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+            <span className="text-[11px] font-semibold text-gray-500">Nominal Target Ideal</span>
             <p className="mt-1 text-3xl font-black text-emerald-700">{formatRupiah(result.idealFundNeeded)}</p>
-            <span className="text-[10px] text-slate-400 mt-1 block">
+            <span className="text-[10px] text-gray-400 mt-1 block">
               {result.recommendedMonths} x {formatRupiah(monthlyExpense)}/bln
             </span>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-slate-500">Kesiapan Saat Ini</span>
+          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+            <span className="text-[11px] font-semibold text-gray-500">Kesiapan Saat Ini</span>
             <p className="mt-1 text-3xl font-black text-blue-700">{result.fundedPercentage}%</p>
-            <span className="text-[10px] text-slate-400 mt-1 block">
+            <span className="text-[10px] text-gray-400 mt-1 block">
               Status: {result.statusLabel}
             </span>
           </div>
@@ -111,12 +111,12 @@ export default function EmergencyFundPage() {
 
         {/* Input & Form */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm lg:col-span-6 space-y-5">
-            <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-3">
+          <div className="rounded-xl border border-gray-200 bg-white p-6 sm:p-8 shadow-sm lg:col-span-6 space-y-5">
+            <h3 className="text-sm font-bold text-gray-900 border-b border-gray-100 pb-3">
               Profil Risiko & Beban Tanggungan
             </h3>
 
-            <div className="space-y-4 text-xs font-semibold text-slate-700">
+            <div className="space-y-4 text-xs font-semibold text-gray-700">
               <div>
                 <label className="block mb-1">Pengeluaran Rutin Keluarga / Bulan (Rp)</label>
                 <input
@@ -124,7 +124,7 @@ export default function EmergencyFundPage() {
                   step="500000"
                   value={monthlyExpense}
                   onChange={(e) => setMonthlyExpense(parseFloat(e.target.value) || 0)}
-                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600"
+                  className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
                 />
               </div>
 
@@ -137,7 +137,7 @@ export default function EmergencyFundPage() {
                     className={`rounded-xl border p-2.5 text-center transition ${
                       maritalStatus === 'SINGLE'
                         ? 'border-emerald-600 bg-emerald-50 text-emerald-900 font-bold'
-                        : 'border-slate-200 text-slate-600'
+                        : 'border-gray-200 text-gray-600'
                     }`}
                   >
                     Lajang (Single)
@@ -148,7 +148,7 @@ export default function EmergencyFundPage() {
                     className={`rounded-xl border p-2.5 text-center transition ${
                       maritalStatus === 'MARRIED'
                         ? 'border-emerald-600 bg-emerald-50 text-emerald-900 font-bold'
-                        : 'border-slate-200 text-slate-600'
+                        : 'border-gray-200 text-gray-600'
                     }`}
                   >
                     Menikah
@@ -182,7 +182,7 @@ export default function EmergencyFundPage() {
                     className={`rounded-xl border p-2.5 text-center transition ${
                       incomeStability === 'STABLE'
                         ? 'border-emerald-600 bg-emerald-50 text-emerald-900 font-bold'
-                        : 'border-slate-200 text-slate-600'
+                        : 'border-gray-200 text-gray-600'
                     }`}
                   >
                     Gaji Tetap (Karyawan)
@@ -193,7 +193,7 @@ export default function EmergencyFundPage() {
                     className={`rounded-xl border p-2.5 text-center transition ${
                       incomeStability === 'FREELANCE_BUSINESS'
                         ? 'border-emerald-600 bg-emerald-50 text-emerald-900 font-bold'
-                        : 'border-slate-200 text-slate-600'
+                        : 'border-gray-200 text-gray-600'
                     }`}
                   >
                     Bisnis / Freelance
@@ -208,7 +208,7 @@ export default function EmergencyFundPage() {
                   step="1000000"
                   value={currentFund}
                   onChange={(e) => setCurrentFund(parseFloat(e.target.value) || 0)}
-                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600"
+                  className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
                 />
               </div>
             </div>
@@ -216,22 +216,22 @@ export default function EmergencyFundPage() {
 
           {/* Allocation & Advice */}
           <div className="space-y-6 lg:col-span-6">
-            <div className="rounded-3xl border border-emerald-100 bg-white p-6 shadow-sm space-y-4">
-              <h3 className="text-sm font-bold text-slate-900">
+            <div className="rounded-xl border border-emerald-100 bg-white p-6 shadow-sm space-y-4">
+              <h3 className="text-sm font-bold text-gray-900">
                 Rekomendasi Penempatan Dana Darurat Syariah
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-gray-500">
                 Hindari menaruh seluruh dana darurat dalam satu tempat. Bagi ke dalam 3 kantong likuiditas:
               </p>
 
               <div className="space-y-3">
                 {result.recommendedAllocations.map((alloc, idx) => (
-                  <div key={idx} className="rounded-2xl border border-slate-100 bg-slate-50/60 p-4 space-y-1">
+                  <div key={idx} className="rounded-2xl border border-gray-100 bg-gray-50/60 p-4 space-y-1">
                     <div className="flex justify-between items-center text-xs">
-                      <span className="font-bold text-slate-900">{alloc.instrument}</span>
+                      <span className="font-bold text-gray-900">{alloc.instrument}</span>
                       <span className="font-extrabold text-emerald-700">{alloc.percentage}% ({formatCompactRupiah(alloc.amount)})</span>
                     </div>
-                    <p className="text-[11px] text-slate-600">{alloc.reason}</p>
+                    <p className="text-[11px] text-gray-600">{alloc.reason}</p>
                   </div>
                 ))}
               </div>

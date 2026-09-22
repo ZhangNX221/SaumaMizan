@@ -104,18 +104,18 @@ export default function EducationFundPage() {
           </Link>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl flex items-center gap-2">
+              <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl flex items-center gap-2">
                 <GraduationCap className="h-7 w-7 text-rose-600" />
                 Dana Pendidikan Anak Multi-Jenjang
               </h1>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-gray-500">
                 Hitung proyeksi biaya uang pangkal & SPP sekolah dengan faktor inflasi pendidikan tinggi (8-12%).
               </p>
             </div>
 
             <button
               onClick={handleSave}
-              className="flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow hover:bg-emerald-700 transition self-start sm:self-auto"
+              className="flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white shadow hover:bg-emerald-800 transition self-start sm:self-auto"
             >
               <Save className="h-3.5 w-3.5" />
               <span>{saveSuccess ? 'Tersimpan!' : 'Simpan Rencana'}</span>
@@ -125,9 +125,9 @@ export default function EducationFundPage() {
 
         {/* 2 Big Overview Highlights */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-slate-500">Total Biaya Masa Depan Seluruh Anak</span>
-            <p className="mt-1 text-2xl sm:text-3xl font-black text-slate-900">
+          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+            <span className="text-[11px] font-semibold text-gray-500">Total Biaya Masa Depan Seluruh Anak</span>
+            <p className="mt-1 text-2xl sm:text-3xl font-black text-gray-900">
               {formatCompactRupiah(result.totalFutureCostAllChildren)}
             </p>
             <span className="text-[10px] text-rose-600 mt-1 block font-semibold">
@@ -149,10 +149,10 @@ export default function EducationFundPage() {
         {/* Child Plan Cards */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold text-slate-900">Daftar Rencana Jenjang Pendidikan</h3>
+            <h3 className="text-sm font-bold text-gray-900">Daftar Rencana Jenjang Pendidikan</h3>
             <button
               onClick={handleAddPlan}
-              className="flex items-center gap-1 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700"
+              className="flex items-center gap-1 rounded-xl bg-emerald-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-800"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Tambah Target Jenjang</span>
@@ -163,8 +163,8 @@ export default function EducationFundPage() {
             {plans.map((p, index) => {
               const itemResult = result.items[index];
               return (
-                <div key={p.id} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
-                  <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div key={p.id} className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm space-y-4">
+                  <div className="flex items-center justify-between border-b border-gray-100 pb-3">
                     <div className="flex items-center gap-3">
                       <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-rose-100 font-bold text-xs text-rose-700">
                         {index + 1}
@@ -173,26 +173,26 @@ export default function EducationFundPage() {
                         type="text"
                         value={p.childName}
                         onChange={(e) => handleUpdatePlan(p.id, 'childName', e.target.value)}
-                        className="font-bold text-sm text-slate-900 border-b border-transparent hover:border-slate-300 focus:border-emerald-600 px-1 py-0.5 focus:outline-none"
+                        className="font-bold text-sm text-gray-900 border-b border-transparent hover:border-gray-300 focus:border-emerald-600 px-1 py-0.5 focus:outline-none"
                       />
                     </div>
                     {plans.length > 1 && (
                       <button
                         onClick={() => handleRemovePlan(p.id)}
-                        className="text-slate-400 hover:text-rose-600"
+                        className="text-gray-400 hover:text-rose-600"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
                     )}
                   </div>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-semibold text-slate-700">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-semibold text-gray-700">
                     <div>
                       <label className="block mb-1">Jenjang Target</label>
                       <select
                         value={p.targetLevel}
                         onChange={(e) => handleUpdatePlan(p.id, 'targetLevel', e.target.value)}
-                        className="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs text-slate-900 focus:border-emerald-600"
+                        className="w-full rounded-xl border border-gray-300 px-3 py-1.5 text-xs text-gray-900 focus:border-emerald-600"
                       >
                         <option value="TK">TK (Taman Kanak-kanak)</option>
                         <option value="SD">SD (Sekolah Dasar)</option>
@@ -210,7 +210,7 @@ export default function EducationFundPage() {
                         max="20"
                         value={p.currentAge}
                         onChange={(e) => handleUpdatePlan(p.id, 'currentAge', parseInt(e.target.value) || 0)}
-                        className="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs text-slate-900 focus:border-emerald-600"
+                        className="w-full rounded-xl border border-gray-300 px-3 py-1.5 text-xs text-gray-900 focus:border-emerald-600"
                       />
                     </div>
 
@@ -222,7 +222,7 @@ export default function EducationFundPage() {
                         max="25"
                         value={p.targetAge}
                         onChange={(e) => handleUpdatePlan(p.id, 'targetAge', parseInt(e.target.value) || 0)}
-                        className="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs text-slate-900 focus:border-emerald-600"
+                        className="w-full rounded-xl border border-gray-300 px-3 py-1.5 text-xs text-gray-900 focus:border-emerald-600"
                       />
                     </div>
 
@@ -233,7 +233,7 @@ export default function EducationFundPage() {
                         step="1000000"
                         value={p.currentSavings}
                         onChange={(e) => handleUpdatePlan(p.id, 'currentSavings', parseFloat(e.target.value) || 0)}
-                        className="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs text-slate-900 focus:border-emerald-600"
+                        className="w-full rounded-xl border border-gray-300 px-3 py-1.5 text-xs text-gray-900 focus:border-emerald-600"
                       />
                     </div>
 
@@ -244,20 +244,20 @@ export default function EducationFundPage() {
                         step="1000000"
                         value={p.costToday}
                         onChange={(e) => handleUpdatePlan(p.id, 'costToday', parseFloat(e.target.value) || 0)}
-                        className="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs text-slate-900 focus:border-emerald-600"
+                        className="w-full rounded-xl border border-gray-300 px-3 py-1.5 text-xs text-gray-900 focus:border-emerald-600"
                       />
                     </div>
                   </div>
 
                   {/* Calculated summary for this child */}
                   {itemResult && (
-                    <div className="rounded-2xl bg-slate-50 p-4 text-xs border border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="rounded-2xl bg-gray-50 p-4 text-xs border border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div>
-                        <span className="text-slate-500">
-                          Sisa Waktu: <strong className="text-slate-800">{itemResult.yearsRemaining} Tahun</strong>
+                        <span className="text-gray-500">
+                          Sisa Waktu: <strong className="text-gray-800">{itemResult.yearsRemaining} Tahun</strong>
                         </span>
                         <span className="mx-2">•</span>
-                        <span className="text-slate-500">
+                        <span className="text-gray-500">
                           Biaya Saat Masuk (FV): <strong className="text-rose-600">{formatRupiah(itemResult.futureCost)}</strong>
                         </span>
                       </div>

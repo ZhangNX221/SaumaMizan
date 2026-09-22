@@ -60,18 +60,18 @@ export default function ShariaInstallmentPage() {
           </Link>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl flex items-center gap-2">
+              <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl flex items-center gap-2">
                 <Scale className="h-7 w-7 text-emerald-600" />
                 Simulasi Cicilan Syariah (Murabahah)
               </h1>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-gray-500">
                 Skema jual beli syariah berkeadilan dengan kepastian angsuran tetap hingga lunas tanpa denda rente.
               </p>
             </div>
 
             <button
               onClick={handleSave}
-              className="flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow hover:bg-emerald-700 transition self-start sm:self-auto"
+              className="flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white shadow hover:bg-emerald-800 transition self-start sm:self-auto"
             >
               <Save className="h-3.5 w-3.5" />
               <span>{saveSuccess ? 'Tersimpan!' : 'Simpan Simulasi'}</span>
@@ -89,22 +89,22 @@ export default function ShariaInstallmentPage() {
             </span>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-slate-500">Uang Muka (DP)</span>
-            <p className="mt-1 text-2xl font-black text-slate-900">{formatRupiah(result.downPaymentAmount)}</p>
-            <span className="text-[10px] text-slate-400 mt-1 block">{downPaymentPercent}% dari harga objek</span>
+          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+            <span className="text-[11px] font-semibold text-gray-500">Uang Muka (DP)</span>
+            <p className="mt-1 text-2xl font-black text-gray-900">{formatRupiah(result.downPaymentAmount)}</p>
+            <span className="text-[10px] text-gray-400 mt-1 block">{downPaymentPercent}% dari harga objek</span>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-slate-500">Pokok Pembiayaan</span>
-            <p className="mt-1 text-2xl font-black text-slate-900">{formatRupiah(result.principalFinancing)}</p>
-            <span className="text-[10px] text-slate-400 mt-1 block">Dana ditalangi bank syariah</span>
+          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+            <span className="text-[11px] font-semibold text-gray-500">Pokok Pembiayaan</span>
+            <p className="mt-1 text-2xl font-black text-gray-900">{formatRupiah(result.principalFinancing)}</p>
+            <span className="text-[10px] text-gray-400 mt-1 block">Dana ditalangi bank syariah</span>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-slate-500">Total Harga Jual Akad</span>
+          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+            <span className="text-[11px] font-semibold text-gray-500">Total Harga Jual Akad</span>
             <p className="mt-1 text-2xl font-black text-teal-800">{formatRupiah(result.totalSellingPrice)}</p>
-            <span className="text-[10px] text-slate-400 mt-1 block">Pokok + Margin Transparan</span>
+            <span className="text-[10px] text-gray-400 mt-1 block">Pokok + Margin Transparan</span>
           </div>
         </div>
 
@@ -112,12 +112,12 @@ export default function ShariaInstallmentPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           
           {/* Controls */}
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm lg:col-span-6 space-y-5">
-            <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-3">
+          <div className="rounded-xl border border-gray-200 bg-white p-6 sm:p-8 shadow-sm lg:col-span-6 space-y-5">
+            <h3 className="text-sm font-bold text-gray-900 border-b border-gray-100 pb-3">
               Parameter Pembiayaan
             </h3>
 
-            <div className="space-y-4 text-xs font-semibold text-slate-700">
+            <div className="space-y-4 text-xs font-semibold text-gray-700">
               <div>
                 <label className="block mb-1">Harga Objek Properti / Kendaraan (Rp)</label>
                 <input
@@ -125,7 +125,7 @@ export default function ShariaInstallmentPage() {
                   step="10000000"
                   value={propertyPrice}
                   onChange={(e) => setPropertyPrice(parseFloat(e.target.value) || 0)}
-                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600"
+                  className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
                 />
               </div>
 
@@ -164,7 +164,7 @@ export default function ShariaInstallmentPage() {
               <div>
                 <div className="flex justify-between mb-1">
                   <span>Jangka Waktu Tenor:</span>
-                  <span className="font-bold text-slate-900">{tenorYears} Tahun ({tenorYears * 12} Bulan)</span>
+                  <span className="font-bold text-gray-900">{tenorYears} Tahun ({tenorYears * 12} Bulan)</span>
                 </div>
                 <input
                   type="range"
@@ -180,12 +180,12 @@ export default function ShariaInstallmentPage() {
 
           {/* Fiqh & Explanation */}
           <div className="space-y-6 lg:col-span-6">
-            <div className="rounded-3xl border border-emerald-100 bg-white p-6 shadow-sm space-y-4">
-              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <div className="rounded-xl border border-emerald-100 bg-white p-6 shadow-sm space-y-4">
+              <h3 className="text-sm font-bold text-gray-900 flex items-center gap-2">
                 <Sparkles className="h-4 w-4 text-emerald-600" />
                 Prinsip Syariah Akad Murabahah
               </h3>
-              <div className="space-y-2 text-xs text-slate-600 leading-relaxed">
+              <div className="space-y-2 text-xs text-gray-600 leading-relaxed">
                 <p>
                   <strong>Akad Murabahah</strong> adalah akad jual beli barang dengan menyatakan harga perolehan dan keuntungan (margin) yang disepakati oleh bank syariah dan nasabah di awal perjanjian.
                 </p>
@@ -199,21 +199,21 @@ export default function ShariaInstallmentPage() {
             </div>
 
             {/* Amortization Table */}
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm space-y-3">
-              <h3 className="text-sm font-bold text-slate-900">Perjalanan Saldo Angsuran</h3>
+            <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm space-y-3">
+              <h3 className="text-sm font-bold text-gray-900">Perjalanan Saldo Angsuran</h3>
               <div className="max-h-48 overflow-y-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="sticky top-0 bg-white border-b border-slate-200 text-slate-500">
+                  <thead className="sticky top-0 bg-white border-b border-gray-200 text-gray-500">
                     <tr>
                       <th className="pb-1.5 font-semibold">Tahun ke-</th>
                       <th className="pb-1.5 font-semibold">Total Terbayar</th>
                       <th className="pb-1.5 font-semibold">Sisa Pelunasan</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 text-slate-800">
+                  <tbody className="divide-y divide-slate-100 text-gray-800">
                     {result.amortizationPreview.map((row) => (
                       <tr key={row.year}>
-                        <td className="py-2 font-bold text-slate-600">Thn {row.year}</td>
+                        <td className="py-2 font-bold text-gray-600">Thn {row.year}</td>
                         <td className="text-emerald-700">{formatRupiah(row.cumulativePayment)}</td>
                         <td className="font-semibold">{formatRupiah(row.remainingPrincipal)}</td>
                       </tr>

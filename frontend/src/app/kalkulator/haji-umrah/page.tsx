@@ -62,18 +62,18 @@ export default function HajjUmrahPage() {
           </Link>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl flex items-center gap-2">
+              <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl flex items-center gap-2">
                 <Plane className="h-7 w-7 text-emerald-600" />
                 Perencanaan Tabungan Haji & Umrah
               </h1>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-gray-500">
                 Hitung target setoran bulanan untuk memenuhi panggilan ke Baitullah bersama keluarga tercinta.
               </p>
             </div>
 
             <button
               onClick={handleSave}
-              className="flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow hover:bg-emerald-700 transition self-start sm:self-auto"
+              className="flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white shadow hover:bg-emerald-800 transition self-start sm:self-auto"
             >
               <Save className="h-3.5 w-3.5" />
               <span>{saveSuccess ? 'Tersimpan!' : 'Simpan Target'}</span>
@@ -83,21 +83,21 @@ export default function HajjUmrahPage() {
 
         {/* 3 Summary Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-slate-500">Estimasi Biaya Masa Depan</span>
-            <p className="mt-1 text-2xl font-black text-slate-900">{formatCompactRupiah(result.futureTotalCost)}</p>
-            <span className="text-[10px] text-slate-400 mt-1 block">
+          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+            <span className="text-[11px] font-semibold text-gray-500">Estimasi Biaya Masa Depan</span>
+            <p className="mt-1 text-2xl font-black text-gray-900">{formatCompactRupiah(result.futureTotalCost)}</p>
+            <span className="text-[10px] text-gray-400 mt-1 block">
               Untuk {pilgrimCount} orang jamaah dalam {targetYears} tahun
             </span>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-slate-500">Estimasi Antrean Porsi</span>
+          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+            <span className="text-[11px] font-semibold text-gray-500">Estimasi Antrean Porsi</span>
             <p className="mt-1 text-2xl font-black text-amber-600 flex items-center gap-1.5">
               <Clock className="h-5 w-5" />
               <span>{result.estimatedWaitingQueueYears > 0 ? `~${result.estimatedWaitingQueueYears} Tahun` : 'Langsung Berangkat'}</span>
             </p>
-            <span className="text-[10px] text-slate-400 mt-1 block">Setelah pendaftaran setoran awal</span>
+            <span className="text-[10px] text-gray-400 mt-1 block">Setelah pendaftaran setoran awal</span>
           </div>
 
           <div className="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-teal-50/50 p-5 shadow-sm">
@@ -110,8 +110,8 @@ export default function HajjUmrahPage() {
         </div>
 
         {/* Controls Form */}
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
-          <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-3">
+        <div className="rounded-xl border border-gray-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
+          <h3 className="text-sm font-bold text-gray-900 border-b border-gray-100 pb-3">
             Pilihan Program & Kemampuan Finansial
           </h3>
 
@@ -122,11 +122,11 @@ export default function HajjUmrahPage() {
               className={`rounded-2xl border p-4 text-left transition ${
                 type === 'HAJJ_REGULAR'
                   ? 'border-emerald-600 bg-emerald-50 text-emerald-900 font-bold ring-2 ring-emerald-600/20'
-                  : 'border-slate-200 text-slate-600'
+                  : 'border-gray-200 text-gray-600'
               }`}
             >
               <p className="text-xs font-bold">Haji Reguler Kemenag</p>
-              <p className="text-[10px] text-slate-500 mt-1">Biaya terjangkau (~Rp 56jt/org), antrean panjang</p>
+              <p className="text-[10px] text-gray-500 mt-1">Biaya terjangkau (~Rp 56jt/org), antrean panjang</p>
             </button>
 
             <button
@@ -135,11 +135,11 @@ export default function HajjUmrahPage() {
               className={`rounded-2xl border p-4 text-left transition ${
                 type === 'HAJJ_PLUS'
                   ? 'border-emerald-600 bg-emerald-50 text-emerald-900 font-bold ring-2 ring-emerald-600/20'
-                  : 'border-slate-200 text-slate-600'
+                  : 'border-gray-200 text-gray-600'
               }`}
             >
               <p className="text-xs font-bold">Haji Khusus / Plus</p>
-              <p className="text-[10px] text-slate-500 mt-1">Fasilitas hotel dekat, antrean ~5-7 tahun</p>
+              <p className="text-[10px] text-gray-500 mt-1">Fasilitas hotel dekat, antrean ~5-7 tahun</p>
             </button>
 
             <button
@@ -148,15 +148,15 @@ export default function HajjUmrahPage() {
               className={`rounded-2xl border p-4 text-left transition ${
                 type === 'UMRAH'
                   ? 'border-emerald-600 bg-emerald-50 text-emerald-900 font-bold ring-2 ring-emerald-600/20'
-                  : 'border-slate-200 text-slate-600'
+                  : 'border-gray-200 text-gray-600'
               }`}
             >
               <p className="text-xs font-bold">Ibadah Umrah</p>
-              <p className="text-[10px] text-slate-500 mt-1">Berangkat sewaktu-waktu tanpa antrean kuota</p>
+              <p className="text-[10px] text-gray-500 mt-1">Berangkat sewaktu-waktu tanpa antrean kuota</p>
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-xs font-semibold text-slate-700">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-xs font-semibold text-gray-700">
             <div>
               <label className="block mb-1">Jumlah Jamaah (Orang)</label>
               <input
@@ -165,7 +165,7 @@ export default function HajjUmrahPage() {
                 max="10"
                 value={pilgrimCount}
                 onChange={(e) => setPilgrimCount(parseInt(e.target.value) || 1)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600"
+                className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
               />
             </div>
 
@@ -191,7 +191,7 @@ export default function HajjUmrahPage() {
                 step="5000000"
                 value={currentSavings}
                 onChange={(e) => setCurrentSavings(parseFloat(e.target.value) || 0)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600"
+                className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
               />
             </div>
 

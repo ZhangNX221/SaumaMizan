@@ -190,5 +190,47 @@ npm run start
 
 ---
 
+## 📋 Changelog
+
+### v0.1.1 — Design System Overhaul
+> Eliminasi "AI slop" dan penerapan standar desain profesional.
+
+**Design System:**
+- Overhaul `globals.css`: refined CSS custom properties, custom range slider styling, proper `:focus-visible` rings, tabular numerics utility
+- Unified color palette: migrated from `slate-*` to `gray-*` for warmer, less sterile tone
+- Removed generic utility classes: `glass-panel`, `card-hover`, `emerald-gradient`, `gold-gradient`
+
+**Layout & Typography:**
+- Slimmer Navbar (h-14), icon-only action buttons, cleaner gold price indicator
+- Sidebar width reduced (w-60), lighter section headings, subtle active states (no heavy shadows)
+- Mobile bottom nav with minimal active states, cleaner drawer animation (CSS keyframe, not animate-in)
+- Heading hierarchy: removed all kicker/eyebrow labels above headings (craft-floor violation)
+
+**Landing Page:**
+- Removed gradient text from hero heading — emphasis via weight/size only
+- Removed section numbers (01/02/03) — no informational sequence
+- Feature grid redesigned: border-grid layout replacing uniform colored-icon cards
+- Key numbers displayed flat (not in card boxes)
+
+**Dashboard:**
+- Health score card: added meaningful progress bar, removed hero-metric icon-box pattern
+- Calculator quick-access: horizontal icon+text layout instead of centered card grid
+- Cards use `rounded-xl` instead of `rounded-3xl`
+- All financial numbers use `font-tabular` for aligned digits
+
+**Settings & Modals:**
+- Simplified settings header: plain heading without icon-in-gradient-box
+- Tab bar styling cleaned up
+- Modal: cleaner backdrop (`black/40`), `rounded-xl`, consistent tokens
+
+### v0.1.0 — Initial Release
+- Full-featured Islamic Family Financial Calculator with 15+ modules
+- Zakat, Faraid, Murabahah, Pension, Health Check, and more
+- Zustand state management with localStorage persistence
+- Responsive design with desktop sidebar + mobile bottom navigation
+
+---
+
 ## 📄 Lisensi & Hak Cipta
 Dikelola oleh **SaumaDev** © 2026. Seluruh hak cipta dilindungi undang-undang.
+

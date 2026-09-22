@@ -100,11 +100,11 @@ export default function ZakatCalculatorPage() {
           </Link>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl flex items-center gap-2">
+              <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl flex items-center gap-2">
                 <Coins className="h-7 w-7 text-amber-500" />
                 Kalkulator Zakat Syariah
               </h1>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-gray-500">
                 Hitung kewajiban zakat mal, zakat profesi, dan zakat fitrah sesuai ketentuan syariat Islam.
               </p>
             </div>
@@ -125,13 +125,13 @@ export default function ZakatCalculatorPage() {
         </div>
 
         {/* Tab Selection */}
-        <div className="flex rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm max-w-md">
+        <div className="flex rounded-2xl border border-gray-200 bg-white p-1.5 shadow-sm max-w-md">
           <button
             onClick={() => setActiveTab('MAL')}
             className={`flex-1 rounded-xl py-2 text-xs font-bold transition-all ${
               activeTab === 'MAL'
-                ? 'bg-emerald-600 text-white shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-emerald-700 text-white shadow-sm'
+                : 'text-gray-600 hover:text-gray-900'
             }`}
           >
             Zakat Mal (Harta)
@@ -140,8 +140,8 @@ export default function ZakatCalculatorPage() {
             onClick={() => setActiveTab('PROFESI')}
             className={`flex-1 rounded-xl py-2 text-xs font-bold transition-all ${
               activeTab === 'PROFESI'
-                ? 'bg-emerald-600 text-white shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-emerald-700 text-white shadow-sm'
+                : 'text-gray-600 hover:text-gray-900'
             }`}
           >
             Zakat Profesi
@@ -150,8 +150,8 @@ export default function ZakatCalculatorPage() {
             onClick={() => setActiveTab('FITRAH')}
             className={`flex-1 rounded-xl py-2 text-xs font-bold transition-all ${
               activeTab === 'FITRAH'
-                ? 'bg-emerald-600 text-white shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-emerald-700 text-white shadow-sm'
+                : 'text-gray-600 hover:text-gray-900'
             }`}
           >
             Zakat Fitrah
@@ -163,13 +163,13 @@ export default function ZakatCalculatorPage() {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             
             {/* Input Form Column */}
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm lg:col-span-7 space-y-5">
+            <div className="rounded-xl border border-gray-200 bg-white p-6 sm:p-8 shadow-sm lg:col-span-7 space-y-5">
               <div>
-                <h3 className="text-sm font-bold text-slate-900">Input Harta Simpanan (Haul 1 Tahun)</h3>
-                <p className="text-xs text-slate-500">Harta yang telah dimiliki dan mengendap selama 1 tahun hijriah.</p>
+                <h3 className="text-sm font-bold text-gray-900">Input Harta Simpanan (Haul 1 Tahun)</h3>
+                <p className="text-xs text-gray-500">Harta yang telah dimiliki dan mengendap selama 1 tahun hijriah.</p>
               </div>
 
-              <div className="space-y-4 text-xs font-semibold text-slate-700">
+              <div className="space-y-4 text-xs font-semibold text-gray-700">
                 <div>
                   <div className="flex justify-between mb-1">
                     <span>Emas Logam Mulia (Gram):</span>
@@ -180,7 +180,7 @@ export default function ZakatCalculatorPage() {
                     min="0"
                     value={goldGrams}
                     onChange={(e) => setGoldGrams(parseFloat(e.target.value) || 0)}
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
+                    className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
                   />
                 </div>
 
@@ -192,7 +192,7 @@ export default function ZakatCalculatorPage() {
                     step="1000000"
                     value={cashAndSavings}
                     onChange={(e) => setCashAndSavings(parseFloat(e.target.value) || 0)}
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
+                    className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
                   />
                 </div>
 
@@ -204,7 +204,7 @@ export default function ZakatCalculatorPage() {
                     step="1000000"
                     value={deposits}
                     onChange={(e) => setDeposits(parseFloat(e.target.value) || 0)}
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
+                    className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
                   />
                 </div>
 
@@ -216,7 +216,7 @@ export default function ZakatCalculatorPage() {
                     step="1000000"
                     value={stocksAndFunds}
                     onChange={(e) => setStocksAndFunds(parseFloat(e.target.value) || 0)}
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
+                    className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
                   />
                 </div>
 
@@ -228,11 +228,11 @@ export default function ZakatCalculatorPage() {
                     step="1000000"
                     value={receivables}
                     onChange={(e) => setReceivables(parseFloat(e.target.value) || 0)}
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
+                    className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
                   />
                 </div>
 
-                <div className="border-t border-slate-100 pt-4">
+                <div className="border-t border-gray-100 pt-4">
                   <label className="block mb-1 text-rose-700">Hutang Jatuh Tempo (Pengurang Harta)</label>
                   <input
                     type="number"
@@ -240,7 +240,7 @@ export default function ZakatCalculatorPage() {
                     step="500000"
                     value={dueDebts}
                     onChange={(e) => setDueDebts(parseFloat(e.target.value) || 0)}
-                    className="w-full rounded-xl border border-rose-200 bg-rose-50/40 px-3.5 py-2 text-sm text-slate-900 focus:border-rose-600 focus:ring-2 focus:ring-rose-600/20"
+                    className="w-full rounded-xl border border-rose-200 bg-rose-50/40 px-3.5 py-2 text-sm text-gray-900 focus:border-rose-600 focus:ring-2 focus:ring-rose-600/20"
                   />
                 </div>
               </div>
@@ -248,39 +248,39 @@ export default function ZakatCalculatorPage() {
 
             {/* Result Column */}
             <div className="space-y-6 lg:col-span-5">
-              <div className="rounded-3xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-teal-50/50 to-white p-6 shadow-sm space-y-5">
+              <div className="rounded-xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-teal-50/50 to-white p-6 shadow-sm space-y-5">
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800">
                     Hasil Kalkulasi Zakat Mal
                   </span>
                   <div className="mt-2 flex items-center justify-between">
-                    <span className="text-xs text-slate-600">Status Kewajiban:</span>
+                    <span className="text-xs text-gray-600">Status Kewajiban:</span>
                     {malResult.isAboveNisab ? (
                       <span className="inline-flex items-center gap-1 font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full text-xs">
                         <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> Wajib Zakat
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 font-bold text-slate-600 bg-slate-200 px-2.5 py-1 rounded-full text-xs">
-                        <AlertCircle className="h-3.5 w-3.5 text-slate-500" /> Belum Wajib
+                      <span className="inline-flex items-center gap-1 font-bold text-gray-600 bg-slate-200 px-2.5 py-1 rounded-full text-xs">
+                        <AlertCircle className="h-3.5 w-3.5 text-gray-500" /> Belum Wajib
                       </span>
                     )}
                   </div>
                 </div>
 
                 <div className="space-y-2 border-y border-emerald-200/60 py-4 text-xs">
-                  <div className="flex justify-between text-slate-600">
+                  <div className="flex justify-between text-gray-600">
                     <span>Total Harta Kotor:</span>
-                    <span className="font-semibold text-slate-900">{formatRupiah(malResult.grossZakatableAssets)}</span>
+                    <span className="font-semibold text-gray-900">{formatRupiah(malResult.grossZakatableAssets)}</span>
                   </div>
                   <div className="flex justify-between text-rose-600">
                     <span>Hutang Pengurang:</span>
                     <span className="font-semibold">-{formatRupiah(malResult.totalDeductions)}</span>
                   </div>
-                  <div className="flex justify-between font-bold text-slate-900 pt-1">
+                  <div className="flex justify-between font-bold text-gray-900 pt-1">
                     <span>Harta Bersih Wajib Zakat:</span>
                     <span>{formatRupiah(malResult.netZakatableAssets)}</span>
                   </div>
-                  <div className="flex justify-between text-slate-500 text-[11px]">
+                  <div className="flex justify-between text-gray-500 text-[11px]">
                     <span>Batas Nisab 85g Emas:</span>
                     <span>{formatRupiah(malResult.nisabAmount)}</span>
                   </div>
@@ -288,7 +288,7 @@ export default function ZakatCalculatorPage() {
 
                 {/* Big Highlight Zakat Amount */}
                 <div className="rounded-2xl bg-white p-4 border border-emerald-100 text-center shadow-sm">
-                  <p className="text-[11px] font-semibold text-slate-500">Zakat yang Wajib Ditunaikan (2,5%):</p>
+                  <p className="text-[11px] font-semibold text-gray-500">Zakat yang Wajib Ditunaikan (2,5%):</p>
                   <p className="mt-1 text-3xl font-black text-emerald-700">
                     {formatRupiah(malResult.zakatAmount)}
                   </p>
@@ -302,7 +302,7 @@ export default function ZakatCalculatorPage() {
                 <div className="flex gap-2 pt-2">
                   <button
                     onClick={handleSaveMal}
-                    className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-emerald-600 py-2.5 text-xs font-bold text-white shadow hover:bg-emerald-700 transition"
+                    className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-emerald-700 py-2.5 text-xs font-bold text-white shadow hover:bg-emerald-800 transition"
                   >
                     <Save className="h-3.5 w-3.5" />
                     <span>{saveSuccess ? 'Tersimpan!' : 'Simpan Perhitungan'}</span>
@@ -311,8 +311,8 @@ export default function ZakatCalculatorPage() {
               </div>
 
               {/* Fiqh Guidance Note */}
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 text-xs text-slate-600 space-y-2">
-                <div className="flex items-center gap-2 font-bold text-slate-900">
+              <div className="rounded-2xl border border-gray-200 bg-white p-5 text-xs text-gray-600 space-y-2">
+                <div className="flex items-center gap-2 font-bold text-gray-900">
                   <Info className="h-4 w-4 text-emerald-600" />
                   <span>Ketentuan Syariah Zakat Mal</span>
                 </div>
@@ -328,13 +328,13 @@ export default function ZakatCalculatorPage() {
         {/* TAB 2: ZAKAT PROFESI */}
         {activeTab === 'PROFESI' && (
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm lg:col-span-7 space-y-5">
+            <div className="rounded-xl border border-gray-200 bg-white p-6 sm:p-8 shadow-sm lg:col-span-7 space-y-5">
               <div>
-                <h3 className="text-sm font-bold text-slate-900">Penghasilan Rutin per Bulan</h3>
-                <p className="text-xs text-slate-500">Zakat penghasilan dikeluarkan saat menerima gaji bulanan.</p>
+                <h3 className="text-sm font-bold text-gray-900">Penghasilan Rutin per Bulan</h3>
+                <p className="text-xs text-gray-500">Zakat penghasilan dikeluarkan saat menerima gaji bulanan.</p>
               </div>
 
-              <div className="space-y-4 text-xs font-semibold text-slate-700">
+              <div className="space-y-4 text-xs font-semibold text-gray-700">
                 <div>
                   <label className="block mb-1">Gaji Pokok / Penghasilan Bulanan (Rp)</label>
                   <input
@@ -343,7 +343,7 @@ export default function ZakatCalculatorPage() {
                     step="500000"
                     value={monthlySalary}
                     onChange={(e) => setMonthlySalary(parseFloat(e.target.value) || 0)}
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
+                    className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
                   />
                 </div>
 
@@ -355,7 +355,7 @@ export default function ZakatCalculatorPage() {
                     step="500000"
                     value={otherMonthlyIncome}
                     onChange={(e) => setOtherMonthlyIncome(parseFloat(e.target.value) || 0)}
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
+                    className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
                   />
                 </div>
 
@@ -368,11 +368,11 @@ export default function ZakatCalculatorPage() {
                       className={`rounded-xl border p-2.5 text-left text-xs font-semibold transition ${
                         approach === 'GROSS'
                           ? 'border-emerald-600 bg-emerald-50 text-emerald-900 ring-2 ring-emerald-600/20'
-                          : 'border-slate-200 text-slate-600'
+                          : 'border-gray-200 text-gray-600'
                       }`}
                     >
                       <p className="font-bold">Pendapatan Bruto</p>
-                      <p className="text-[10px] text-slate-500 mt-0.5">2,5% dari total pemasukan kotor</p>
+                      <p className="text-[10px] text-gray-500 mt-0.5">2,5% dari total pemasukan kotor</p>
                     </button>
 
                     <button
@@ -381,11 +381,11 @@ export default function ZakatCalculatorPage() {
                       className={`rounded-xl border p-2.5 text-left text-xs font-semibold transition ${
                         approach === 'NETT'
                           ? 'border-emerald-600 bg-emerald-50 text-emerald-900 ring-2 ring-emerald-600/20'
-                          : 'border-slate-200 text-slate-600'
+                          : 'border-gray-200 text-gray-600'
                       }`}
                     >
                       <p className="font-bold">Pendapatan Neto</p>
-                      <p className="text-[10px] text-slate-500 mt-0.5">Setelah dikurangi kebutuhan pokok</p>
+                      <p className="text-[10px] text-gray-500 mt-0.5">Setelah dikurangi kebutuhan pokok</p>
                     </button>
                   </div>
                 </div>
@@ -399,7 +399,7 @@ export default function ZakatCalculatorPage() {
                       step="500000"
                       value={monthlyNeeds}
                       onChange={(e) => setMonthlyNeeds(parseFloat(e.target.value) || 0)}
-                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
+                      className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
                     />
                   </div>
                 )}
@@ -407,22 +407,22 @@ export default function ZakatCalculatorPage() {
             </div>
 
             <div className="space-y-6 lg:col-span-5">
-              <div className="rounded-3xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white p-6 shadow-sm space-y-4">
+              <div className="rounded-xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white p-6 shadow-sm space-y-4">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800">
                   Hasil Zakat Profesi
                 </span>
 
                 <div className="space-y-2 border-y border-emerald-100 py-3 text-xs">
                   <div className="flex justify-between">
-                    <span className="text-slate-600">Total Pemasukan Bulanan:</span>
-                    <span className="font-bold text-slate-900">{formatRupiah(profesiResult.monthlyGross)}</span>
+                    <span className="text-gray-600">Total Pemasukan Bulanan:</span>
+                    <span className="font-bold text-gray-900">{formatRupiah(profesiResult.monthlyGross)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-600">Nisab Bulanan:</span>
-                    <span className="font-bold text-slate-900">{formatRupiah(profesiResult.monthlyNisab)}</span>
+                    <span className="text-gray-600">Nisab Bulanan:</span>
+                    <span className="font-bold text-gray-900">{formatRupiah(profesiResult.monthlyNisab)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-600">Status:</span>
+                    <span className="text-gray-600">Status:</span>
                     <span className="font-bold text-emerald-700">
                       {profesiResult.isAboveNisab ? 'Wajib Zakat' : 'Belum Mencapai Nisab'}
                     </span>
@@ -430,11 +430,11 @@ export default function ZakatCalculatorPage() {
                 </div>
 
                 <div className="rounded-2xl bg-white p-4 border border-emerald-100 text-center shadow-sm">
-                  <p className="text-[11px] font-semibold text-slate-500">Zakat Profesi Tiap Bulan:</p>
+                  <p className="text-[11px] font-semibold text-gray-500">Zakat Profesi Tiap Bulan:</p>
                   <p className="mt-1 text-3xl font-black text-emerald-700">
                     {formatRupiah(profesiResult.zakatAmount)}
                   </p>
-                  <p className="mt-1 text-[11px] text-slate-400">
+                  <p className="mt-1 text-[11px] text-gray-400">
                     Estimasi Setahun: {formatRupiah(profesiResult.annualizedZakat)}
                   </p>
                 </div>
@@ -446,13 +446,13 @@ export default function ZakatCalculatorPage() {
         {/* TAB 3: ZAKAT FITRAH */}
         {activeTab === 'FITRAH' && (
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm lg:col-span-7 space-y-5">
+            <div className="rounded-xl border border-gray-200 bg-white p-6 sm:p-8 shadow-sm lg:col-span-7 space-y-5">
               <div>
-                <h3 className="text-sm font-bold text-slate-900">Zakat Fitrah Jiwa Keluarga</h3>
-                <p className="text-xs text-slate-500">Kewajiban per jiwa yang ditunaikan menjelang Idul Fitri.</p>
+                <h3 className="text-sm font-bold text-gray-900">Zakat Fitrah Jiwa Keluarga</h3>
+                <p className="text-xs text-gray-500">Kewajiban per jiwa yang ditunaikan menjelang Idul Fitri.</p>
               </div>
 
-              <div className="space-y-4 text-xs font-semibold text-slate-700">
+              <div className="space-y-4 text-xs font-semibold text-gray-700">
                 <div>
                   <label className="block mb-1">Jumlah Jiwa yang Ditanggung</label>
                   <input
@@ -460,7 +460,7 @@ export default function ZakatCalculatorPage() {
                     min="1"
                     value={fitrahPersons}
                     onChange={(e) => setFitrahPersons(parseInt(e.target.value, 10) || 1)}
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
+                    className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
                   />
                 </div>
 
@@ -472,32 +472,32 @@ export default function ZakatCalculatorPage() {
                     step="1000"
                     value={ricePricePerKg}
                     onChange={(e) => setRicePricePerKg(parseFloat(e.target.value) || 18000)}
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
+                    className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
                   />
-                  <p className="mt-1 text-[11px] text-slate-400">Standar BAZNAS: 2.5 kg atau 3.5 liter beras per jiwa.</p>
+                  <p className="mt-1 text-[11px] text-gray-400">Standar BAZNAS: 2.5 kg atau 3.5 liter beras per jiwa.</p>
                 </div>
               </div>
             </div>
 
             <div className="space-y-6 lg:col-span-5">
-              <div className="rounded-3xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white p-6 shadow-sm space-y-4">
+              <div className="rounded-xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white p-6 shadow-sm space-y-4">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800">
                   Hasil Zakat Fitrah
                 </span>
 
                 <div className="space-y-2 border-y border-emerald-100 py-3 text-xs">
                   <div className="flex justify-between">
-                    <span className="text-slate-600">Total Tanggungan:</span>
-                    <span className="font-bold text-slate-900">{fitrahResult.totalPersons} Orang</span>
+                    <span className="text-gray-600">Total Tanggungan:</span>
+                    <span className="font-bold text-gray-900">{fitrahResult.totalPersons} Orang</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-600">Kebutuhan Beras:</span>
-                    <span className="font-bold text-slate-900">{fitrahResult.totalKgRice} Kg</span>
+                    <span className="text-gray-600">Kebutuhan Beras:</span>
+                    <span className="font-bold text-gray-900">{fitrahResult.totalKgRice} Kg</span>
                   </div>
                 </div>
 
                 <div className="rounded-2xl bg-white p-4 border border-emerald-100 text-center shadow-sm">
-                  <p className="text-[11px] font-semibold text-slate-500">Jika Dikonversi ke Uang Tunai:</p>
+                  <p className="text-[11px] font-semibold text-gray-500">Jika Dikonversi ke Uang Tunai:</p>
                   <p className="mt-1 text-3xl font-black text-emerald-700">
                     {formatRupiah(fitrahResult.totalCashEquivalent)}
                   </p>

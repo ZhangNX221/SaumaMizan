@@ -257,13 +257,10 @@ function PengaturanContent() {
         </Link>
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl flex items-center gap-2.5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-700/20">
-                <Settings className="h-5 w-5" />
-              </span>
-              Pengaturan Sistem
+            <h1 className="text-xl font-bold tracking-tight text-gray-900 sm:text-2xl">
+              Pengaturan
             </h1>
-            <p className="mt-1.5 text-xs sm:text-sm text-slate-500">
+            <p className="mt-1.5 text-xs sm:text-sm text-gray-500">
               Kelola identitas keluarga, susunan tanggungan, keamanan akun, dan preferensi syariah Anda.
             </p>
           </div>
@@ -271,23 +268,23 @@ function PengaturanContent() {
       </div>
 
       {/* Main Tab Bar Navigation */}
-      <div className="flex rounded-2xl bg-slate-200/80 p-1.5 shadow-inner">
+      <div className="flex rounded-xl bg-gray-200 p-1.5 shadow-inner">
         <button
           type="button"
           onClick={() => handleTabChange('profil')}
-          className={`flex flex-1 items-center justify-center gap-2.5 rounded-xl py-3 text-xs sm:text-sm font-bold transition-all ${
+          className={`flex flex-1 items-center justify-center gap-2.5 rounded-lg py-3 text-xs sm:text-sm font-bold transition-all ${
             activeTab === 'profil'
-              ? 'bg-white text-emerald-900 shadow-md shadow-slate-200/60'
-              : 'text-slate-600 hover:text-slate-900'
+              ? 'bg-white text-emerald-900 shadow-sm'
+              : 'text-gray-600 hover:text-gray-900'
           }`}
         >
-          <Users className={`h-4 w-4 ${activeTab === 'profil' ? 'text-emerald-600' : 'text-slate-500'}`} />
+          <Users className={`h-4 w-4 ${activeTab === 'profil' ? 'text-emerald-700' : 'text-gray-500'}`} />
           <span>Pengaturan Profil</span>
           <span
             className={`hidden sm:inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold ${
               activeTab === 'profil'
                 ? 'bg-emerald-100 text-emerald-800'
-                : 'bg-slate-300/60 text-slate-600'
+                : 'bg-gray-300 text-gray-600'
             }`}
           >
             {members.length} Anggota
@@ -297,19 +294,19 @@ function PengaturanContent() {
         <button
           type="button"
           onClick={() => handleTabChange('akun')}
-          className={`flex flex-1 items-center justify-center gap-2.5 rounded-xl py-3 text-xs sm:text-sm font-bold transition-all ${
+          className={`flex flex-1 items-center justify-center gap-2.5 rounded-lg py-3 text-xs sm:text-sm font-bold transition-all ${
             activeTab === 'akun'
-              ? 'bg-white text-emerald-900 shadow-md shadow-slate-200/60'
-              : 'text-slate-600 hover:text-slate-900'
+              ? 'bg-white text-emerald-900 shadow-sm'
+              : 'text-gray-600 hover:text-gray-900'
           }`}
         >
-          <ShieldCheck className={`h-4 w-4 ${activeTab === 'akun' ? 'text-emerald-600' : 'text-slate-500'}`} />
+          <ShieldCheck className={`h-4 w-4 ${activeTab === 'akun' ? 'text-emerald-700' : 'text-gray-500'}`} />
           <span>Pengaturan Akun</span>
           <span
             className={`hidden sm:inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold ${
               activeTab === 'akun'
                 ? 'bg-emerald-100 text-emerald-800'
-                : 'bg-slate-300/60 text-slate-600'
+                : 'bg-gray-300 text-gray-600'
             }`}
           >
             Keamanan & Data
@@ -324,25 +321,25 @@ function PengaturanContent() {
         <div className="space-y-8 animate-in fade-in duration-200">
           
           {/* Card 1: Identitas Keluarga */}
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+          <div className="rounded-lg border border-gray-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="flex items-center justify-between border-b border-gray-100 pb-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
                   <Building className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-slate-900">Identitas Keluarga</h3>
-                  <p className="text-xs text-slate-500">Nama entitas keluarga dan domisili tempat tinggal.</p>
+                  <h3 className="text-base font-bold text-gray-900">Identitas Keluarga</h3>
+                  <p className="text-xs text-gray-500">Nama entitas keluarga dan domisili tempat tinggal.</p>
                 </div>
               </div>
               {profileSaved && (
-                <span className="text-xs font-bold text-emerald-600 flex items-center gap-1.5 bg-emerald-50 px-3 py-1.5 rounded-lg">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" /> Profil Tersimpan!
+                <span className="text-xs font-bold text-emerald-700 flex items-center gap-1.5 bg-emerald-50 px-3 py-1.5 rounded-lg">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-700" /> Profil Tersimpan!
                 </span>
               )}
             </div>
 
-            <form onSubmit={handleSaveProfile} className="space-y-4 text-xs font-semibold text-slate-700">
+            <form onSubmit={handleSaveProfile} className="space-y-4 text-xs font-semibold text-gray-700">
               <div>
                 <label className="block mb-1.5">Nama Keluarga / Kepala Keluarga</label>
                 <input
@@ -351,7 +348,7 @@ function PengaturanContent() {
                   value={editName}
                   onChange={(e) => setEditName(e.target.value)}
                   placeholder="Contoh: Keluarga Ahmad & Fatimah"
-                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                  className="w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
                 />
               </div>
 
@@ -364,7 +361,7 @@ function PengaturanContent() {
                     value={editCity}
                     onChange={(e) => setEditCity(e.target.value)}
                     placeholder="Contoh: Jakarta Selatan"
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                    className="w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
                   />
                 </div>
 
@@ -376,7 +373,7 @@ function PengaturanContent() {
                     value={editProvince}
                     onChange={(e) => setEditProvince(e.target.value)}
                     placeholder="Contoh: DKI Jakarta"
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                    className="w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
                   />
                 </div>
               </div>
@@ -384,7 +381,7 @@ function PengaturanContent() {
               <div className="pt-3 flex justify-end">
                 <button
                   type="submit"
-                  className="rounded-xl bg-emerald-600 px-6 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-emerald-700 transition"
+                  className="rounded-lg bg-emerald-700 px-6 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-emerald-800 transition"
                 >
                   Simpan Perubahan Profil
                 </button>
@@ -393,21 +390,21 @@ function PengaturanContent() {
           </div>
 
           {/* Card 2: Daftar Anggota Keluarga & Tanggungan */}
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-4">
+          <div className="rounded-lg border border-gray-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-gray-100 pb-4">
               <div>
-                <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                  <Users className="h-5 w-5 text-emerald-600" />
+                <h3 className="text-base font-bold text-gray-900 flex items-center gap-2">
+                  <Users className="h-5 w-5 text-emerald-700" />
                   Daftar Anggota Keluarga ({members.length})
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-gray-500 mt-0.5">
                   Mempengaruhi kalkulasi zakat fitrah, faraid waris, dan proyeksi dana pendidikan anak.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowAddMember(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700 shadow-sm transition"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-800 shadow-sm transition"
               >
                 <Plus className="h-4 w-4" />
                 <span>Tambah Anggota</span>
@@ -432,26 +429,26 @@ function PengaturanContent() {
                 return (
                   <div
                     key={m.id}
-                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 transition hover:bg-slate-50"
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-gray-200/80 bg-gray-50/70 p-4 transition hover:bg-gray-50"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 font-bold text-white text-sm">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-700 font-bold text-white text-sm">
                         {m.name.charAt(0) || 'A'}
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
-                          <p className="font-bold text-slate-900 text-sm">{m.name}</p>
+                          <p className="font-bold text-gray-900 text-sm">{m.name}</p>
                           {getRoleBadge(m.relationship)}
                         </div>
-                        <p className="text-xs text-slate-500 mt-0.5">
+                        <p className="text-xs text-gray-500 mt-0.5">
                           {m.occupation || 'Tanggungan'} • Kewajiban Zakat Fitrah: Wajib
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between sm:justify-end gap-4 border-t sm:border-0 pt-2 sm:pt-0 border-slate-200">
+                    <div className="flex items-center justify-between sm:justify-end gap-4 border-t sm:border-0 pt-2 sm:pt-0 border-gray-200">
                       <div className="text-left sm:text-right">
-                        <span className="block text-[10px] uppercase font-bold text-slate-400">Penghasilan</span>
+                        <span className="block text-[10px] uppercase font-bold text-gray-400">Penghasilan</span>
                         <span className="text-xs font-bold text-emerald-700">
                           {m.monthlyIncome > 0 ? formatRupiah(m.monthlyIncome) + '/bln' : 'Rp 0 (Tanggungan)'}
                         </span>
@@ -460,7 +457,7 @@ function PengaturanContent() {
                         <button
                           type="button"
                           onClick={() => removeMember(m.id)}
-                          className="rounded-lg p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition"
+                          className="rounded-lg p-2 text-gray-400 hover:bg-rose-50 hover:text-rose-600 transition"
                           title="Hapus Anggota"
                         >
                           <Trash2 className="h-4 w-4" />
@@ -474,7 +471,7 @@ function PengaturanContent() {
           </div>
 
           {/* Card 3: Ringkasan Status Syariah Rumah Tangga */}
-          <div className="rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50/80 via-teal-50/40 to-white p-6 sm:p-8 shadow-sm">
+          <div className="rounded-lg border border-emerald-100 bg-gradient-to-br from-emerald-50/80 via-teal-50/40 to-white p-6 sm:p-8 shadow-sm">
             <h3 className="text-base font-bold text-emerald-950 flex items-center gap-2">
               <Sparkles className="h-5 w-5 text-amber-500" />
               Ringkasan Status Syariah Rumah Tangga
@@ -484,24 +481,24 @@ function PengaturanContent() {
             </p>
 
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="rounded-2xl border border-emerald-200/80 bg-white/90 p-4 shadow-sm">
-                <span className="text-[11px] font-semibold text-slate-500">Jiwa Wajib Zakat Fitrah</span>
+              <div className="rounded-xl border border-emerald-200/80 bg-white/90 p-4 shadow-sm">
+                <span className="text-[11px] font-semibold text-gray-500">Jiwa Wajib Zakat Fitrah</span>
                 <p className="text-xl font-black text-emerald-900 mt-1">{members.length} Orang</p>
-                <p className="text-[11px] text-slate-500 mt-0.5">Est. {formatRupiah(totalZakatFitrahEst)}/thn</p>
+                <p className="text-[11px] text-gray-500 mt-0.5">Est. {formatRupiah(totalZakatFitrahEst)}/thn</p>
               </div>
 
-              <div className="rounded-2xl border border-emerald-200/80 bg-white/90 p-4 shadow-sm">
-                <span className="text-[11px] font-semibold text-slate-500">Status Kewajiban Zakat Mal</span>
-                <p className={`text-base font-black mt-1 ${isWajibZakatMal ? 'text-amber-700' : 'text-slate-700'}`}>
+              <div className="rounded-xl border border-emerald-200/80 bg-white/90 p-4 shadow-sm">
+                <span className="text-[11px] font-semibold text-gray-500">Status Kewajiban Zakat Mal</span>
+                <p className={`text-base font-black mt-1 ${isWajibZakatMal ? 'text-amber-700' : 'text-gray-700'}`}>
                   {isWajibZakatMal ? 'Wajib Muzakki' : 'Belum Capai Nisab'}
                 </p>
-                <p className="text-[11px] text-slate-500 mt-0.5">Nisab Emas 85g: {formatRupiah(nisab85g)}</p>
+                <p className="text-[11px] text-gray-500 mt-0.5">Nisab Emas 85g: {formatRupiah(nisab85g)}</p>
               </div>
 
-              <div className="rounded-2xl border border-emerald-200/80 bg-white/90 p-4 shadow-sm">
-                <span className="text-[11px] font-semibold text-slate-500">Total Aset Wajib Zakat</span>
+              <div className="rounded-xl border border-emerald-200/80 bg-white/90 p-4 shadow-sm">
+                <span className="text-[11px] font-semibold text-gray-500">Total Aset Wajib Zakat</span>
                 <p className="text-xl font-black text-emerald-900 mt-1">{formatRupiah(totalZakatable)}</p>
-                <p className="text-[11px] text-slate-500 mt-0.5">Kas, tabungan, emas, & investasi</p>
+                <p className="text-[11px] text-gray-500 mt-0.5">Kas, tabungan, emas, & investasi</p>
               </div>
             </div>
           </div>
@@ -516,25 +513,25 @@ function PengaturanContent() {
         <div className="space-y-8 animate-in fade-in duration-200">
           
           {/* Card 1: Informasi Akun Pengguna */}
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+          <div className="rounded-lg border border-gray-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="flex items-center justify-between border-b border-gray-100 pb-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-50 text-teal-700">
                   <UserCheck className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-slate-900">Informasi Akun Utama</h3>
-                  <p className="text-xs text-slate-500">Kelola informasi kontak dan identitas akun pengguna utama.</p>
+                  <h3 className="text-base font-bold text-gray-900">Informasi Akun Utama</h3>
+                  <p className="text-xs text-gray-500">Kelola informasi kontak dan identitas akun pengguna utama.</p>
                 </div>
               </div>
               {accountSaved && (
-                <span className="text-xs font-bold text-emerald-600 flex items-center gap-1.5 bg-emerald-50 px-3 py-1.5 rounded-lg">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" /> Informasi Akun Tersimpan!
+                <span className="text-xs font-bold text-emerald-700 flex items-center gap-1.5 bg-emerald-50 px-3 py-1.5 rounded-lg">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-700" /> Informasi Akun Tersimpan!
                 </span>
               )}
             </div>
 
-            <form onSubmit={handleSaveAccount} className="space-y-4 text-xs font-semibold text-slate-700">
+            <form onSubmit={handleSaveAccount} className="space-y-4 text-xs font-semibold text-gray-700">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block mb-1.5">Nama Lengkap Pengguna</label>
@@ -543,7 +540,7 @@ function PengaturanContent() {
                     required
                     value={accountName}
                     onChange={(e) => setAccountName(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                    className="w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
                   />
                 </div>
 
@@ -554,7 +551,7 @@ function PengaturanContent() {
                     required
                     value={accountRole}
                     onChange={(e) => setAccountRole(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                    className="w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
                   />
                 </div>
               </div>
@@ -562,27 +559,27 @@ function PengaturanContent() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block mb-1.5 flex items-center gap-1.5">
-                    <Mail className="h-3.5 w-3.5 text-slate-400" /> Alamat Email
+                    <Mail className="h-3.5 w-3.5 text-gray-400" /> Alamat Email
                   </label>
                   <input
                     type="email"
                     required
                     value={accountEmail}
                     onChange={(e) => setAccountEmail(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                    className="w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
                   />
                 </div>
 
                 <div>
                   <label className="block mb-1.5 flex items-center gap-1.5">
-                    <Smartphone className="h-3.5 w-3.5 text-slate-400" /> Nomor Handphone / WhatsApp
+                    <Smartphone className="h-3.5 w-3.5 text-gray-400" /> Nomor Handphone / WhatsApp
                   </label>
                   <input
                     type="tel"
                     required
                     value={accountPhone}
                     onChange={(e) => setAccountPhone(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                    className="w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
                   />
                 </div>
               </div>
@@ -590,7 +587,7 @@ function PengaturanContent() {
               <div className="pt-3 flex justify-end">
                 <button
                   type="submit"
-                  className="rounded-xl bg-emerald-600 px-6 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-emerald-700 transition"
+                  className="rounded-lg bg-emerald-700 px-6 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-emerald-800 transition"
                 >
                   Simpan Informasi Akun
                 </button>
@@ -599,25 +596,25 @@ function PengaturanContent() {
           </div>
 
           {/* Card 2: Keamanan, Kata Sandi & PIN */}
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+          <div className="rounded-lg border border-gray-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="flex items-center justify-between border-b border-gray-100 pb-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-50 text-amber-700">
                   <KeyRound className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-slate-900">Keamanan & Otentikasi</h3>
-                  <p className="text-xs text-slate-500">Atur kata sandi, PIN transaksi keuangan, dan proteksi 2 langkah.</p>
+                  <h3 className="text-base font-bold text-gray-900">Keamanan & Otentikasi</h3>
+                  <p className="text-xs text-gray-500">Atur kata sandi, PIN transaksi keuangan, dan proteksi 2 langkah.</p>
                 </div>
               </div>
               {securitySaved && (
-                <span className="text-xs font-bold text-emerald-600 flex items-center gap-1.5 bg-emerald-50 px-3 py-1.5 rounded-lg">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" /> Keamanan Diperbarui!
+                <span className="text-xs font-bold text-emerald-700 flex items-center gap-1.5 bg-emerald-50 px-3 py-1.5 rounded-lg">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-700" /> Keamanan Diperbarui!
                 </span>
               )}
             </div>
 
-            <form onSubmit={handleSaveSecurity} className="space-y-4 text-xs font-semibold text-slate-700">
+            <form onSubmit={handleSaveSecurity} className="space-y-4 text-xs font-semibold text-gray-700">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <label className="block mb-1.5">Kata Sandi Saat Ini</label>
@@ -626,7 +623,7 @@ function PengaturanContent() {
                     placeholder="••••••••"
                     value={currentPassword}
                     onChange={(e) => setCurrentPassword(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+                    className="w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none"
                   />
                 </div>
 
@@ -637,7 +634,7 @@ function PengaturanContent() {
                     placeholder="Minimal 8 karakter"
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+                    className="w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none"
                   />
                 </div>
 
@@ -648,7 +645,7 @@ function PengaturanContent() {
                     placeholder="Ulangi sandi baru"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+                    className="w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none"
                   />
                 </div>
               </div>
@@ -657,7 +654,7 @@ function PengaturanContent() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-xs text-slate-500 hover:text-slate-800 flex items-center gap-1.5"
+                  className="text-xs text-gray-500 hover:text-gray-800 flex items-center gap-1.5"
                 >
                   {showPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                   <span>{showPassword ? 'Sembunyikan' : 'Tampilkan'} kata sandi</span>
@@ -665,11 +662,11 @@ function PengaturanContent() {
               </div>
 
               {/* PIN & 2FA */}
-              <div className="mt-4 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 space-y-4">
+              <div className="mt-4 rounded-xl border border-gray-200/80 bg-gray-50/70 p-4 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <span className="font-bold text-slate-900 text-sm">PIN Transaksi Finansial (6 Digit)</span>
-                    <p className="text-xs text-slate-500">Digunakan untuk otorisasi perubahan aset penting dan perhitungan syariah.</p>
+                    <span className="font-bold text-gray-900 text-sm">PIN Transaksi Finansial (6 Digit)</span>
+                    <p className="text-xs text-gray-500">Digunakan untuk otorisasi perubahan aset penting dan perhitungan syariah.</p>
                   </div>
                   <div className="w-36">
                     <input
@@ -677,24 +674,24 @@ function PengaturanContent() {
                       maxLength={6}
                       value={pin}
                       onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))}
-                      className="w-full rounded-xl border border-slate-300 px-3 py-2 text-center text-sm font-bold tracking-widest text-slate-900 focus:border-emerald-600 focus:outline-none"
+                      className="w-full rounded-lg border border-gray-300 px-3 py-2 text-center text-sm font-bold tracking-widest text-gray-900 focus:border-emerald-600 focus:outline-none"
                     />
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between border-t border-slate-200/70 pt-3">
+                <div className="flex items-center justify-between border-t border-gray-200/70 pt-3">
                   <div>
-                    <span className="font-bold text-slate-900 text-sm flex items-center gap-1.5">
-                      <ShieldCheck className="h-4 w-4 text-emerald-600" />
+                    <span className="font-bold text-gray-900 text-sm flex items-center gap-1.5">
+                      <ShieldCheck className="h-4 w-4 text-emerald-700" />
                       Verifikasi 2-Langkah (2FA)
                     </span>
-                    <p className="text-xs text-slate-500">Konfirmasi via kode OTP WhatsApp / Authenticator saat login baru.</p>
+                    <p className="text-xs text-gray-500">Konfirmasi via kode OTP WhatsApp / Authenticator saat login baru.</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setTwoFactor(!twoFactor)}
                     className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                      twoFactor ? 'bg-emerald-600' : 'bg-slate-300'
+                      twoFactor ? 'bg-emerald-700' : 'bg-slate-300'
                     }`}
                   >
                     <span
@@ -709,7 +706,7 @@ function PengaturanContent() {
               <div className="pt-3 flex justify-end">
                 <button
                   type="submit"
-                  className="rounded-xl bg-emerald-600 px-6 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-emerald-700 transition"
+                  className="rounded-lg bg-emerald-700 px-6 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-emerald-800 transition"
                 >
                   Simpan Pengaturan Keamanan
                 </button>
@@ -718,28 +715,28 @@ function PengaturanContent() {
           </div>
 
           {/* Card 3: Preferensi Notifikasi Syariah */}
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+          <div className="rounded-lg border border-gray-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="flex items-center gap-3 border-b border-gray-100 pb-4">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
                 <Bell className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-slate-900">Preferensi Notifikasi Syariah</h3>
-                <p className="text-xs text-slate-500">Sesuaikan peringatan dan pengingat ibadah finansial otomatis.</p>
+                <h3 className="text-base font-bold text-gray-900">Preferensi Notifikasi Syariah</h3>
+                <p className="text-xs text-gray-500">Sesuaikan peringatan dan pengingat ibadah finansial otomatis.</p>
               </div>
             </div>
 
             <div className="space-y-4">
-              <div className="flex items-center justify-between p-3.5 rounded-2xl border border-slate-100 bg-slate-50/60">
+              <div className="flex items-center justify-between p-3.5 rounded-xl border border-gray-100 bg-gray-50/60">
                 <div>
-                  <p className="text-sm font-bold text-slate-900">Pengingat Haul & Jatuh Tempo Zakat</p>
-                  <p className="text-xs text-slate-500 mt-0.5">Notifikasi saat harta simpanan telah genap tersimpan 1 tahun Hijriyah/Masehi.</p>
+                  <p className="text-sm font-bold text-gray-900">Pengingat Haul & Jatuh Tempo Zakat</p>
+                  <p className="text-xs text-gray-500 mt-0.5">Notifikasi saat harta simpanan telah genap tersimpan 1 tahun Hijriyah/Masehi.</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleToggleNotif('zakatHaul')}
                   className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                    notifs.zakatHaul ? 'bg-emerald-600' : 'bg-slate-300'
+                    notifs.zakatHaul ? 'bg-emerald-700' : 'bg-slate-300'
                   }`}
                 >
                   <span
@@ -750,16 +747,16 @@ function PengaturanContent() {
                 </button>
               </div>
 
-              <div className="flex items-center justify-between p-3.5 rounded-2xl border border-slate-100 bg-slate-50/60">
+              <div className="flex items-center justify-between p-3.5 rounded-xl border border-gray-100 bg-gray-50/60">
                 <div>
-                  <p className="text-sm font-bold text-slate-900">Peringatan Defisit Cashflow Bulanan</p>
-                  <p className="text-xs text-slate-500 mt-0.5">Peringatan dini saat rasio cicilan atau pengeluaran keluarga melewati ambang batas aman.</p>
+                  <p className="text-sm font-bold text-gray-900">Peringatan Defisit Cashflow Bulanan</p>
+                  <p className="text-xs text-gray-500 mt-0.5">Peringatan dini saat rasio cicilan atau pengeluaran keluarga melewati ambang batas aman.</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleToggleNotif('deficitWarning')}
                   className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                    notifs.deficitWarning ? 'bg-emerald-600' : 'bg-slate-300'
+                    notifs.deficitWarning ? 'bg-emerald-700' : 'bg-slate-300'
                   }`}
                 >
                   <span
@@ -770,16 +767,16 @@ function PengaturanContent() {
                 </button>
               </div>
 
-              <div className="flex items-center justify-between p-3.5 rounded-2xl border border-slate-100 bg-slate-50/60">
+              <div className="flex items-center justify-between p-3.5 rounded-xl border border-gray-100 bg-gray-50/60">
                 <div>
-                  <p className="text-sm font-bold text-slate-900">Mutiara Hadits & Doa Finansial Harian</p>
-                  <p className="text-xs text-slate-500 mt-0.5">Kutipan hadits dan doa keberkahan rezeki halal di beranda dashboard.</p>
+                  <p className="text-sm font-bold text-gray-900">Mutiara Hadits & Doa Finansial Harian</p>
+                  <p className="text-xs text-gray-500 mt-0.5">Kutipan hadits dan doa keberkahan rezeki halal di beranda dashboard.</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleToggleNotif('dailyHadith')}
                   className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                    notifs.dailyHadith ? 'bg-emerald-600' : 'bg-slate-300'
+                    notifs.dailyHadith ? 'bg-emerald-700' : 'bg-slate-300'
                   }`}
                 >
                   <span
@@ -790,16 +787,16 @@ function PengaturanContent() {
                 </button>
               </div>
 
-              <div className="flex items-center justify-between p-3.5 rounded-2xl border border-slate-100 bg-slate-50/60">
+              <div className="flex items-center justify-between p-3.5 rounded-xl border border-gray-100 bg-gray-50/60">
                 <div>
-                  <p className="text-sm font-bold text-slate-900">Pengingat Tabungan Haji & Qurban</p>
-                  <p className="text-xs text-slate-500 mt-0.5">Pengingat alokasi bulanan target porsi haji dan tabungan hewan qurban Idul Adha.</p>
+                  <p className="text-sm font-bold text-gray-900">Pengingat Tabungan Haji & Qurban</p>
+                  <p className="text-xs text-gray-500 mt-0.5">Pengingat alokasi bulanan target porsi haji dan tabungan hewan qurban Idul Adha.</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleToggleNotif('hajjReminder')}
                   className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                    notifs.hajjReminder ? 'bg-emerald-600' : 'bg-slate-300'
+                    notifs.hajjReminder ? 'bg-emerald-700' : 'bg-slate-300'
                   }`}
                 >
                   <span
@@ -813,25 +810,25 @@ function PengaturanContent() {
           </div>
 
           {/* Card 4: Parameter Finansial & Standar Syariah */}
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+          <div className="rounded-lg border border-gray-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="flex items-center justify-between border-b border-gray-100 pb-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-50 text-amber-700">
                   <Sliders className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-slate-900">Parameter Finansial & Acuan Syariah</h3>
-                  <p className="text-xs text-slate-500">Harga emas nisab zakat, asumsi inflasi dasar, dan mata uang.</p>
+                  <h3 className="text-base font-bold text-gray-900">Parameter Finansial & Acuan Syariah</h3>
+                  <p className="text-xs text-gray-500">Harga emas nisab zakat, asumsi inflasi dasar, dan mata uang.</p>
                 </div>
               </div>
               {prefsSaved && (
-                <span className="text-xs font-bold text-emerald-600 flex items-center gap-1.5 bg-emerald-50 px-3 py-1.5 rounded-lg">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" /> Parameter Tersimpan!
+                <span className="text-xs font-bold text-emerald-700 flex items-center gap-1.5 bg-emerald-50 px-3 py-1.5 rounded-lg">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-700" /> Parameter Tersimpan!
                 </span>
               )}
             </div>
 
-            <form onSubmit={handleSavePreferences} className="space-y-4 text-xs font-semibold text-slate-700">
+            <form onSubmit={handleSavePreferences} className="space-y-4 text-xs font-semibold text-gray-700">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <label className="block mb-1.5">Harga Emas Acuan Nisab (Rp/gr)</label>
@@ -842,9 +839,9 @@ function PengaturanContent() {
                     required
                     value={goldPrice}
                     onChange={(e) => setGoldPrice(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+                    className="w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none"
                   />
-                  <p className="mt-1 text-[11px] text-slate-500">
+                  <p className="mt-1 text-[11px] text-gray-500">
                     Nisab 85g: {formatRupiah(parseInt(goldPrice || '0', 10) * 85)}
                   </p>
                 </div>
@@ -859,9 +856,9 @@ function PengaturanContent() {
                     required
                     value={inflation}
                     onChange={(e) => setInflation(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+                    className="w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none"
                   />
-                  <p className="mt-1 text-[11px] text-slate-500">Acuan rata-rata BPS: 3.5% - 5.0%</p>
+                  <p className="mt-1 text-[11px] text-gray-500">Acuan rata-rata BPS: 3.5% - 5.0%</p>
                 </div>
 
                 <div>
@@ -869,7 +866,7 @@ function PengaturanContent() {
                   <select
                     value={currency}
                     onChange={(e) => setCurrency(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+                    className="w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none"
                   >
                     <option value="IDR">IDR (Rupiah Indonesia)</option>
                     <option value="SAR">SAR (Saudi Riyal)</option>
@@ -881,7 +878,7 @@ function PengaturanContent() {
               <div className="pt-3 flex justify-end">
                 <button
                   type="submit"
-                  className="rounded-xl bg-emerald-600 px-6 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-emerald-700 transition"
+                  className="rounded-lg bg-emerald-700 px-6 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-emerald-800 transition"
                 >
                   Simpan Parameter Acuan
                 </button>
@@ -890,20 +887,20 @@ function PengaturanContent() {
           </div>
 
           {/* Card 5: Manajemen Data, Backup & Privasi */}
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-50 text-purple-700">
+          <div className="rounded-lg border border-gray-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="flex items-center gap-3 border-b border-gray-100 pb-4">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-purple-50 text-purple-700">
                 <Download className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-slate-900">Manajemen Data & Privasi Lokal</h3>
-                <p className="text-xs text-slate-500">Seluruh data tersimpan secara lokal dan aman di perangkat browser Anda (Offline-First).</p>
+                <h3 className="text-base font-bold text-gray-900">Manajemen Data & Privasi Lokal</h3>
+                <p className="text-xs text-gray-500">Seluruh data tersimpan secara lokal dan aman di perangkat browser Anda (Offline-First).</p>
               </div>
             </div>
 
             {importStatus && (
               <div
-                className={`p-3 rounded-xl text-xs font-bold ${
+                className={`p-3 rounded-lg text-xs font-bold ${
                   importStatus.startsWith('Data')
                     ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
                     : 'bg-rose-50 text-rose-800 border border-rose-200'
@@ -915,37 +912,37 @@ function PengaturanContent() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Export Button */}
-              <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 space-y-3">
+              <div className="rounded-xl border border-gray-200/80 bg-gray-50/70 p-4 space-y-3">
                 <div>
-                  <h4 className="font-bold text-slate-900 text-sm flex items-center gap-1.5">
-                    <Download className="h-4 w-4 text-emerald-600" />
+                  <h4 className="font-bold text-gray-900 text-sm flex items-center gap-1.5">
+                    <Download className="h-4 w-4 text-emerald-700" />
                     Ekspor Cadangan Data (.JSON)
                   </h4>
-                  <p className="text-xs text-slate-500 mt-1">
+                  <p className="text-xs text-gray-500 mt-1">
                     Unduh file JSON lengkap berisi identitas profil, arus kas, aset, target, dan riwayat kalkulasi.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={handleExportData}
-                  className="w-full rounded-xl bg-white border border-slate-300 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-100 transition shadow-sm"
+                  className="w-full rounded-lg bg-white border border-gray-300 py-2.5 text-xs font-bold text-gray-700 hover:bg-gray-100 transition shadow-sm"
                 >
                   Unduh Backup Sekarang
                 </button>
               </div>
 
               {/* Import Button */}
-              <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 space-y-3">
+              <div className="rounded-xl border border-gray-200/80 bg-gray-50/70 p-4 space-y-3">
                 <div>
-                  <h4 className="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+                  <h4 className="font-bold text-gray-900 text-sm flex items-center gap-1.5">
                     <Upload className="h-4 w-4 text-teal-600" />
                     Pulihkan Data Cadangan
                   </h4>
-                  <p className="text-xs text-slate-500 mt-1">
+                  <p className="text-xs text-gray-500 mt-1">
                     Pilih file backup .JSON yang sebelumnya telah Anda simpan untuk memulihkan seluruh data.
                   </p>
                 </div>
-                <label className="block w-full text-center rounded-xl bg-white border border-slate-300 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-100 cursor-pointer transition shadow-sm">
+                <label className="block w-full text-center rounded-lg bg-white border border-gray-300 py-2.5 text-xs font-bold text-gray-700 hover:bg-gray-100 cursor-pointer transition shadow-sm">
                   Pilih File JSON
                   <input
                     type="file"
@@ -958,7 +955,7 @@ function PengaturanContent() {
             </div>
 
             {/* Reset / Clear Zone */}
-            <div className="rounded-2xl border border-rose-100 bg-rose-50/40 p-5 space-y-3 mt-4">
+            <div className="rounded-xl border border-rose-100 bg-rose-50/40 p-5 space-y-3 mt-4">
               <h4 className="text-xs font-bold uppercase tracking-wider text-rose-800 flex items-center gap-1.5">
                 <ShieldAlert className="h-4 w-4 text-rose-600" />
                 Zona Berbahaya & Reset
@@ -970,7 +967,7 @@ function PengaturanContent() {
                 <button
                   type="button"
                   onClick={() => setShowResetConfirm(true)}
-                  className="rounded-xl border border-rose-200 bg-white px-4 py-2 text-xs font-bold text-rose-700 hover:bg-rose-50 transition"
+                  className="rounded-lg border border-rose-200 bg-white px-4 py-2 text-xs font-bold text-rose-700 hover:bg-rose-50 transition"
                 >
                   <RotateCcw className="h-3.5 w-3.5 inline mr-1.5" />
                   Reset ke Data Simulasi Standar
@@ -979,7 +976,7 @@ function PengaturanContent() {
                 <button
                   type="button"
                   onClick={() => setShowClearConfirm(true)}
-                  className="rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700 transition"
+                  className="rounded-lg bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700 transition"
                 >
                   <Trash2 className="h-3.5 w-3.5 inline mr-1.5" />
                   Hapus Seluruh Data Lokal
@@ -1001,13 +998,13 @@ function PengaturanContent() {
         onClose={() => setShowAddMember(false)}
         title={
           <span className="flex items-center gap-2">
-            <Users className="h-5 w-5 text-emerald-600" />
+            <Users className="h-5 w-5 text-emerald-700" />
             Tambah Anggota Keluarga
           </span>
         }
         description="Data anggota akan memperbarui kalkulasi zakat fitrah & proyeksi biaya hidup."
       >
-        <form onSubmit={handleAddMember} className="space-y-4 text-xs font-semibold text-slate-700">
+        <form onSubmit={handleAddMember} className="space-y-4 text-xs font-semibold text-gray-700">
           <div>
             <label className="block mb-1">Nama Lengkap</label>
             <input
@@ -1016,7 +1013,7 @@ function PengaturanContent() {
               placeholder="Contoh: Maryam"
               value={memberName}
               onChange={(e) => setMemberName(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+              className="w-full rounded-lg border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none"
               autoFocus
             />
           </div>
@@ -1026,7 +1023,7 @@ function PengaturanContent() {
             <select
               value={memberRel}
               onChange={(e) => setMemberRel(e.target.value as any)}
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+              className="w-full rounded-lg border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none"
             >
               <option value="HEAD">Kepala Keluarga</option>
               <option value="SPOUSE">Pasangan (Istri / Suami)</option>
@@ -1042,7 +1039,7 @@ function PengaturanContent() {
               placeholder="Contoh: Pelajar / Balita / Karyawan"
               value={memberJob}
               onChange={(e) => setMemberJob(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+              className="w-full rounded-lg border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none"
             >
             </input>
           </div>
@@ -1055,21 +1052,21 @@ function PengaturanContent() {
               placeholder="0 jika masih tanggungan"
               value={memberIncome}
               onChange={(e) => setMemberIncome(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+              className="w-full rounded-lg border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none"
             />
           </div>
 
-          <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
+          <div className="flex justify-end gap-2 pt-2 border-t border-gray-100">
             <button
               type="button"
               onClick={() => setShowAddMember(false)}
-              className="rounded-xl px-4 py-2 text-slate-600 hover:bg-slate-100 transition"
+              className="rounded-lg px-4 py-2 text-gray-600 hover:bg-gray-100 transition"
             >
               Batal
             </button>
             <button
               type="submit"
-              className="rounded-xl bg-emerald-600 px-4 py-2 font-bold text-white hover:bg-emerald-700 shadow-sm transition"
+              className="rounded-lg bg-emerald-700 px-4 py-2 font-bold text-white hover:bg-emerald-800 shadow-sm transition"
             >
               Simpan Anggota
             </button>
@@ -1083,17 +1080,17 @@ function PengaturanContent() {
         onClose={() => setShowResetConfirm(false)}
         title={
           <span className="flex items-center gap-2">
-            <RotateCcw className="h-5 w-5 text-emerald-600" />
+            <RotateCcw className="h-5 w-5 text-emerald-700" />
             Reset ke Data Simulasi?
           </span>
         }
         description="Tindakan ini akan mengembalikan profil, arus kas, aset, target, dan riwayat ke data simulasi default (Keluarga Ahmad & Fatimah)."
       >
-        <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
+        <div className="flex justify-end gap-2 pt-2 border-t border-gray-100">
           <button
             type="button"
             onClick={() => setShowResetConfirm(false)}
-            className="rounded-xl px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition"
+            className="rounded-lg px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 transition"
           >
             Batal
           </button>
@@ -1103,7 +1100,7 @@ function PengaturanContent() {
               resetToSampleData();
               setShowResetConfirm(false);
             }}
-            className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-emerald-700 transition"
+            className="rounded-lg bg-emerald-700 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-emerald-800 transition"
           >
             Ya, Reset Data
           </button>
@@ -1122,11 +1119,11 @@ function PengaturanContent() {
         }
         description="PERINGATAN: Seluruh data keluarga, anggota, catatan keuangan, dan riwayat kalkulasi akan dikosongkan secara permanen dari browser ini."
       >
-        <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
+        <div className="flex justify-end gap-2 pt-2 border-t border-gray-100">
           <button
             type="button"
             onClick={() => setShowClearConfirm(false)}
-            className="rounded-xl px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition"
+            className="rounded-lg px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 transition"
           >
             Batal
           </button>
@@ -1136,7 +1133,7 @@ function PengaturanContent() {
               clearAllData();
               setShowClearConfirm(false);
             }}
-            className="rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-rose-700 transition"
+            className="rounded-lg bg-rose-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-rose-700 transition"
           >
             Hapus Sekarang
           </button>
@@ -1151,7 +1148,7 @@ function PengaturanContent() {
 export default function PengaturanPage() {
   return (
     <AppShell>
-      <Suspense fallback={<div className="p-8 text-center text-xs text-slate-400">Memuat pengaturan...</div>}>
+      <Suspense fallback={<div className="p-8 text-center text-xs text-gray-400">Memuat pengaturan...</div>}>
         <PengaturanContent />
       </Suspense>
     </AppShell>

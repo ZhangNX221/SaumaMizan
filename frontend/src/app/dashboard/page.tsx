@@ -5,8 +5,6 @@ import Link from 'next/link';
 import {
   HeartPulse,
   Coins,
-  TrendingUp,
-  Building2,
   Hourglass,
   Scale,
   ShieldCheck,
@@ -15,12 +13,10 @@ import {
   Plane,
   Award,
   ArrowRight,
-  CheckCircle2,
   Calendar,
-  Sparkles,
-  Target,
   ArrowUpRight,
-  TrendingDown,
+  Building2,
+  Sparkles,
 } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
 import { useFamilyStore } from '@/lib/store/useFamilyStore';
@@ -52,7 +48,6 @@ export default function DashboardPage() {
   const emergencyFund = getEmergencyFundTotal();
   const zakatableAssets = getZakatableAssetsTotal();
 
-  // Hitung Skor Kesehatan Keuangan Real-Time dari Data Store
   const healthResult = useMemo(() => {
     return calculateHealthScore({
       monthlyIncome: totalIncome,
@@ -68,234 +63,203 @@ export default function DashboardPage() {
   }, [totalIncome, totalExpense, emergencyFund, totalAssets, surplus, zakatableAssets, settings.goldPricePerGram]);
 
   const quickCalculators = [
-    { title: 'Kalkulator Zakat', icon: Coins, href: '/kalkulator/zakat', color: 'text-amber-600 bg-amber-50 border-amber-200' },
-    { title: 'Dana Pensiun', icon: Hourglass, href: '/kalkulator/dana-pensiun', color: 'text-teal-600 bg-teal-50 border-teal-200' },
-    { title: 'Cicilan Murabahah', icon: Scale, href: '/kalkulator/cicilan-syariah', color: 'text-emerald-600 bg-emerald-50 border-emerald-200' },
-    { title: 'Haji & Umrah', icon: Plane, href: '/kalkulator/haji-umrah', color: 'text-indigo-600 bg-indigo-50 border-indigo-200' },
-    { title: 'Dana Darurat', icon: ShieldCheck, href: '/kalkulator/dana-darurat', color: 'text-blue-600 bg-blue-50 border-blue-200' },
-    { title: 'Pendidikan Anak', icon: GraduationCap, href: '/kalkulator/dana-pendidikan', color: 'text-rose-600 bg-rose-50 border-rose-200' },
-    { title: 'Waris (Faraid)', icon: Award, href: '/kalkulator/waris-faraid', color: 'text-purple-600 bg-purple-50 border-purple-200' },
-    { title: 'Kenaikan Inflasi', icon: Percent, href: '/kalkulator/inflasi', color: 'text-cyan-600 bg-cyan-50 border-cyan-200' },
+    { title: 'Kalkulator Zakat', icon: Coins, href: '/kalkulator/zakat' },
+    { title: 'Dana Pensiun', icon: Hourglass, href: '/kalkulator/dana-pensiun' },
+    { title: 'Cicilan Murabahah', icon: Scale, href: '/kalkulator/cicilan-syariah' },
+    { title: 'Haji & Umrah', icon: Plane, href: '/kalkulator/haji-umrah' },
+    { title: 'Dana Darurat', icon: ShieldCheck, href: '/kalkulator/dana-darurat' },
+    { title: 'Pendidikan Anak', icon: GraduationCap, href: '/kalkulator/dana-pendidikan' },
+    { title: 'Waris (Faraid)', icon: Award, href: '/kalkulator/waris-faraid' },
+    { title: 'Dampak Inflasi', icon: Percent, href: '/kalkulator/inflasi' },
   ];
+
+  const getHealthColor = (score: number) => {
+    if (score >= 61) return { text: 'text-emerald-800', bg: 'bg-emerald-50', bar: 'bg-emerald-600' };
+    if (score >= 41) return { text: 'text-amber-800', bg: 'bg-amber-50', bar: 'bg-amber-500' };
+    return { text: 'text-rose-800', bg: 'bg-rose-50', bar: 'bg-rose-500' };
+  };
+
+  const healthColors = getHealthColor(healthResult.totalScore);
 
   return (
     <AppShell>
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+      <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 space-y-8">
         
-        {/* Welcome Header */}
+        {/* ── Welcome ── */}
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <span className="text-xs font-semibold text-emerald-700 uppercase tracking-wider flex items-center gap-1.5">
-              <Sparkles className="h-3.5 w-3.5 text-amber-500" />
-              Ikhtiar Keuangan Keluarga Syariah
-            </span>
-            <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            <h1 className="text-xl font-bold tracking-tight text-gray-900 sm:text-2xl">
               Assalamu&apos;alaikum, {familyName}
             </h1>
-            <p className="mt-1 text-xs text-slate-500 flex items-center gap-2">
+            <p className="mt-1 text-[13px] text-gray-500 flex items-center gap-2">
               <Calendar className="h-3.5 w-3.5" />
-              <span>Hari ini, {new Intl.DateTimeFormat('id-ID', { dateStyle: 'full' }).format(new Date())}</span>
-              <span>•</span>
-              <span className="text-emerald-700 font-medium">{members.length} Anggota Keluarga Terdaftar</span>
+              <span>{new Intl.DateTimeFormat('id-ID', { dateStyle: 'full' }).format(new Date())}</span>
+              <span className="text-gray-300">•</span>
+              <span className="font-medium">{members.length} Anggota Keluarga</span>
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
-            <Link
-              href="/kalkulator/health-check"
-              className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-emerald-700/20 hover:from-emerald-700 hover:to-teal-800 transition"
-            >
-              <HeartPulse className="h-4 w-4" />
-              <span>Audit Kesehatan Finansial</span>
-            </Link>
-          </div>
+          <Link
+            href="/kalkulator/health-check"
+            className="inline-flex items-center gap-2 rounded-lg bg-emerald-700 px-4 py-2.5 text-[13px] font-semibold text-white hover:bg-emerald-800 transition-colors"
+          >
+            <HeartPulse className="h-4 w-4" />
+            Audit Kesehatan Finansial
+          </Link>
         </div>
 
-        {/* Top 2 Primary Metric Cards */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        {/* ── Top Metrics ── */}
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           
-          {/* Health Score Card */}
-          <div className="relative overflow-hidden rounded-3xl border border-emerald-100 bg-white p-6 shadow-sm lg:col-span-6 flex flex-col justify-between">
+          {/* Health Score */}
+          <div className="rounded-xl border border-gray-200 bg-white p-6">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Skor Kesehatan Finansial
-                </p>
-                <div className="mt-2 flex items-baseline gap-3">
-                  <span className="text-5xl font-black tracking-tight text-slate-900">
+                <p className="text-[13px] font-medium text-gray-500">Skor Kesehatan Finansial</p>
+                <div className="mt-3 flex items-baseline gap-2.5">
+                  <span className="text-4xl font-bold tracking-tight text-gray-900 font-tabular">
                     {healthResult.totalScore}
                   </span>
-                  <span className="text-sm font-semibold text-slate-400">/ 100</span>
-                  <span
-                    className={`rounded-full px-3 py-1 text-xs font-bold ${
-                      healthResult.totalScore >= 61
-                        ? 'bg-emerald-100 text-emerald-800'
-                        : healthResult.totalScore >= 41
-                        ? 'bg-amber-100 text-amber-800'
-                        : 'bg-rose-100 text-rose-800'
-                    }`}
-                  >
-                    ● {healthResult.categoryLabel}
-                  </span>
+                  <span className="text-sm text-gray-400 font-tabular">/ 100</span>
                 </div>
+                <span className={`mt-2 inline-block rounded-md px-2.5 py-1 text-[12px] font-semibold ${healthColors.bg} ${healthColors.text}`}>
+                  {healthResult.categoryLabel}
+                </span>
               </div>
-
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700">
-                <HeartPulse className="h-6 w-6" />
-              </div>
+              <HeartPulse className="h-5 w-5 text-gray-300" />
             </div>
 
-            {/* Breakdown Sub-scores */}
-            <div className="mt-6 grid grid-cols-5 gap-2 border-t border-slate-100 pt-4 text-center">
-              <div>
-                <p className="text-[10px] text-slate-500">Darurat</p>
-                <p className="mt-0.5 text-xs font-bold text-slate-800">{healthResult.emergencyScore}</p>
-              </div>
-              <div>
-                <p className="text-[10px] text-slate-500">Hutang</p>
-                <p className="mt-0.5 text-xs font-bold text-slate-800">{healthResult.debtScore}</p>
-              </div>
-              <div>
-                <p className="text-[10px] text-slate-500">Tabungan</p>
-                <p className="mt-0.5 text-xs font-bold text-slate-800">{healthResult.savingsScore}</p>
-              </div>
-              <div>
-                <p className="text-[10px] text-slate-500">Investasi</p>
-                <p className="mt-0.5 text-xs font-bold text-slate-800">{healthResult.investmentScore}</p>
-              </div>
-              <div>
-                <p className="text-[10px] text-slate-500">Zakat</p>
-                <p className="mt-0.5 text-xs font-bold text-emerald-700">{healthResult.zakatScore}</p>
-              </div>
+            {/* Score bar */}
+            <div className="mt-5 h-2 w-full overflow-hidden rounded-full bg-gray-100">
+              <div
+                className={`h-full rounded-full ${healthColors.bar} transition-all duration-700`}
+                style={{ width: `${healthResult.totalScore}%` }}
+              />
             </div>
 
-            <div className="mt-4 flex items-center justify-between pt-2">
-              <span className="text-[11px] text-slate-500">Berdasarkan 5 kriteria standar syariah</span>
-              <Link
-                href="/kalkulator/health-check"
-                className="text-xs font-bold text-emerald-700 hover:underline flex items-center gap-1"
-              >
-                Lihat Rekomendasi Lengkap <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
+            {/* Sub-scores */}
+            <div className="mt-4 grid grid-cols-5 gap-2 pt-3 border-t border-gray-100 text-center">
+              {[
+                { label: 'Darurat', score: healthResult.emergencyScore },
+                { label: 'Hutang', score: healthResult.debtScore },
+                { label: 'Tabungan', score: healthResult.savingsScore },
+                { label: 'Investasi', score: healthResult.investmentScore },
+                { label: 'Zakat', score: healthResult.zakatScore },
+              ].map((d) => (
+                <div key={d.label}>
+                  <p className="text-[10px] text-gray-400">{d.label}</p>
+                  <p className="mt-0.5 text-[13px] font-bold text-gray-800 font-tabular">{d.score}</p>
+                </div>
+              ))}
             </div>
+
+            <Link
+              href="/kalkulator/health-check"
+              className="mt-4 flex items-center justify-end gap-1 text-[13px] font-semibold text-emerald-700 hover:text-emerald-800 transition-colors"
+            >
+              Lihat Rekomendasi <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
 
-          {/* Net Worth Card */}
-          <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-6 flex flex-col justify-between">
+          {/* Net Worth */}
+          <div className="rounded-xl border border-gray-200 bg-white p-6">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Kekayaan Bersih Keluarga (Net Worth)
-                </p>
-                <h3 className="mt-2 text-3xl font-black tracking-tight text-emerald-950 sm:text-4xl">
+                <p className="text-[13px] font-medium text-gray-500">Kekayaan Bersih (Net Worth)</p>
+                <h3 className="mt-3 text-3xl font-bold tracking-tight text-gray-900 font-tabular">
                   {formatRupiah(netWorth)}
                 </h3>
-                <p className="mt-1 text-xs font-medium text-emerald-700 flex items-center gap-1">
+                <p className="mt-1.5 text-[13px] text-emerald-700 flex items-center gap-1">
                   <ArrowUpRight className="h-3.5 w-3.5" />
-                  <span>Aset Riil & Likuid melampaui Liabilitas</span>
+                  Aset melampaui liabilitas
                 </p>
               </div>
-
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-50 text-teal-700">
-                <Building2 className="h-6 w-6" />
-              </div>
+              <Building2 className="h-5 w-5 text-gray-300" />
             </div>
 
             {/* Asset vs Liability Bar */}
-            <div className="mt-6 space-y-2 border-t border-slate-100 pt-4">
-              <div className="flex justify-between text-xs font-semibold">
-                <span className="text-emerald-700">Total Aset: {formatCompactRupiah(totalAssets)}</span>
-                <span className="text-rose-600">Total Liabilitas: {formatCompactRupiah(totalLiabilities)}</span>
+            <div className="mt-5 space-y-2">
+              <div className="flex justify-between text-[13px]">
+                <span className="text-gray-500">Aset <span className="font-semibold text-gray-900 font-tabular">{formatCompactRupiah(totalAssets)}</span></span>
+                <span className="text-gray-500">Liabilitas <span className="font-semibold text-rose-700 font-tabular">{formatCompactRupiah(totalLiabilities)}</span></span>
               </div>
-              <div className="h-3 w-full overflow-hidden rounded-full bg-slate-100 flex">
+              <div className="h-2 w-full overflow-hidden rounded-full bg-gray-100 flex">
                 <div
                   className="bg-emerald-600 transition-all duration-500"
                   style={{ width: `${Math.min(100, (netWorth / (totalAssets || 1)) * 100)}%` }}
-                  title="Net Worth"
                 />
                 <div
                   className="bg-rose-400 transition-all duration-500"
                   style={{ width: `${Math.min(100, (totalLiabilities / (totalAssets || 1)) * 100)}%` }}
-                  title="Liabilitas Murabahah"
                 />
               </div>
             </div>
 
-            <div className="mt-4 flex items-center justify-between pt-2">
-              <span className="text-[11px] text-slate-500">Bebas riba & tercatat transparan</span>
-              <Link
-                href="/kalkulator/kekayaan"
-                className="text-xs font-bold text-emerald-700 hover:underline flex items-center gap-1"
-              >
-                Rincian Aset Keluarga <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
+            <Link
+              href="/kalkulator/kekayaan"
+              className="mt-5 flex items-center justify-end gap-1 text-[13px] font-semibold text-emerald-700 hover:text-emerald-800 transition-colors"
+            >
+              Rincian Aset <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
-
         </div>
 
-        {/* Row 2: Cash Flow & Goals Progress */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        {/* ── Row 2: Cash Flow & Goals ── */}
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           
-          {/* Arus Kas Bulan Ini */}
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-6 space-y-5">
+          {/* Cash Flow */}
+          <div className="rounded-xl border border-gray-200 bg-white p-6 space-y-5">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-bold text-slate-900">Arus Kas Bulan Berjalan</h3>
-                <p className="text-xs text-slate-500">Pemasukan vs Pengeluaran Rutin</p>
+                <h3 className="text-[15px] font-bold text-gray-900">Arus Kas Bulan Berjalan</h3>
+                <p className="text-[13px] text-gray-400">Pemasukan vs Pengeluaran</p>
               </div>
-              <Link
-                href="/kalkulator/arus-kas"
-                className="text-xs font-bold text-emerald-700 hover:underline"
-              >
-                Kelola Arus Kas →
+              <Link href="/kalkulator/arus-kas" className="text-[13px] font-semibold text-emerald-700 hover:text-emerald-800">
+                Kelola →
               </Link>
             </div>
 
             <div className="grid grid-cols-3 gap-3">
-              <div className="rounded-2xl bg-emerald-50/70 p-3.5 border border-emerald-100">
-                <p className="text-[11px] font-semibold text-emerald-800">Total Pemasukan</p>
-                <p className="mt-1 text-sm font-bold text-emerald-950 truncate">
+              <div className="rounded-lg bg-emerald-50 p-3.5">
+                <p className="text-[11px] font-medium text-emerald-700">Pemasukan</p>
+                <p className="mt-1 text-sm font-bold text-emerald-900 truncate font-tabular">
                   {formatCompactRupiah(totalIncome)}
                 </p>
               </div>
-
-              <div className="rounded-2xl bg-slate-50 p-3.5 border border-slate-200">
-                <p className="text-[11px] font-semibold text-slate-600">Pengeluaran</p>
-                <p className="mt-1 text-sm font-bold text-slate-900 truncate">
+              <div className="rounded-lg bg-gray-50 p-3.5">
+                <p className="text-[11px] font-medium text-gray-500">Pengeluaran</p>
+                <p className="mt-1 text-sm font-bold text-gray-900 truncate font-tabular">
                   {formatCompactRupiah(totalExpense)}
                 </p>
               </div>
-
-              <div className="rounded-2xl bg-teal-50/70 p-3.5 border border-teal-100">
-                <p className="text-[11px] font-semibold text-teal-800">Surplus Bersih</p>
-                <p className="mt-1 text-sm font-bold text-teal-950 truncate">
+              <div className="rounded-lg bg-teal-50 p-3.5">
+                <p className="text-[11px] font-medium text-teal-700">Surplus</p>
+                <p className="mt-1 text-sm font-bold text-teal-900 truncate font-tabular">
                   {formatCompactRupiah(surplus)}
                 </p>
               </div>
             </div>
 
-            {/* Islamic 50/30/20 Budgeting quick guide */}
-            <div className="rounded-2xl bg-slate-50 p-4 border border-slate-100 text-xs space-y-2">
-              <div className="flex justify-between text-slate-700 font-medium">
-                <span>Rasio Pengeluaran Pokok:</span>
-                <span className="font-bold">{formatPercent(totalExpense / (totalIncome || 1))}</span>
+            <div className="rounded-lg bg-gray-50 p-3.5 text-[13px] space-y-1.5">
+              <div className="flex justify-between text-gray-600">
+                <span>Rasio Pengeluaran</span>
+                <span className="font-semibold text-gray-900 font-tabular">{formatPercent(totalExpense / (totalIncome || 1))}</span>
               </div>
-              <div className="flex justify-between text-slate-700 font-medium">
-                <span>Alokasi Investasi & Sedekah:</span>
-                <span className="font-bold text-emerald-700">{formatPercent(surplus / (totalIncome || 1))}</span>
+              <div className="flex justify-between text-gray-600">
+                <span>Alokasi Investasi & Sedekah</span>
+                <span className="font-semibold text-emerald-700 font-tabular">{formatPercent(surplus / (totalIncome || 1))}</span>
               </div>
             </div>
           </div>
 
-          {/* Goals Progress */}
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-6 space-y-5">
+          {/* Goals */}
+          <div className="rounded-xl border border-gray-200 bg-white p-6 space-y-5">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-bold text-slate-900">Target & Impian Finansial</h3>
-                <p className="text-xs text-slate-500">Progres pencapaian tujuan keluarga</p>
+                <h3 className="text-[15px] font-bold text-gray-900">Target Finansial Keluarga</h3>
+                <p className="text-[13px] text-gray-400">Progres pencapaian tujuan</p>
               </div>
-              <span className="text-xs font-bold text-emerald-700">{goals.length} Target Aktif</span>
+              <span className="text-[13px] font-semibold text-gray-900 font-tabular">{goals.length} target</span>
             </div>
 
             <div className="space-y-4">
@@ -303,13 +267,16 @@ export default function DashboardPage() {
                 const percent = Math.min(100, Math.round((g.currentAmount / (g.targetAmount || 1)) * 100));
                 return (
                   <div key={g.id} className="space-y-1.5">
-                    <div className="flex justify-between text-xs">
-                      <span className="font-bold text-slate-800">{g.name}</span>
-                      <span className="font-semibold text-emerald-700">{percent}% ({formatCompactRupiah(g.currentAmount)} / {formatCompactRupiah(g.targetAmount)})</span>
+                    <div className="flex justify-between text-[13px]">
+                      <span className="font-medium text-gray-800">{g.name}</span>
+                      <span className="text-gray-500 font-tabular">
+                        <span className="font-semibold text-gray-900">{percent}%</span>
+                        <span className="ml-1.5 text-[12px]">({formatCompactRupiah(g.currentAmount)} / {formatCompactRupiah(g.targetAmount)})</span>
+                      </span>
                     </div>
-                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-gray-100">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-emerald-600 to-teal-500 transition-all duration-500"
+                        className="h-full rounded-full bg-emerald-600 transition-all duration-500"
                         style={{ width: `${percent}%` }}
                       />
                     </div>
@@ -318,31 +285,23 @@ export default function DashboardPage() {
               })}
             </div>
           </div>
-
         </div>
 
-        {/* Quick Access Grid to 8 Key Calculators */}
+        {/* ── Quick Calculators ── */}
         <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-base font-bold text-slate-900">Kalkulator Cepat (Quick Access)</h2>
-              <p className="text-xs text-slate-500">Akses langsung ke seluruh tools kalkulator syariah</p>
-            </div>
-          </div>
+          <h2 className="text-[15px] font-bold text-gray-900">Kalkulator Cepat</h2>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {quickCalculators.map((c, i) => {
               const Icon = c.icon;
               return (
                 <Link
                   key={i}
                   href={c.href}
-                  className="group flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white p-5 text-center transition-all hover:border-emerald-300 hover:shadow-md card-hover"
+                  className="group flex items-center gap-3 rounded-lg border border-gray-200 bg-white p-4 transition-colors hover:border-gray-300 hover:bg-gray-50"
                 >
-                  <div className={`flex h-12 w-12 items-center justify-center rounded-2xl border ${c.color} group-hover:scale-110 transition-transform`}>
-                    <Icon className="h-6 w-6" />
-                  </div>
-                  <span className="mt-3 text-xs font-bold text-slate-800 group-hover:text-emerald-700 transition-colors">
+                  <Icon className="h-4.5 w-4.5 shrink-0 text-emerald-700" />
+                  <span className="text-[13px] font-medium text-gray-800 group-hover:text-gray-900">
                     {c.title}
                   </span>
                 </Link>
@@ -351,21 +310,19 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {/* Daily Islamic Financial Wisdom / Hadits */}
-        <div className="rounded-3xl border border-amber-200 bg-gradient-to-r from-amber-50/80 via-yellow-50/50 to-emerald-50/60 p-6">
+        {/* ── Daily Wisdom ── */}
+        <div className="rounded-xl border border-gray-200 bg-white p-6">
           <div className="flex items-start gap-4">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-amber-500 text-white shadow-sm">
-              <Sparkles className="h-5 w-5" />
-            </div>
+            <Sparkles className="h-5 w-5 shrink-0 text-amber-500 mt-0.5" />
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-amber-900">
-                Tuntunan Finansial Islami Hari Ini
-              </span>
-              <blockquote className="mt-1 text-sm font-medium italic text-slate-800 leading-relaxed">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-2">
+                Tuntunan Finansial Hari Ini
+              </p>
+              <blockquote className="text-[15px] font-medium italic text-gray-700 leading-relaxed">
                 &ldquo;Tangan yang di atas (memberi) lebih baik daripada tangan yang di bawah (meminta-minta). Dan mulailah dari orang yang menjadi tanggunganmu.&rdquo;
               </blockquote>
-              <p className="mt-1.5 text-xs text-slate-500 font-semibold">
-                — Hadits Riwayat Al-Bukhari no. 1429 & Muslim no. 1036
+              <p className="mt-2 text-[13px] text-gray-400">
+                Hadits Riwayat Al-Bukhari no. 1429 & Muslim no. 1036
               </p>
             </div>
           </div>

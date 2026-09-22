@@ -126,20 +126,20 @@ export default function InvestmentPage() {
           </Link>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl flex items-center gap-2">
+              <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl flex items-center gap-2">
                 <TrendingUp className="h-7 w-7 text-emerald-600" />
                 Investasi Syariah & Profil Risiko
               </h1>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-gray-500">
                 Simulasikan compound return (bagi hasil) dan temukan profil risiko investasi syariah yang paling sesuai dengan keluarga Anda.
               </p>
             </div>
 
-            <div className="flex rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm">
+            <div className="flex rounded-2xl border border-gray-200 bg-white p-1.5 shadow-sm">
               <button
                 onClick={() => setActiveView('SIMULATOR')}
                 className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
-                  activeView === 'SIMULATOR' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600'
+                  activeView === 'SIMULATOR' ? 'bg-emerald-700 text-white shadow-sm' : 'text-gray-600'
                 }`}
               >
                 Kalkulator Compound
@@ -147,7 +147,7 @@ export default function InvestmentPage() {
               <button
                 onClick={() => setActiveView('PROFILER')}
                 className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
-                  activeView === 'PROFILER' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600'
+                  activeView === 'PROFILER' ? 'bg-emerald-700 text-white shadow-sm' : 'text-gray-600'
                 }`}
               >
                 Kuesioner Profil Risiko
@@ -161,16 +161,16 @@ export default function InvestmentPage() {
           <div className="space-y-8">
             {/* Top Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                <span className="text-[11px] font-semibold text-slate-500">Total Modal Disetor (Principal)</span>
-                <p className="mt-1 text-2xl font-black text-slate-900">{formatRupiah(growthResult.totalInvestedCapital)}</p>
-                <span className="text-[10px] text-slate-400 mt-1 block">
+              <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+                <span className="text-[11px] font-semibold text-gray-500">Total Modal Disetor (Principal)</span>
+                <p className="mt-1 text-2xl font-black text-gray-900">{formatRupiah(growthResult.totalInvestedCapital)}</p>
+                <span className="text-[10px] text-gray-400 mt-1 block">
                   Modal awal + setoran {tenorYears} tahun
                 </span>
               </div>
 
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                <span className="text-[11px] font-semibold text-slate-500">Potensi Nilai Akumulasi (FV)</span>
+              <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+                <span className="text-[11px] font-semibold text-gray-500">Potensi Nilai Akumulasi (FV)</span>
                 <p className="mt-1 text-2xl font-black text-emerald-700">{formatRupiah(growthResult.futureValue)}</p>
                 <span className="text-[10px] text-emerald-600 mt-1 block font-semibold">
                   Pertumbuhan nilai masa depan
@@ -188,12 +188,12 @@ export default function InvestmentPage() {
 
             {/* Main Form & Chart */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-              <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm lg:col-span-5 space-y-5">
-                <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-3">
+              <div className="rounded-xl border border-gray-200 bg-white p-6 sm:p-8 shadow-sm lg:col-span-5 space-y-5">
+                <h3 className="text-sm font-bold text-gray-900 border-b border-gray-100 pb-3">
                   Parameter Investasi
                 </h3>
 
-                <div className="space-y-4 text-xs font-semibold text-slate-700">
+                <div className="space-y-4 text-xs font-semibold text-gray-700">
                   <div>
                     <label className="block mb-1">Modal Awal Investasi (Lump Sum) (Rp)</label>
                     <input
@@ -201,7 +201,7 @@ export default function InvestmentPage() {
                       step="1000000"
                       value={initialLumpSum}
                       onChange={(e) => setInitialLumpSum(parseFloat(e.target.value) || 0)}
-                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600"
+                      className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
                     />
                   </div>
 
@@ -212,7 +212,7 @@ export default function InvestmentPage() {
                       step="500000"
                       value={monthlyDeposit}
                       onChange={(e) => setMonthlyDeposit(parseFloat(e.target.value) || 0)}
-                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600"
+                      className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
                     />
                   </div>
 
@@ -245,14 +245,14 @@ export default function InvestmentPage() {
                       onChange={(e) => setExpectedReturn(parseFloat(e.target.value))}
                       className="w-full accent-emerald-600"
                     />
-                    <span className="text-[10px] text-slate-400 mt-1 block">
+                    <span className="text-[10px] text-gray-400 mt-1 block">
                       Catatan: Nisbah bagi hasil bersifat indikatif sesuai kinerja portofolio syariah nyata.
                     </span>
                   </div>
 
                   <button
                     onClick={handleSave}
-                    className="w-full flex items-center justify-center gap-2 rounded-xl bg-emerald-600 py-2.5 text-xs font-bold text-white shadow hover:bg-emerald-700 transition pt-3"
+                    className="w-full flex items-center justify-center gap-2 rounded-xl bg-emerald-700 py-2.5 text-xs font-bold text-white shadow hover:bg-emerald-800 transition pt-3"
                   >
                     <Save className="h-3.5 w-3.5" />
                     <span>{saveSuccess ? 'Tersimpan ke Riwayat!' : 'Simpan Simulasi Ini'}</span>
@@ -261,11 +261,11 @@ export default function InvestmentPage() {
               </div>
 
               {/* Line Chart */}
-              <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-7 space-y-3">
-                <h3 className="text-sm font-bold text-slate-900">
+              <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm lg:col-span-7 space-y-3">
+                <h3 className="text-sm font-bold text-gray-900">
                   Kurva Pertumbuhan Investasi ({tenorYears} Tahun)
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-gray-500">
                   Perbandingan akumulasi modal disetor vs total nilai investasi setelah bagi hasil majemuk.
                 </p>
 
@@ -303,18 +303,18 @@ export default function InvestmentPage() {
         {/* VIEW 2: RISK PROFILER */}
         {activeView === 'PROFILER' && (
           <div className="space-y-8">
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="rounded-xl border border-gray-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
               <div>
-                <h3 className="text-base font-bold text-slate-900">Kuesioner Profil Toleransi Risiko</h3>
-                <p className="text-xs text-slate-500 mt-1">
+                <h3 className="text-base font-bold text-gray-900">Kuesioner Profil Toleransi Risiko</h3>
+                <p className="text-xs text-gray-500 mt-1">
                   Jawab 5 pertanyaan berikut untuk memetakan alokasi aset halal yang paling nyaman untuk ketenangan hati Anda.
                 </p>
               </div>
 
               <div className="space-y-6">
                 {questions.map((q, qIndex) => (
-                  <div key={qIndex} className="space-y-2 border-b border-slate-100 pb-5">
-                    <p className="text-xs font-bold text-slate-900">{q.q}</p>
+                  <div key={qIndex} className="space-y-2 border-b border-gray-100 pb-5">
+                    <p className="text-xs font-bold text-gray-900">{q.q}</p>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-2">
                       {q.options.map((opt, optIndex) => (
                         <button
@@ -327,7 +327,7 @@ export default function InvestmentPage() {
                           className={`rounded-xl border p-3 text-left text-xs transition ${
                             answers[qIndex] === opt.score
                               ? 'border-emerald-600 bg-emerald-50 text-emerald-900 font-bold ring-2 ring-emerald-600/20'
-                              : 'border-slate-200 text-slate-600 hover:bg-slate-50'
+                              : 'border-gray-200 text-gray-600 hover:bg-gray-50'
                           }`}
                         >
                           {opt.label}
@@ -342,13 +342,13 @@ export default function InvestmentPage() {
               <div className="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white p-6 space-y-3">
                 <div className="flex items-center gap-2">
                   <Sparkles className="h-5 w-5 text-amber-500" />
-                  <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Hasil Profil Risiko Anda:</span>
+                  <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">Hasil Profil Risiko Anda:</span>
                 </div>
                 <h3 className="text-xl font-black text-emerald-900">{riskProfile.title}</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">{riskProfile.description}</p>
+                <p className="text-xs text-gray-600 leading-relaxed">{riskProfile.description}</p>
 
                 <div className="pt-2">
-                  <p className="text-xs font-bold text-slate-900 mb-2">Instrumen Syariah yang Disarankan:</p>
+                  <p className="text-xs font-bold text-gray-900 mb-2">Instrumen Syariah yang Disarankan:</p>
                   <div className="flex flex-wrap gap-2">
                     {riskProfile.recommendedInstruments.map((inst, i) => (
                       <span key={i} className="rounded-xl border border-emerald-200 bg-white px-3 py-1.5 text-xs font-semibold text-emerald-800 shadow-sm">

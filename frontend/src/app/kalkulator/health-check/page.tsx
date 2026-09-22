@@ -105,18 +105,18 @@ export default function HealthCheckPage() {
           </Link>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl flex items-center gap-2">
+              <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl flex items-center gap-2">
                 <HeartPulse className="h-7 w-7 text-emerald-600" />
                 Cek Kesehatan Keuangan Syariah
               </h1>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-gray-500">
                 Audit 5 area pilar finansial keluarga: Dana Darurat, Beban Hutang, Tabungan, Investasi, & Kepatuhan Zakat.
               </p>
             </div>
 
             <button
               onClick={handleResetToStore}
-              className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 self-start sm:self-auto"
+              className="flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-50 self-start sm:self-auto"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Sinkronkan Ulang Data</span>
@@ -125,7 +125,7 @@ export default function HealthCheckPage() {
         </div>
 
         {/* Score Hero Overview */}
-        <div className="rounded-3xl border border-emerald-100 bg-white p-6 sm:p-8 shadow-sm">
+        <div className="rounded-xl border border-emerald-100 bg-white p-6 sm:p-8 shadow-sm">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-center">
             
             {/* Score & Category */}
@@ -134,15 +134,15 @@ export default function HealthCheckPage() {
                 ● Status: {result.categoryLabel}
               </span>
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Total Skor Kesehatan</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-gray-400">Total Skor Kesehatan</p>
                 <div className="mt-1 flex items-baseline justify-center lg:justify-start gap-2">
-                  <span className="text-6xl sm:text-7xl font-black tracking-tight text-slate-900">
+                  <span className="text-6xl sm:text-7xl font-black tracking-tight text-gray-900">
                     {result.totalScore}
                   </span>
-                  <span className="text-lg font-bold text-slate-400">/ 100</span>
+                  <span className="text-lg font-bold text-gray-400">/ 100</span>
                 </div>
               </div>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <p className="text-xs text-gray-600 leading-relaxed">
                 {result.totalScore >= 81
                   ? 'Keuangan keluarga Anda berada dalam kondisi prima, tangguh menghadapi risiko tidak terduga dan patuh syariat.'
                   : result.totalScore >= 61
@@ -153,7 +153,7 @@ export default function HealthCheckPage() {
               <div className="pt-2 flex flex-wrap gap-2 justify-center lg:justify-start">
                 <button
                   onClick={handleSave}
-                  className="flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white shadow hover:bg-emerald-700 transition"
+                  className="flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 text-xs font-bold text-white shadow hover:bg-emerald-800 transition"
                 >
                   <Save className="h-3.5 w-3.5" />
                   <span>{saveSuccess ? 'Tersimpan!' : 'Simpan Hasil Audit'}</span>
@@ -183,59 +183,59 @@ export default function HealthCheckPage() {
 
         {/* 5 Area Sub-Score Cards */}
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 text-center">
+          <div className="rounded-2xl border border-gray-200 bg-white p-4 text-center">
             <ShieldCheck className="h-5 w-5 mx-auto text-blue-600 mb-1" />
-            <p className="text-[11px] text-slate-500 font-semibold">Dana Darurat</p>
-            <p className="text-xl font-bold text-slate-900 mt-1">{result.emergencyScore}/100</p>
-            <span className="text-[10px] text-slate-400">Bobot 25%</span>
+            <p className="text-[11px] text-gray-500 font-semibold">Dana Darurat</p>
+            <p className="text-xl font-bold text-gray-900 mt-1">{result.emergencyScore}/100</p>
+            <span className="text-[10px] text-gray-400">Bobot 25%</span>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 text-center">
+          <div className="rounded-2xl border border-gray-200 bg-white p-4 text-center">
             <Scale className="h-5 w-5 mx-auto text-rose-600 mb-1" />
-            <p className="text-[11px] text-slate-500 font-semibold">Beban Hutang</p>
-            <p className="text-xl font-bold text-slate-900 mt-1">{result.debtScore}/100</p>
-            <span className="text-[10px] text-slate-400">Bobot 25%</span>
+            <p className="text-[11px] text-gray-500 font-semibold">Beban Hutang</p>
+            <p className="text-xl font-bold text-gray-900 mt-1">{result.debtScore}/100</p>
+            <span className="text-[10px] text-gray-400">Bobot 25%</span>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 text-center">
+          <div className="rounded-2xl border border-gray-200 bg-white p-4 text-center">
             <Wallet className="h-5 w-5 mx-auto text-teal-600 mb-1" />
-            <p className="text-[11px] text-slate-500 font-semibold">Tabungan</p>
-            <p className="text-xl font-bold text-slate-900 mt-1">{result.savingsScore}/100</p>
-            <span className="text-[10px] text-slate-400">Bobot 20%</span>
+            <p className="text-[11px] text-gray-500 font-semibold">Tabungan</p>
+            <p className="text-xl font-bold text-gray-900 mt-1">{result.savingsScore}/100</p>
+            <span className="text-[10px] text-gray-400">Bobot 20%</span>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 text-center">
+          <div className="rounded-2xl border border-gray-200 bg-white p-4 text-center">
             <TrendingUp className="h-5 w-5 mx-auto text-indigo-600 mb-1" />
-            <p className="text-[11px] text-slate-500 font-semibold">Investasi</p>
-            <p className="text-xl font-bold text-slate-900 mt-1">{result.investmentScore}/100</p>
-            <span className="text-[10px] text-slate-400">Bobot 20%</span>
+            <p className="text-[11px] text-gray-500 font-semibold">Investasi</p>
+            <p className="text-xl font-bold text-gray-900 mt-1">{result.investmentScore}/100</p>
+            <span className="text-[10px] text-gray-400">Bobot 20%</span>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 text-center col-span-2 sm:col-span-1">
+          <div className="rounded-2xl border border-gray-200 bg-white p-4 text-center col-span-2 sm:col-span-1">
             <Coins className="h-5 w-5 mx-auto text-amber-600 mb-1" />
-            <p className="text-[11px] text-slate-500 font-semibold">Zakat</p>
+            <p className="text-[11px] text-gray-500 font-semibold">Zakat</p>
             <p className="text-xl font-bold text-emerald-700 mt-1">{result.zakatScore}/100</p>
-            <span className="text-[10px] text-slate-400">Bobot 10%</span>
+            <span className="text-[10px] text-gray-400">Bobot 10%</span>
           </div>
         </div>
 
         {/* Interactive Audit Input Form */}
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
-          <div className="border-b border-slate-100 pb-4">
-            <h2 className="text-base font-bold text-slate-900">Uji Ulang Angka Finansial Anda</h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+        <div className="rounded-xl border border-gray-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="border-b border-gray-100 pb-4">
+            <h2 className="text-base font-bold text-gray-900">Uji Ulang Angka Finansial Anda</h2>
+            <p className="text-xs text-gray-500 mt-0.5">
               Sesuaikan nilai di bawah untuk melihat bagaimana perubahan variabel mempengaruhi skor kesehatan keuangan secara instan.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 text-xs font-semibold text-slate-700">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 text-xs font-semibold text-gray-700">
             <div>
               <label className="block mb-1">Total Pemasukan Bulanan (Rp)</label>
               <input
                 type="number"
                 value={income}
                 onChange={(e) => setIncome(parseFloat(e.target.value) || 0)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600"
+                className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
               />
             </div>
 
@@ -245,7 +245,7 @@ export default function HealthCheckPage() {
                 type="number"
                 value={expense}
                 onChange={(e) => setExpense(parseFloat(e.target.value) || 0)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600"
+                className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
               />
             </div>
 
@@ -255,9 +255,9 @@ export default function HealthCheckPage() {
                 type="number"
                 value={emergency}
                 onChange={(e) => setEmergency(parseFloat(e.target.value) || 0)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600"
+                className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
               />
-              <span className="text-[10px] text-slate-400 mt-0.5 block">
+              <span className="text-[10px] text-gray-400 mt-0.5 block">
                 Mencukupi {(emergency / (expense || 1)).toFixed(1)}x pengeluaran bulanan
               </span>
             </div>
@@ -268,9 +268,9 @@ export default function HealthCheckPage() {
                 type="number"
                 value={debtPayment}
                 onChange={(e) => setDebtPayment(parseFloat(e.target.value) || 0)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600"
+                className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
               />
-              <span className="text-[10px] text-slate-400 mt-0.5 block">
+              <span className="text-[10px] text-gray-400 mt-0.5 block">
                 Rasio hutang: {((debtPayment / (income || 1)) * 100).toFixed(1)}% (Maks. ideal: 30%)
               </span>
             </div>
@@ -281,7 +281,7 @@ export default function HealthCheckPage() {
                 type="number"
                 value={savingsMonthly}
                 onChange={(e) => setSavingsMonthly(parseFloat(e.target.value) || 0)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600"
+                className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
               />
             </div>
 
@@ -291,14 +291,14 @@ export default function HealthCheckPage() {
                 type="number"
                 value={totalInvestments}
                 onChange={(e) => setTotalInvestments(parseFloat(e.target.value) || 0)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600"
+                className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
               />
             </div>
 
-            <div className="sm:col-span-2 lg:col-span-3 border-t border-slate-100 pt-4 flex items-center justify-between">
+            <div className="sm:col-span-2 lg:col-span-3 border-t border-gray-100 pt-4 flex items-center justify-between">
               <div>
-                <span className="block font-bold text-slate-900">Kepatuhan Zakat Mal</span>
-                <span className="text-slate-500 text-[11px]">
+                <span className="block font-bold text-gray-900">Kepatuhan Zakat Mal</span>
+                <span className="text-gray-500 text-[11px]">
                   Apakah Anda sudah menunaikan zakat jika harta simpanan telah mencapai nisab?
                 </span>
               </div>
@@ -309,8 +309,8 @@ export default function HealthCheckPage() {
                   onChange={(e) => setHasPaidZakat(e.target.checked)}
                   className="sr-only peer"
                 />
-                <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600" />
-                <span className="ml-3 text-xs font-bold text-slate-700">
+                <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-700" />
+                <span className="ml-3 text-xs font-bold text-gray-700">
                   {hasPaidZakat ? 'Sudah Menunaikan' : 'Belum'}
                 </span>
               </label>
@@ -320,12 +320,12 @@ export default function HealthCheckPage() {
 
         {/* Actionable Recommendations List */}
         <div className="space-y-4">
-          <h2 className="text-base font-bold text-slate-900">Rekomendasi Langkah Nyata</h2>
+          <h2 className="text-base font-bold text-gray-900">Rekomendasi Langkah Nyata</h2>
           <div className="space-y-3">
             {result.recommendations.map((rec, i) => (
               <div
                 key={i}
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
@@ -340,9 +340,9 @@ export default function HealthCheckPage() {
                     >
                       {rec.area}
                     </span>
-                    <h4 className="text-xs font-bold text-slate-900">{rec.title}</h4>
+                    <h4 className="text-xs font-bold text-gray-900">{rec.title}</h4>
                   </div>
-                  <p className="text-xs text-slate-600 leading-relaxed">{rec.advice}</p>
+                  <p className="text-xs text-gray-600 leading-relaxed">{rec.advice}</p>
                 </div>
 
                 {rec.actionUrl && (

@@ -44,11 +44,11 @@ export default function InflationCalculatorPage() {
             <span>Kembali ke Dashboard</span>
           </Link>
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl flex items-center gap-2">
+            <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl flex items-center gap-2">
               <Percent className="h-7 w-7 text-cyan-600" />
               Kalkulator Kenaikan Inflasi & Daya Beli
             </h1>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-gray-500">
               Pahami bagaimana inflasi mengikis nilai uang tunai dan hitung imbal hasil riil portofolio syariah Anda.
             </p>
           </div>
@@ -56,18 +56,18 @@ export default function InflationCalculatorPage() {
 
         {/* 3 Key Metrics */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-slate-500">Biaya Setara di Masa Depan</span>
+          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+            <span className="text-[11px] font-semibold text-gray-500">Biaya Setara di Masa Depan</span>
             <p className="mt-1 text-2xl font-black text-rose-600">{formatRupiah(futureCostEquivalent)}</p>
-            <span className="text-[10px] text-slate-400 mt-1 block">
+            <span className="text-[10px] text-gray-400 mt-1 block">
               Dibutuhkan dalam {tenorYears} tahun untuk daya beli setara
             </span>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-slate-500">Daya Beli Uang Anda Nanti</span>
+          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+            <span className="text-[11px] font-semibold text-gray-500">Daya Beli Uang Anda Nanti</span>
             <p className="mt-1 text-2xl font-black text-amber-700">{formatRupiah(futurePurchasingPower)}</p>
-            <span className="text-[10px] text-slate-400 mt-1 block">
+            <span className="text-[10px] text-gray-400 mt-1 block">
               Nilai riil dari {formatRupiah(presentValue)} jika hanya disimpan di kas
             </span>
           </div>
@@ -82,12 +82,12 @@ export default function InflationCalculatorPage() {
         </div>
 
         {/* Controls */}
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
-          <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-3">
+        <div className="rounded-xl border border-gray-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
+          <h3 className="text-sm font-bold text-gray-900 border-b border-gray-100 pb-3">
             Parameter Simulasi Inflasi
           </h3>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-xs font-semibold text-slate-700">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-xs font-semibold text-gray-700">
             <div>
               <label className="block mb-1">Nilai Uang Saat Ini (Rp)</label>
               <input
@@ -95,7 +95,7 @@ export default function InflationCalculatorPage() {
                 step="5000000"
                 value={presentValue}
                 onChange={(e) => setPresentValue(parseFloat(e.target.value) || 0)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600"
+                className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
               />
             </div>
 

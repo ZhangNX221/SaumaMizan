@@ -94,11 +94,11 @@ export default function CashFlowPage() {
           </Link>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl flex items-center gap-2">
+              <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl flex items-center gap-2">
                 <Wallet className="h-7 w-7 text-emerald-600" />
                 Arus Kas & Budgeting Keluarga Islam
               </h1>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-gray-500">
                 Pencatatan cash flow bulanan dengan pedoman alokasi syariah (Kebutuhan Pokok, Kebaikan & Tabungan).
               </p>
             </div>
@@ -108,31 +108,31 @@ export default function CashFlowPage() {
         {/* 3 Overview Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-slate-500 flex items-center gap-1">
+            <span className="text-[11px] font-semibold text-gray-500 flex items-center gap-1">
               <ArrowUpRight className="h-3.5 w-3.5 text-emerald-600" />
               Total Pemasukan Bulanan
             </span>
             <p className="mt-1 text-2xl font-black text-emerald-900">{formatRupiah(totalIncome)}</p>
-            <span className="text-[10px] text-slate-400 mt-1 block">{incomes.length} Sumber Pendapatan</span>
+            <span className="text-[10px] text-gray-400 mt-1 block">{incomes.length} Sumber Pendapatan</span>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-slate-500 flex items-center gap-1">
+          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+            <span className="text-[11px] font-semibold text-gray-500 flex items-center gap-1">
               <ArrowDownRight className="h-3.5 w-3.5 text-rose-600" />
               Total Pengeluaran Rutin
             </span>
-            <p className="mt-1 text-2xl font-black text-slate-900">{formatRupiah(totalExpense)}</p>
-            <span className="text-[10px] text-slate-400 mt-1 block">{expenses.length} Pos Alokasi</span>
+            <p className="mt-1 text-2xl font-black text-gray-900">{formatRupiah(totalExpense)}</p>
+            <span className="text-[10px] text-gray-400 mt-1 block">{expenses.length} Pos Alokasi</span>
           </div>
 
           <div className={`rounded-2xl border p-5 shadow-sm ${
             surplus >= 0 ? 'bg-gradient-to-br from-emerald-50 to-teal-50/50 border-emerald-200' : 'bg-rose-50 border-rose-200'
           }`}>
-            <span className="text-[11px] font-bold text-slate-700">Surplus Bersih Bulanan</span>
+            <span className="text-[11px] font-bold text-gray-700">Surplus Bersih Bulanan</span>
             <p className={`mt-1 text-2xl font-black ${surplus >= 0 ? 'text-emerald-700' : 'text-rose-600'}`}>
               {formatRupiah(surplus)}
             </p>
-            <span className="text-[10px] text-slate-500 mt-1 block">
+            <span className="text-[10px] text-gray-500 mt-1 block">
               {surplus >= 0 ? 'Dapat dialokasikan ke investasi & infaq' : 'Defisit! Evaluasi pos pengeluaran'}
             </span>
           </div>
@@ -142,12 +142,12 @@ export default function CashFlowPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           
           {/* Incomes List */}
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="text-sm font-bold text-slate-900">Daftar Sumber Pemasukan</h3>
+          <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm space-y-4">
+            <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+              <h3 className="text-sm font-bold text-gray-900">Daftar Sumber Pemasukan</h3>
               <button
                 onClick={() => setShowAddIncome(true)}
-                className="flex items-center gap-1 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700 transition"
+                className="flex items-center gap-1 rounded-xl bg-emerald-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-800 transition"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Tambah</span>
@@ -156,9 +156,9 @@ export default function CashFlowPage() {
 
             <div className="space-y-2.5">
               {incomes.map((inc) => (
-                <div key={inc.id} className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/70 p-3 text-xs">
+                <div key={inc.id} className="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50/70 p-3 text-xs">
                   <div>
-                    <p className="font-bold text-slate-900">{inc.title}</p>
+                    <p className="font-bold text-gray-900">{inc.title}</p>
                     <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[9px] font-semibold text-emerald-800">
                       {inc.category}
                     </span>
@@ -167,7 +167,7 @@ export default function CashFlowPage() {
                     <span className="font-extrabold text-emerald-700">{formatRupiah(inc.amount)}</span>
                     <button
                       onClick={() => removeIncome(inc.id)}
-                      className="text-slate-400 hover:text-rose-600 transition"
+                      className="text-gray-400 hover:text-rose-600 transition"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -178,9 +178,9 @@ export default function CashFlowPage() {
           </div>
 
           {/* Expenses List */}
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="text-sm font-bold text-slate-900">Daftar Pos Pengeluaran</h3>
+          <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm space-y-4">
+            <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+              <h3 className="text-sm font-bold text-gray-900">Daftar Pos Pengeluaran</h3>
               <button
                 onClick={() => setShowAddExpense(true)}
                 className="flex items-center gap-1 rounded-xl bg-slate-800 px-3 py-1.5 text-xs font-bold text-white hover:bg-slate-900 transition"
@@ -192,18 +192,18 @@ export default function CashFlowPage() {
 
             <div className="space-y-2.5">
               {expenses.map((exp) => (
-                <div key={exp.id} className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/70 p-3 text-xs">
+                <div key={exp.id} className="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50/70 p-3 text-xs">
                   <div>
-                    <p className="font-bold text-slate-900">{exp.title}</p>
-                    <span className="rounded bg-slate-200 px-1.5 py-0.5 text-[9px] font-semibold text-slate-700">
+                    <p className="font-bold text-gray-900">{exp.title}</p>
+                    <span className="rounded bg-slate-200 px-1.5 py-0.5 text-[9px] font-semibold text-gray-700">
                       {exp.category}
                     </span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="font-extrabold text-slate-900">{formatRupiah(exp.amount)}</span>
+                    <span className="font-extrabold text-gray-900">{formatRupiah(exp.amount)}</span>
                     <button
                       onClick={() => removeExpense(exp.id)}
-                      className="text-slate-400 hover:text-rose-600 transition"
+                      className="text-gray-400 hover:text-rose-600 transition"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -222,7 +222,7 @@ export default function CashFlowPage() {
           title="Tambah Sumber Pemasukan"
           description="Catat pemasukan rutin bulanan keluarga dari berbagai sumber halal."
         >
-          <form onSubmit={handleAddIncome} className="space-y-4 text-xs font-semibold text-slate-700">
+          <form onSubmit={handleAddIncome} className="space-y-4 text-xs font-semibold text-gray-700">
             <div>
               <label className="block mb-1">Nama Pemasukan</label>
               <input
@@ -231,7 +231,7 @@ export default function CashFlowPage() {
                 placeholder="Contoh: Honor Mengajar"
                 value={incomeTitle}
                 onChange={(e) => setIncomeTitle(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+                className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none"
                 autoFocus
               />
             </div>
@@ -240,7 +240,7 @@ export default function CashFlowPage() {
               <select
                 value={incomeCategory}
                 onChange={(e) => setIncomeCategory(e.target.value as any)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+                className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none"
               >
                 <option value="GAJI">Gaji Pokok</option>
                 <option value="USAHA">Usaha / Bisnis</option>
@@ -257,21 +257,21 @@ export default function CashFlowPage() {
                 placeholder="0"
                 value={incomeAmount}
                 onChange={(e) => setIncomeAmount(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+                className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none"
               />
             </div>
 
-            <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
+            <div className="flex justify-end gap-2 pt-2 border-t border-gray-100">
               <button
                 type="button"
                 onClick={() => setShowAddIncome(false)}
-                className="rounded-xl px-4 py-2 text-slate-600 hover:bg-slate-100 transition"
+                className="rounded-xl px-4 py-2 text-gray-600 hover:bg-gray-100 transition"
               >
                 Batal
               </button>
               <button
                 type="submit"
-                className="rounded-xl bg-emerald-600 px-4 py-2 font-bold text-white hover:bg-emerald-700 shadow-sm transition"
+                className="rounded-xl bg-emerald-700 px-4 py-2 font-bold text-white hover:bg-emerald-800 shadow-sm transition"
               >
                 Simpan
               </button>
@@ -286,7 +286,7 @@ export default function CashFlowPage() {
           title="Tambah Pos Pengeluaran"
           description="Alokasikan pengeluaran keluarga sesuai prinsip proporsionalitas syariah."
         >
-          <form onSubmit={handleAddExpense} className="space-y-4 text-xs font-semibold text-slate-700">
+          <form onSubmit={handleAddExpense} className="space-y-4 text-xs font-semibold text-gray-700">
             <div>
               <label className="block mb-1">Nama Pengeluaran</label>
               <input
@@ -295,7 +295,7 @@ export default function CashFlowPage() {
                 placeholder="Contoh: Belanja Bulanan"
                 value={expenseTitle}
                 onChange={(e) => setExpenseTitle(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+                className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none"
                 autoFocus
               />
             </div>
@@ -304,7 +304,7 @@ export default function CashFlowPage() {
               <select
                 value={expenseCategory}
                 onChange={(e) => setExpenseCategory(e.target.value as any)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+                className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none"
               >
                 <option value="MAKANAN">Makanan & Sembako</option>
                 <option value="TEMPAT_TINGGAL">Tempat Tinggal & Listrik</option>
@@ -325,21 +325,21 @@ export default function CashFlowPage() {
                 placeholder="0"
                 value={expenseAmount}
                 onChange={(e) => setExpenseAmount(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+                className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none"
               />
             </div>
 
-            <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
+            <div className="flex justify-end gap-2 pt-2 border-t border-gray-100">
               <button
                 type="button"
                 onClick={() => setShowAddExpense(false)}
-                className="rounded-xl px-4 py-2 text-slate-600 hover:bg-slate-100 transition"
+                className="rounded-xl px-4 py-2 text-gray-600 hover:bg-gray-100 transition"
               >
                 Batal
               </button>
               <button
                 type="submit"
-                className="rounded-xl bg-emerald-600 px-4 py-2 font-bold text-white hover:bg-emerald-700 shadow-sm transition"
+                className="rounded-xl bg-emerald-700 px-4 py-2 font-bold text-white hover:bg-emerald-800 shadow-sm transition"
               >
                 Simpan
               </button>

@@ -84,18 +84,18 @@ export default function FaraidCalculatorPage() {
           </Link>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl flex items-center gap-2">
+              <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl flex items-center gap-2">
                 <Award className="h-7 w-7 text-purple-600" />
                 Kalkulator Waris Islam (Faraid)
               </h1>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-gray-500">
                 Simulasi pembagian porsi waris syariah Dzawil Furudh dan Ashabah sesuai hukum fiqih mawaris Islam.
               </p>
             </div>
 
             <button
               onClick={handleSave}
-              className="flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow hover:bg-emerald-700 transition self-start sm:self-auto"
+              className="flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white shadow hover:bg-emerald-800 transition self-start sm:self-auto"
             >
               <Save className="h-3.5 w-3.5" />
               <span>{saveSuccess ? 'Tersimpan!' : 'Simpan Pembagian'}</span>
@@ -105,13 +105,13 @@ export default function FaraidCalculatorPage() {
 
         {/* 3 Summary Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-slate-500">Total Harta Warisan Kotor</span>
-            <p className="mt-1 text-2xl font-black text-slate-900">{formatRupiah(result.grossEstate)}</p>
+          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+            <span className="text-[11px] font-semibold text-gray-500">Total Harta Warisan Kotor</span>
+            <p className="mt-1 text-2xl font-black text-gray-900">{formatRupiah(result.grossEstate)}</p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-slate-500">Biaya Jenazah, Hutang & Wasiat</span>
+          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+            <span className="text-[11px] font-semibold text-gray-500">Biaya Jenazah, Hutang & Wasiat</span>
             <p className="mt-1 text-2xl font-black text-rose-600">-{formatRupiah(result.totalDeductions)}</p>
           </div>
 
@@ -124,12 +124,12 @@ export default function FaraidCalculatorPage() {
         {/* Inputs & Ahli Waris Selector */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm lg:col-span-5 space-y-5">
-            <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-3">
+          <div className="rounded-xl border border-gray-200 bg-white p-6 sm:p-8 shadow-sm lg:col-span-5 space-y-5">
+            <h3 className="text-sm font-bold text-gray-900 border-b border-gray-100 pb-3">
               Informasi Pewaris & Kewajiban
             </h3>
 
-            <div className="space-y-4 text-xs font-semibold text-slate-700">
+            <div className="space-y-4 text-xs font-semibold text-gray-700">
               <div>
                 <label className="block mb-1">Total Nilai Harta Peninggalan (Rp)</label>
                 <input
@@ -137,7 +137,7 @@ export default function FaraidCalculatorPage() {
                   step="50000000"
                   value={totalEstate}
                   onChange={(e) => setTotalEstate(parseFloat(e.target.value) || 0)}
-                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600"
+                  className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
                 />
               </div>
 
@@ -149,7 +149,7 @@ export default function FaraidCalculatorPage() {
                     step="1000000"
                     value={funeralCost}
                     onChange={(e) => setFuneralCost(parseFloat(e.target.value) || 0)}
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600"
+                    className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
                   />
                 </div>
                 <div>
@@ -159,7 +159,7 @@ export default function FaraidCalculatorPage() {
                     step="1000000"
                     value={debts}
                     onChange={(e) => setDebts(parseFloat(e.target.value) || 0)}
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600"
+                    className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
                   />
                 </div>
               </div>
@@ -173,7 +173,7 @@ export default function FaraidCalculatorPage() {
                     className={`rounded-xl border p-2.5 text-center transition ${
                       deceasedGender === 'MALE'
                         ? 'border-emerald-600 bg-emerald-50 text-emerald-900 font-bold'
-                        : 'border-slate-200 text-slate-600'
+                        : 'border-gray-200 text-gray-600'
                     }`}
                   >
                     Pria (Suami / Ayah)
@@ -184,7 +184,7 @@ export default function FaraidCalculatorPage() {
                     className={`rounded-xl border p-2.5 text-center transition ${
                       deceasedGender === 'FEMALE'
                         ? 'border-emerald-600 bg-emerald-50 text-emerald-900 font-bold'
-                        : 'border-slate-200 text-slate-600'
+                        : 'border-gray-200 text-gray-600'
                     }`}
                   >
                     Wanita (Istri / Ibu)
@@ -193,7 +193,7 @@ export default function FaraidCalculatorPage() {
               </div>
 
               {/* Ahli Waris Toggles */}
-              <div className="border-t border-slate-100 pt-4 space-y-3">
+              <div className="border-t border-gray-100 pt-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <span>Meninggalkan Pasangan ({deceasedGender === 'MALE' ? 'Istri' : 'Suami'}):</span>
                   <input
@@ -259,14 +259,14 @@ export default function FaraidCalculatorPage() {
 
           {/* Results Table */}
           <div className="space-y-6 lg:col-span-7">
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
-              <h3 className="text-sm font-bold text-slate-900">
+            <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm space-y-4">
+              <h3 className="text-sm font-bold text-gray-900">
                 Tabel Distribusi Waris (Faraid)
               </h3>
 
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-slate-200 text-slate-500 bg-slate-50">
+                  <thead className="border-b border-gray-200 text-gray-500 bg-gray-50">
                     <tr>
                       <th className="p-2.5 font-semibold">Ahli Waris</th>
                       <th className="p-2.5 font-semibold">Bagian Syariat</th>
@@ -274,15 +274,15 @@ export default function FaraidCalculatorPage() {
                       <th className="p-2.5 font-semibold text-right">Per Orang</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 text-slate-800">
+                  <tbody className="divide-y divide-slate-100 text-gray-800">
                     {result.heirs.map((h, i) => (
-                      <tr key={i} className="hover:bg-slate-50/70">
+                      <tr key={i} className="hover:bg-gray-50/70">
                         <td className="p-2.5 font-bold">
-                          <p className="text-slate-900">{h.relationship}</p>
-                          <span className="text-[10px] text-slate-400 font-normal">{h.dalilNote}</span>
+                          <p className="text-gray-900">{h.relationship}</p>
+                          <span className="text-[10px] text-gray-400 font-normal">{h.dalilNote}</span>
                         </td>
                         <td className="p-2.5 text-emerald-700 font-semibold">{h.fractionLabel}</td>
-                        <td className="p-2.5 font-bold text-right text-slate-900">{formatRupiah(h.totalAmount)}</td>
+                        <td className="p-2.5 font-bold text-right text-gray-900">{formatRupiah(h.totalAmount)}</td>
                         <td className="p-2.5 text-right font-extrabold text-emerald-700">{formatRupiah(h.amountPerPerson)}</td>
                       </tr>
                     ))}
@@ -292,12 +292,12 @@ export default function FaraidCalculatorPage() {
             </div>
 
             {/* Notes */}
-            <div className="rounded-3xl border border-purple-100 bg-purple-50/50 p-5 text-xs text-purple-900 space-y-2">
+            <div className="rounded-xl border border-purple-100 bg-purple-50/50 p-5 text-xs text-purple-900 space-y-2">
               <div className="flex items-center gap-2 font-bold">
                 <BookOpen className="h-4 w-4 text-purple-700" />
                 <span>Rujukan Fiqih Mawaris Islam</span>
               </div>
-              <ul className="list-disc list-inside space-y-1 text-slate-600">
+              <ul className="list-disc list-inside space-y-1 text-gray-600">
                 {result.shariaNotes.map((note, idx) => (
                   <li key={idx}>{note}</li>
                 ))}
