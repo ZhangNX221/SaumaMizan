@@ -8,8 +8,6 @@ import {
   Plus,
   Trash2,
   PieChart as PieIcon,
-  ShieldCheck,
-  Coins,
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -22,9 +20,23 @@ import { AppShell } from '@/components/layout/AppShell';
 import { useFamilyStore } from '@/lib/store/useFamilyStore';
 import { formatRupiah, formatCompactRupiah } from '@/lib/utils/formatters';
 import { Modal } from '@/components/ui/Modal';
+import { AssetItem, LiabilityItem } from '@/lib/types';
 
 const ASSET_COLORS = ['#047857', '#0d9488', '#0284c7', '#d97706', '#6366f1', '#ec4899', '#8b5cf6'];
 
+const CATEGORY_LABELS: Record<string, string> = {
+  KAS: 'Kas Tunai',
+  TABUNGAN: 'Tabungan Bank',
+  DEPOSITO_SYARIAH: 'Deposito Syariah',
+  EMAS: 'Logam Mulia / Emas',
+  REKSADANA_SYARIAH: 'Reksadana Syariah',
+  SAHAM_SYARIAH: 'Saham Syariah',
+  SUKUK: 'Sukuk / Obligasi',
+  PROPERTI: 'Properti & Tanah',
+  KENDARAAN: 'Kendaraan',
+  USAHA: 'Modal Usaha',
+  PIUTANG: 'Piutang Lancar',
+};
 
 export default function FamilyWealthPage() {
   const {
@@ -42,14 +54,14 @@ export default function FamilyWealthPage() {
   const [showAddAsset, setShowAddAsset] = useState(false);
   const [assetName, setAssetName] = useState('');
   const [assetValue, setAssetValue] = useState('');
-  const [assetCategory, setAssetCategory] = useState<any>('TABUNGAN');
+  const [assetCategory, setAssetCategory] = useState<AssetItem['category']>('TABUNGAN');
   const [isZakatable, setIsZakatable] = useState(true);
 
   const [showAddLiability, setShowAddLiability] = useState(false);
   const [liabilityName, setLiabilityName] = useState('');
   const [liabilityRemaining, setLiabilityRemaining] = useState('');
   const [monthlyInstallment, setMonthlyInstallment] = useState('');
-  const [liabilityType, setLiabilityType] = useState<any>('MURABAHAH');
+  const [liabilityType, setLiabilityType] = useState<LiabilityItem['type']>('MURABAHAH');
 
   const totalAssets = getTotalAssets();
   const totalLiabilities = getTotalLiabilities();
@@ -148,9 +160,10 @@ export default function FamilyWealthPage() {
         </div>
 
         {/* Pie Distribution & Visuals */}
-        <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div className="space-y-2 max-w-md">
+        <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm space-y-6">
+          {/* Header & Deskripsi */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-100 pb-4">
+            <div className="space-y-1 max-w-xl">
               <h3 className="text-base font-bold text-gray-900 flex items-center gap-2">
                 <PieIcon className="h-5 w-5 text-emerald-600" />
                 Distribusi Kategori Aset Keluarga
@@ -160,27 +173,117 @@ export default function FamilyWealthPage() {
               </p>
             </div>
 
-            <div className="h-48 w-48 sm:h-56 sm:w-56 shrink-0">
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={pieData}
-                    dataKey="value"
-                    nameKey="name"
-                    cx="50%"
-                    cy="50%"
-                    innerRadius={45}
-                    outerRadius={75}
-                    paddingAngle={3}
-                  >
-                    {pieData.map((_, index) => (
-                      <Cell key={`cell-${index}`} fill={ASSET_COLORS[index % ASSET_COLORS.length]} />
-                    ))}
-                  </Pie>
-                  <Tooltip formatter={(val: any) => formatRupiah(Number(val))} />
-                </PieChart>
-              </ResponsiveContainer>
+            {/* Quick Metrics Badges */}
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <div className="rounded-xl border border-gray-200 bg-gray-50/80 px-3.5 py-2">
+                <span className="text-[10px] font-semibold text-gray-400 block uppercase tracking-wider">Kategori</span>
+                <span className="text-sm font-bold text-gray-900 font-tabular">{pieData.length} Jenis Aset</span>
+              </div>
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 px-3.5 py-2">
+                <span className="text-[10px] font-semibold text-emerald-700 block uppercase tracking-wider">Total Portofolio</span>
+                <span className="text-sm font-black text-emerald-700 font-tabular">{formatCompactRupiah(totalAssets)}</span>
+              </div>
             </div>
+          </div>
+
+          {/* Breakdown List & Donut Chart */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            
+            {/* Center/Left: Category Breakdown Cards with Progress Bars */}
+            <div className="lg:col-span-8">
+              {pieData.length > 0 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {pieData.map((item, idx) => {
+                    const color = ASSET_COLORS[idx % ASSET_COLORS.length];
+                    const percent = totalAssets > 0 ? ((item.value / totalAssets) * 100).toFixed(1) : '0';
+                    const friendlyName = CATEGORY_LABELS[item.name] || item.name;
+
+                    return (
+                      <div
+                        key={item.name}
+                        className="rounded-xl border border-gray-100 bg-gray-50/60 p-3 hover:bg-gray-50 hover:border-gray-200 transition-colors"
+                      >
+                        <div className="flex items-center justify-between mb-1.5">
+                          <div className="flex items-center gap-2 truncate pr-2">
+                            <span
+                              className="h-2.5 w-2.5 rounded-full shrink-0"
+                              style={{ backgroundColor: color }}
+                            />
+                            <span className="text-xs font-semibold text-gray-800 truncate" title={friendlyName}>
+                              {friendlyName}
+                            </span>
+                          </div>
+                          <span className="text-xs font-bold text-gray-900 font-tabular shrink-0">
+                            {percent}%
+                          </span>
+                        </div>
+
+                        <div className="flex items-center justify-between text-[11px] text-gray-500 mb-1.5 font-tabular">
+                          <span>Nominal</span>
+                          <span className="font-semibold text-gray-700">{formatRupiah(item.value)}</span>
+                        </div>
+
+                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-gray-200/80">
+                          <div
+                            className="h-full rounded-full transition-all duration-500"
+                            style={{ width: `${percent}%`, backgroundColor: color }}
+                          />
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="py-8 text-center text-xs text-gray-400 border border-dashed border-gray-200 rounded-xl">
+                  Belum ada aset yang dicatat. Klik &ldquo;Tambah Aset&rdquo; di bawah untuk melengkapi data.
+                </div>
+              )}
+            </div>
+
+            {/* Right: Doughnut Chart with Center Metric */}
+            <div className="lg:col-span-4 flex flex-col items-center justify-center">
+              <div className="relative h-52 w-52 sm:h-56 sm:w-56">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={pieData}
+                      dataKey="value"
+                      nameKey="name"
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={55}
+                      outerRadius={80}
+                      paddingAngle={3}
+                    >
+                      {pieData.map((_, index) => (
+                        <Cell key={`cell-${index}`} fill={ASSET_COLORS[index % ASSET_COLORS.length]} />
+                      ))}
+                    </Pie>
+                    <Tooltip
+                      formatter={(val) => formatRupiah(Number(val))}
+                      contentStyle={{
+                        borderRadius: '0.75rem',
+                        border: '1px solid #e2e8f0',
+                        fontSize: '12px',
+                        padding: '8px 12px',
+                      }}
+                    />
+                  </PieChart>
+                </ResponsiveContainer>
+
+                {/* Centered Total Asset Metric */}
+                <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Total Aset</span>
+                  <span className="text-sm sm:text-base font-black text-gray-900 font-tabular mt-0.5">
+                    {formatCompactRupiah(totalAssets)}
+                  </span>
+                </div>
+              </div>
+              <p className="text-[11px] text-gray-400 text-center mt-2">
+                Porsi kategori terhadap total kekayaan
+              </p>
+            </div>
+
           </div>
         </div>
 
@@ -206,7 +309,7 @@ export default function FamilyWealthPage() {
                   <div>
                     <p className="font-bold text-gray-900">{a.name}</p>
                     <div className="flex gap-2 mt-0.5">
-                      <span className="text-[10px] text-gray-500">{a.category}</span>
+                      <span className="text-[10px] text-gray-500">{CATEGORY_LABELS[a.category] || a.category}</span>
                       {a.isZakatable && (
                         <span className="text-[9px] font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.2 rounded">
                           Wajib Zakat
@@ -296,7 +399,7 @@ export default function FamilyWealthPage() {
               <label className="block mb-1">Kategori</label>
               <select
                 value={assetCategory}
-                onChange={(e) => setAssetCategory(e.target.value)}
+                onChange={(e) => setAssetCategory(e.target.value as AssetItem['category'])}
                 className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none"
               >
                 <option value="TABUNGAN">Tabungan Rekening Syariah</option>
@@ -377,7 +480,7 @@ export default function FamilyWealthPage() {
               <label className="block mb-1">Akad Pembiayaan</label>
               <select
                 value={liabilityType}
-                onChange={(e) => setLiabilityType(e.target.value)}
+                onChange={(e) => setLiabilityType(e.target.value as LiabilityItem['type'])}
                 className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none"
               >
                 <option value="MURABAHAH">Murabahah (Jual Beli Margin Tetap)</option>

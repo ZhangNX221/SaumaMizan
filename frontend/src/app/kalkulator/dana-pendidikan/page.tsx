@@ -85,7 +85,7 @@ export default function EducationFundPage() {
     setPlans(plans.filter((p) => p.id !== id));
   };
 
-  const handleUpdatePlan = (id: string, field: keyof ChildEducationPlan, val: any) => {
+  const handleUpdatePlan = (id: string, field: keyof ChildEducationPlan, val: string | number) => {
     setPlans(plans.map((p) => (p.id === id ? { ...p, [field]: val } : p)));
   };
 

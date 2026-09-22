@@ -7,15 +7,14 @@ import {
   ArrowLeft,
   Plus,
   Trash2,
-  Sparkles,
-  TrendingUp,
   ArrowDownRight,
   ArrowUpRight,
 } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
 import { useFamilyStore } from '@/lib/store/useFamilyStore';
-import { formatRupiah, formatPercent } from '@/lib/utils/formatters';
+import { formatRupiah } from '@/lib/utils/formatters';
 import { Modal } from '@/components/ui/Modal';
+import { CashFlowItem } from '@/lib/types';
 
 
 export default function CashFlowPage() {
@@ -41,7 +40,7 @@ export default function CashFlowPage() {
   const [showAddExpense, setShowAddExpense] = useState(false);
   const [expenseTitle, setExpenseTitle] = useState('');
   const [expenseAmount, setExpenseAmount] = useState('');
-  const [expenseCategory, setExpenseCategory] = useState<any>('KEBUTUHAN_POKOK');
+  const [expenseCategory, setExpenseCategory] = useState<CashFlowItem['category']>('KEBUTUHAN_POKOK');
 
   const totalIncome = getTotalMonthlyIncome();
   const totalExpense = getTotalMonthlyExpense();
@@ -239,7 +238,7 @@ export default function CashFlowPage() {
               <label className="block mb-1">Kategori</label>
               <select
                 value={incomeCategory}
-                onChange={(e) => setIncomeCategory(e.target.value as any)}
+                onChange={(e) => setIncomeCategory(e.target.value as 'GAJI' | 'USAHA' | 'INVESTASI' | 'LAINNYA')}
                 className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none"
               >
                 <option value="GAJI">Gaji Pokok</option>
@@ -303,7 +302,7 @@ export default function CashFlowPage() {
               <label className="block mb-1">Kategori</label>
               <select
                 value={expenseCategory}
-                onChange={(e) => setExpenseCategory(e.target.value as any)}
+                onChange={(e) => setExpenseCategory(e.target.value as CashFlowItem['category'])}
                 className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none"
               >
                 <option value="MAKANAN">Makanan & Sembako</option>

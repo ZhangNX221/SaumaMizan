@@ -169,7 +169,7 @@ export function Navbar() {
               <div className="flex items-start gap-3 rounded-xl bg-gray-50/90 p-3 border border-gray-100">
                 <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-sm font-bold text-white shadow-sm">
                   {familyName.charAt(0) || 'K'}
-                  <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-500" />
+                  <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-white dark:border-[#0E1420] bg-emerald-500" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-bold text-gray-900 truncate">
@@ -231,7 +231,7 @@ export function Navbar() {
                     <span className="text-[10px] font-medium text-gray-500 block truncate">
                       Pengeluaran / Bln
                     </span>
-                    <p className="text-xs font-bold text-gray-700 font-tabular mt-0.5">
+                    <p className="text-xs font-bold text-gray-900 font-tabular mt-0.5">
                       {formatRupiah(monthlyExpense)}
                     </p>
                   </div>

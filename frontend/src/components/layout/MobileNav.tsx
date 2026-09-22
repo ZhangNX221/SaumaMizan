@@ -29,15 +29,23 @@ import {
 import { useFamilyStore } from '@/lib/store/useFamilyStore';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
+const emptySubscribe = () => () => {};
+
 export function MobileNav() {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  const mounted = React.useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
   const { familyName } = useFamilyStore();
 
-  useEffect(() => { setMounted(true); }, []);
-
-  useEffect(() => { setIsMenuOpen(false); }, [pathname]);
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
+    setIsMenuOpen(false);
+  }
 
   useEffect(() => {
     document.body.style.overflow = isMenuOpen ? 'hidden' : 'unset';
@@ -193,10 +201,11 @@ export function MobileNav() {
                           key={item.href}
                           href={item.href}
                           onClick={() => setIsMenuOpen(false)}
+                          data-active={isActive ? 'true' : undefined}
                           className={`flex items-center justify-between rounded-lg px-3 py-2.5 transition-colors ${
                             isActive
-                              ? 'bg-emerald-50 text-emerald-900'
-                              : 'text-gray-700 hover:bg-gray-50'
+                              ? 'bg-emerald-50 text-emerald-900 font-semibold dark:bg-emerald-500/10 dark:text-emerald-400'
+                              : 'bg-transparent text-gray-700 hover:bg-gray-50 dark:text-slate-400 dark:hover:bg-white/[0.04] dark:hover:text-slate-200'
                           }`}
                         >
                           <div className="flex items-center gap-3">

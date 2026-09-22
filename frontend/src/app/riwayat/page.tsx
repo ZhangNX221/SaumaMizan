@@ -7,7 +7,6 @@ import {
   ArrowLeft,
   Trash2,
   Calendar,
-  Sparkles,
   Calculator,
 } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';

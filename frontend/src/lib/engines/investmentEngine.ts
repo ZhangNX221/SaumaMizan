@@ -22,7 +22,6 @@ export interface InvestmentGrowthResult {
 export function calculateCompoundGrowth(input: InvestmentGrowthInput): InvestmentGrowthResult {
   const { initialLumpSum, monthlyDeposit, expectedAnnualReturn, tenorYears } = input;
   const monthlyRate = expectedAnnualReturn / 12;
-  const totalMonths = tenorYears * 12;
 
   // Formula Compound Return dengan setoran bulanan berkala:
   // FV = PV * (1 + r)^n + PMT * [((1 + r)^n - 1) / r]

@@ -5,9 +5,6 @@ import Link from 'next/link';
 import {
   TrendingUp,
   ArrowLeft,
-  Coins,
-  ShieldCheck,
-  CheckCircle2,
   Sparkles,
   Save,
 } from 'lucide-react';
@@ -275,7 +272,7 @@ export default function InvestmentPage() {
                       <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
                       <XAxis dataKey="year" tick={{ fontSize: 11 }} label={{ value: 'Tahun', position: 'insideBottomRight', offset: -5 }} />
                       <YAxis tick={{ fontSize: 11 }} tickFormatter={(v) => formatCompactRupiah(v)} />
-                      <Tooltip formatter={(val: any) => formatRupiah(Number(val))} />
+                      <Tooltip formatter={(val) => formatRupiah(Number(val))} />
                       <Line
                         type="monotone"
                         dataKey="investedPrincipal"

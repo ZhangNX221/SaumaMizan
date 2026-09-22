@@ -1,11 +1,10 @@
 'use client';
 
-import React, { useState, useEffect, Suspense } from 'react';
+import React, { useState, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams, useRouter } from 'next/navigation';
 import {
   Users,
-  Settings,
   ShieldCheck,
   Bell,
   Download,
@@ -15,20 +14,16 @@ import {
   Plus,
   CheckCircle2,
   ArrowLeft,
-  Coins,
   KeyRound,
   Eye,
   EyeOff,
   Sliders,
-  Check,
   Sparkles,
-  AlertTriangle,
   UserCheck,
   Building,
   Smartphone,
   Mail,
   ShieldAlert,
-  HelpCircle,
   Sun,
   Moon,
   Laptop,
@@ -43,18 +38,9 @@ function PengaturanContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const activeTabParam = searchParams.get('tab');
-  const [activeTab, setActiveTab] = useState<'profil' | 'akun'>(
-    activeTabParam === 'akun' ? 'akun' : 'profil'
-  );
-
-  useEffect(() => {
-    if (activeTabParam === 'akun' || activeTabParam === 'profil') {
-      setActiveTab(activeTabParam);
-    }
-  }, [activeTabParam]);
+  const activeTab: 'profil' | 'akun' = activeTabParam === 'akun' ? 'akun' : 'profil';
 
   const handleTabChange = (tab: 'profil' | 'akun') => {
-    setActiveTab(tab);
     router.replace(`/pengaturan?tab=${tab}`, { scroll: false });
   };
 
@@ -1126,7 +1112,7 @@ function PengaturanContent() {
             <label className="block mb-1">Hubungan Keluarga</label>
             <select
               value={memberRel}
-              onChange={(e) => setMemberRel(e.target.value as any)}
+              onChange={(e) => setMemberRel(e.target.value as 'HEAD' | 'SPOUSE' | 'CHILD' | 'DEPENDENT')}
               className="w-full rounded-lg border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none"
             >
               <option value="HEAD">Kepala Keluarga</option>

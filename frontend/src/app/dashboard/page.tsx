@@ -11,7 +11,6 @@ import {
   GraduationCap,
   Percent,
   Plane,
-  Award,
   ArrowRight,
   Calendar,
   ArrowUpRight,

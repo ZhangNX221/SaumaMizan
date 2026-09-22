@@ -113,16 +113,19 @@ export function Sidebar() {
                   <Link
                     key={item.href}
                     href={item.href}
+                    data-active={isActive ? 'true' : undefined}
                     className={`group flex items-center justify-between rounded-lg px-3 py-2 text-[13px] font-medium transition-colors ${
                       isActive
-                        ? 'bg-emerald-50 text-emerald-900 font-semibold'
-                        : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                        ? 'bg-emerald-50 text-emerald-900 font-semibold dark:bg-emerald-500/10 dark:text-emerald-400'
+                        : 'bg-transparent text-gray-600 hover:bg-gray-50 hover:text-gray-900 dark:text-slate-400 dark:hover:bg-white/[0.04] dark:hover:text-slate-200'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
                       <Icon
-                        className={`h-4 w-4 shrink-0 ${
-                          isActive ? 'text-emerald-700' : 'text-gray-400 group-hover:text-gray-600'
+                        className={`h-4 w-4 shrink-0 transition-colors ${
+                          isActive
+                            ? 'text-emerald-700 dark:text-emerald-400'
+                            : 'text-gray-400 group-hover:text-gray-600 dark:text-slate-400 dark:group-hover:text-slate-200'
                         }`}
                       />
                       <span>{item.title}</span>
@@ -131,8 +134,8 @@ export function Sidebar() {
                       <span
                         className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
                           isActive
-                            ? 'bg-emerald-100 text-emerald-800'
-                            : 'bg-gray-100 text-gray-500'
+                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                            : 'bg-gray-100 text-gray-500 dark:bg-slate-800/80 dark:text-slate-400'
                         }`}
                       >
                         {item.badge}

@@ -297,7 +297,7 @@ export default function PensionCalculatorPage() {
                     <XAxis dataKey="age" tick={{ fontSize: 11 }} label={{ value: 'Usia', position: 'insideBottomRight', offset: -5 }} />
                     <YAxis tick={{ fontSize: 11 }} tickFormatter={(val) => formatCompactRupiah(val)} />
                     <Tooltip
-                      formatter={(val: any) => formatRupiah(Number(val))}
+                      formatter={(val) => formatRupiah(Number(val))}
                       labelFormatter={(label) => `Usia ${label} Tahun`}
                     />
                     <Line
