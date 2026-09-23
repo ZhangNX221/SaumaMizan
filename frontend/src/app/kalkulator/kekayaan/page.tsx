@@ -175,13 +175,13 @@ export default function FamilyWealthPage() {
 
             {/* Quick Metrics Badges */}
             <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-              <div className="rounded-xl border border-gray-200 bg-gray-50/80 px-3.5 py-2">
-                <span className="text-[10px] font-semibold text-gray-400 block uppercase tracking-wider">Kategori</span>
-                <span className="text-sm font-bold text-gray-900 font-tabular">{pieData.length} Jenis Aset</span>
+              <div className="rounded-xl border border-gray-200 bg-gray-50/80 px-3.5 py-2 dark:border-[#222E42] dark:bg-[#0E1420]">
+                <span className="text-[10px] font-semibold text-gray-400 dark:text-slate-400 block uppercase tracking-wider">Kategori</span>
+                <span className="text-sm font-bold text-gray-900 dark:text-white font-tabular">{pieData.length} Jenis Aset</span>
               </div>
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 px-3.5 py-2">
-                <span className="text-[10px] font-semibold text-emerald-700 block uppercase tracking-wider">Total Portofolio</span>
-                <span className="text-sm font-black text-emerald-700 font-tabular">{formatCompactRupiah(totalAssets)}</span>
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 px-3.5 py-2 dark:border-emerald-800/60 dark:bg-emerald-950/40">
+                <span className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 block uppercase tracking-wider">Total Portofolio</span>
+                <span className="text-sm font-black text-emerald-700 dark:text-emerald-300 font-tabular">{formatCompactRupiah(totalAssets)}</span>
               </div>
             </div>
           </div>
@@ -201,7 +201,7 @@ export default function FamilyWealthPage() {
                     return (
                       <div
                         key={item.name}
-                        className="rounded-xl border border-gray-100 bg-gray-50/60 p-3 hover:bg-gray-50 hover:border-gray-200 transition-colors"
+                        className="rounded-xl border border-gray-100 bg-gray-50/60 p-3 hover:bg-gray-50 hover:border-gray-200 transition-colors dark:border-[#222E42] dark:bg-[#0E1420] dark:hover:bg-[#161F2E]"
                       >
                         <div className="flex items-center justify-between mb-1.5">
                           <div className="flex items-center gap-2 truncate pr-2">
@@ -209,21 +209,21 @@ export default function FamilyWealthPage() {
                               className="h-2.5 w-2.5 rounded-full shrink-0"
                               style={{ backgroundColor: color }}
                             />
-                            <span className="text-xs font-semibold text-gray-800 truncate" title={friendlyName}>
+                            <span className="text-xs font-semibold text-gray-800 dark:text-slate-100 truncate" title={friendlyName}>
                               {friendlyName}
                             </span>
                           </div>
-                          <span className="text-xs font-bold text-gray-900 font-tabular shrink-0">
+                          <span className="text-xs font-bold text-gray-900 dark:text-white font-tabular shrink-0">
                             {percent}%
                           </span>
                         </div>
 
-                        <div className="flex items-center justify-between text-[11px] text-gray-500 mb-1.5 font-tabular">
-                          <span>Nominal</span>
-                          <span className="font-semibold text-gray-700">{formatRupiah(item.value)}</span>
+                        <div className="flex items-center justify-between text-[11px] mb-1.5 font-tabular">
+                          <span className="text-gray-500 dark:text-slate-300 font-medium">Nominal</span>
+                          <span className="font-semibold text-gray-700 dark:text-white">{formatRupiah(item.value)}</span>
                         </div>
 
-                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-gray-200/80">
+                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-gray-200/80 dark:bg-slate-800">
                           <div
                             className="h-full rounded-full transition-all duration-500"
                             style={{ width: `${percent}%`, backgroundColor: color }}
@@ -305,20 +305,20 @@ export default function FamilyWealthPage() {
 
             <div className="space-y-2.5">
               {assets.map((a) => (
-                <div key={a.id} className="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50/70 p-3 text-xs">
+                <div key={a.id} className="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50/70 p-3 text-xs dark:border-[#222E42] dark:bg-[#0E1420]">
                   <div>
-                    <p className="font-bold text-gray-900">{a.name}</p>
+                    <p className="font-bold text-gray-900 dark:text-white">{a.name}</p>
                     <div className="flex gap-2 mt-0.5">
-                      <span className="text-[10px] text-gray-500">{CATEGORY_LABELS[a.category] || a.category}</span>
+                      <span className="text-[10px] text-gray-500 dark:text-slate-400">{CATEGORY_LABELS[a.category] || a.category}</span>
                       {a.isZakatable && (
-                        <span className="text-[9px] font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.2 rounded">
+                        <span className="text-[9px] font-bold text-emerald-700 bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 px-1.5 py-0.2 rounded">
                           Wajib Zakat
                         </span>
                       )}
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="font-extrabold text-gray-900">{formatRupiah(a.value)}</span>
+                    <span className="font-extrabold text-gray-900 dark:text-white">{formatRupiah(a.value)}</span>
                     <button
                       onClick={() => removeAsset(a.id)}
                       className="text-gray-400 hover:text-rose-600 transition"
@@ -346,20 +346,20 @@ export default function FamilyWealthPage() {
 
             <div className="space-y-2.5">
               {liabilities.length === 0 ? (
-                <p className="text-xs text-gray-500 italic p-4 text-center">
+                <p className="text-xs text-gray-500 dark:text-slate-400 italic p-4 text-center">
                   Alhamdulillah, tidak ada catatan liabilitas atau hutang saat ini.
                 </p>
               ) : (
                 liabilities.map((l) => (
-                  <div key={l.id} className="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50/70 p-3 text-xs">
+                  <div key={l.id} className="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50/70 p-3 text-xs dark:border-[#222E42] dark:bg-[#0E1420]">
                     <div>
-                      <p className="font-bold text-gray-900">{l.name}</p>
-                      <p className="text-[10px] text-gray-500">
+                      <p className="font-bold text-gray-900 dark:text-white">{l.name}</p>
+                      <p className="text-[10px] text-gray-500 dark:text-slate-400">
                         {l.type} • Cicilan {formatRupiah(l.monthlyInstallment)}/bln
                       </p>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="font-extrabold text-rose-600">{formatRupiah(l.remainingAmount)}</span>
+                      <span className="font-extrabold text-rose-600 dark:text-rose-400">{formatRupiah(l.remainingAmount)}</span>
                       <button
                         onClick={() => removeLiability(l.id)}
                         className="text-gray-400 hover:text-rose-600 transition"
