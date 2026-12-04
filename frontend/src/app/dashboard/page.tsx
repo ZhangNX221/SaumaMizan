@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import {
   HeartPulse,
@@ -11,11 +11,9 @@ import {
   GraduationCap,
   Percent,
   Plane,
-  ArrowRight,
   Calendar,
-  ArrowUpRight,
   Building2,
-  Sparkles,
+  BookOpen,
   Compass,
 } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
@@ -28,7 +26,7 @@ export default function DashboardPage() {
     familyName,
     members,
     goals,
-    settings,
+    account,
     hasCompletedOnboarding,
     getTotalMonthlyIncome,
     getTotalMonthlyExpense,
@@ -36,8 +34,7 @@ export default function DashboardPage() {
     getTotalAssets,
     getTotalLiabilities,
     getNetWorth,
-    getEmergencyFundTotal,
-    getZakatableAssetsTotal,
+    getHealthCheckInput,
   } = useFamilyStore();
 
   const totalIncome = getTotalMonthlyIncome();
@@ -46,22 +43,7 @@ export default function DashboardPage() {
   const totalAssets = getTotalAssets();
   const totalLiabilities = getTotalLiabilities();
   const netWorth = getNetWorth();
-  const emergencyFund = getEmergencyFundTotal();
-  const zakatableAssets = getZakatableAssetsTotal();
-
-  const healthResult = useMemo(() => {
-    return calculateHealthScore({
-      monthlyIncome: totalIncome,
-      monthlyExpense: totalExpense,
-      emergencyFund,
-      totalMonthlyDebtPayment: 4_500_000,
-      monthlySavingsAndInvestments: Math.max(0, surplus),
-      totalInvestments: Math.max(0, totalAssets - emergencyFund),
-      totalZakatableAssets: zakatableAssets,
-      hasPaidZakat: true,
-      goldPricePerGram: settings.goldPricePerGram,
-    });
-  }, [totalIncome, totalExpense, emergencyFund, totalAssets, surplus, zakatableAssets, settings.goldPricePerGram]);
+  const healthResult = calculateHealthScore(getHealthCheckInput());
 
   const quickCalculators = [
     { title: 'Kalkulator Zakat', href: '/kalkulator/zakat', icon: Coins },
@@ -130,7 +112,7 @@ export default function DashboardPage() {
               <h3 className="text-sm font-bold text-gray-900 flex items-center gap-2">
                 Panduan Awal Finansial Keluarga
                 {!hasCompletedOnboarding && (
-                  <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">
+                  <span className="rounded bg-amber-100 px-1.5 py-0.5 text-xs font-bold text-amber-800">
                     Belum Setup
                   </span>
                 )}
@@ -144,8 +126,7 @@ export default function DashboardPage() {
             href="/onboarding"
             className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-emerald-700 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-800 transition-colors shadow-xs"
           >
-            <span>Buka Panduan Awal</span>
-            <ArrowRight className="h-3.5 w-3.5" />
+            Buka Panduan Awal
           </Link>
         </div>
 
@@ -158,10 +139,10 @@ export default function DashboardPage() {
               <div>
                 <p className="text-[13px] font-medium text-gray-500">Skor Kesehatan Finansial</p>
                 <div className="mt-3 flex items-baseline gap-2.5">
-                  <span className="text-4xl font-bold tracking-tight text-gray-900 font-tabular">
+                  <span className="text-4xl font-bold tracking-tight text-gray-900">
                     {healthResult.totalScore}
                   </span>
-                  <span className="text-sm text-gray-400 font-tabular">/ 100</span>
+                  <span className="text-sm text-gray-400">/ 100</span>
                 </div>
                 <span className={`mt-2 inline-block rounded-md px-2.5 py-1 text-[12px] font-semibold ${healthColors.bg} ${healthColors.text}`}>
                   {healthResult.categoryLabel}
@@ -173,13 +154,13 @@ export default function DashboardPage() {
             {/* Score bar */}
             <div className="mt-5 h-2 w-full overflow-hidden rounded-full bg-gray-100">
               <div
-                className={`h-full rounded-full ${healthColors.bar} transition-all duration-700`}
+                className={`bar-fill h-full rounded-full ${healthColors.bar}`}
                 style={{ width: `${healthResult.totalScore}%` }}
               />
             </div>
 
             {/* Sub-scores */}
-            <div className="mt-4 grid grid-cols-5 gap-2 pt-3 border-t border-gray-100 text-center">
+            <div className="mt-4 grid grid-cols-5 gap-1 pt-3 border-t border-gray-100 text-center">
               {[
                 { label: 'Darurat', score: healthResult.emergencyScore },
                 { label: 'Hutang', score: healthResult.debtScore },
@@ -188,8 +169,8 @@ export default function DashboardPage() {
                 { label: 'Zakat', score: healthResult.zakatScore },
               ].map((d) => (
                 <div key={d.label}>
-                  <p className="text-[10px] text-gray-400">{d.label}</p>
-                  <p className="mt-0.5 text-[13px] font-bold text-gray-800 font-tabular">{d.score}</p>
+                  <p className="text-[11px] text-gray-400">{d.label}</p>
+                  <p className="mt-0.5 text-[13px] font-bold text-gray-800">{d.score}</p>
                 </div>
               ))}
             </div>
@@ -198,7 +179,7 @@ export default function DashboardPage() {
               href="/kalkulator/health-check"
               className="mt-4 flex items-center justify-end gap-1 text-[13px] font-semibold text-emerald-700 hover:text-emerald-800 transition-colors"
             >
-              Lihat Rekomendasi <ArrowRight className="h-3.5 w-3.5" />
+              Lihat Rekomendasi
             </Link>
           </div>
 
@@ -207,12 +188,11 @@ export default function DashboardPage() {
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-[13px] font-medium text-gray-500">Kekayaan Bersih (Net Worth)</p>
-                <h3 className="mt-3 text-3xl font-bold tracking-tight text-gray-900 font-tabular">
+                <h3 className="mt-3 text-3xl font-bold tracking-tight text-gray-900">
                   {formatRupiah(netWorth)}
                 </h3>
-                <p className="mt-1.5 text-[13px] text-emerald-700 flex items-center gap-1">
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                  Aset melampaui liabilitas
+                <p className={`mt-1.5 text-[13px] ${netWorth >= 0 ? 'text-emerald-700' : 'text-rose-600'}`}>
+                  {netWorth >= 0 ? 'Aset melampaui liabilitas' : 'Liabilitas melampaui aset'}
                 </p>
               </div>
               <Building2 className="h-5 w-5 text-gray-300" />
@@ -221,16 +201,16 @@ export default function DashboardPage() {
             {/* Asset vs Liability Bar */}
             <div className="mt-5 space-y-2">
               <div className="flex justify-between text-[13px]">
-                <span className="text-gray-500">Aset <span className="font-semibold text-gray-900 font-tabular">{formatCompactRupiah(totalAssets)}</span></span>
-                <span className="text-gray-500">Liabilitas <span className="font-semibold text-rose-700 font-tabular">{formatCompactRupiah(totalLiabilities)}</span></span>
+                <span className="text-gray-500">Aset <span className="font-semibold text-gray-900">{formatCompactRupiah(totalAssets)}</span></span>
+                <span className="text-gray-500">Liabilitas <span className="font-semibold text-rose-700">{formatCompactRupiah(totalLiabilities)}</span></span>
               </div>
               <div className="h-2 w-full overflow-hidden rounded-full bg-gray-100 flex">
                 <div
-                  className="bg-emerald-600 transition-all duration-500"
+                  className="bar-fill bg-emerald-600"
                   style={{ width: `${Math.min(100, (netWorth / (totalAssets || 1)) * 100)}%` }}
                 />
                 <div
-                  className="bg-rose-400 transition-all duration-500"
+                  className="bg-rose-400"
                   style={{ width: `${Math.min(100, (totalLiabilities / (totalAssets || 1)) * 100)}%` }}
                 />
               </div>
@@ -240,7 +220,7 @@ export default function DashboardPage() {
               href="/kalkulator/kekayaan"
               className="mt-5 flex items-center justify-end gap-1 text-[13px] font-semibold text-emerald-700 hover:text-emerald-800 transition-colors"
             >
-              Rincian Aset <ArrowRight className="h-3.5 w-3.5" />
+              Rincian Aset
             </Link>
           </div>
         </div>
@@ -256,26 +236,26 @@ export default function DashboardPage() {
                 <p className="text-[13px] text-gray-400">Pemasukan vs Pengeluaran</p>
               </div>
               <Link href="/kalkulator/arus-kas" className="text-[13px] font-semibold text-emerald-700 hover:text-emerald-800">
-                Kelola →
+                Kelola
               </Link>
             </div>
 
             <div className="grid grid-cols-3 gap-3">
               <div className="rounded-lg bg-emerald-50 p-3.5">
                 <p className="text-[11px] font-medium text-emerald-700">Pemasukan</p>
-                <p className="mt-1 text-sm font-bold text-emerald-900 truncate font-tabular">
+                <p className="mt-1 text-sm font-bold text-emerald-900 truncate">
                   {formatCompactRupiah(totalIncome)}
                 </p>
               </div>
               <div className="rounded-lg bg-gray-50 p-3.5">
                 <p className="text-[11px] font-medium text-gray-500">Pengeluaran</p>
-                <p className="mt-1 text-sm font-bold text-gray-900 truncate font-tabular">
+                <p className="mt-1 text-sm font-bold text-gray-900 truncate">
                   {formatCompactRupiah(totalExpense)}
                 </p>
               </div>
-              <div className="rounded-lg bg-teal-50 p-3.5">
-                <p className="text-[11px] font-medium text-teal-700">Surplus</p>
-                <p className="mt-1 text-sm font-bold text-teal-900 truncate font-tabular">
+              <div className="rounded-lg bg-amber-50 p-3.5">
+                <p className="text-[11px] font-medium text-amber-700">Surplus</p>
+                <p className="mt-1 text-sm font-bold text-amber-900 truncate">
                   {formatCompactRupiah(surplus)}
                 </p>
               </div>
@@ -284,11 +264,11 @@ export default function DashboardPage() {
             <div className="rounded-lg bg-gray-50 p-3.5 text-[13px] space-y-1.5">
               <div className="flex justify-between text-gray-600">
                 <span>Rasio Pengeluaran</span>
-                <span className="font-semibold text-gray-900 font-tabular">{formatPercent(totalExpense / (totalIncome || 1))}</span>
+                <span className="font-semibold text-gray-900">{formatPercent(totalIncome > 0 ? totalExpense / totalIncome : 0)}</span>
               </div>
               <div className="flex justify-between text-gray-600">
                 <span>Alokasi Investasi & Sedekah</span>
-                <span className="font-semibold text-emerald-700 font-tabular">{formatPercent(surplus / (totalIncome || 1))}</span>
+                <span className="font-semibold text-emerald-700">{formatPercent(totalIncome > 0 ? surplus / totalIncome : 0)}</span>
               </div>
             </div>
           </div>
@@ -300,7 +280,7 @@ export default function DashboardPage() {
                 <h3 className="text-[15px] font-bold text-gray-900">Target Finansial Keluarga</h3>
                 <p className="text-[13px] text-gray-400">Progres pencapaian tujuan</p>
               </div>
-              <span className="text-[13px] font-semibold text-gray-900 font-tabular">{goals.length} target</span>
+              <span className="text-[13px] font-semibold text-gray-900">{goals.length} target</span>
             </div>
 
             <div className="space-y-4">
@@ -310,14 +290,14 @@ export default function DashboardPage() {
                   <div key={g.id} className="space-y-1.5">
                     <div className="flex justify-between text-[13px]">
                       <span className="font-medium text-gray-800">{g.name}</span>
-                      <span className="text-gray-500 font-tabular">
+                      <span className="text-gray-500">
                         <span className="font-semibold text-gray-900">{percent}%</span>
                         <span className="ml-1.5 text-[12px]">({formatCompactRupiah(g.currentAmount)} / {formatCompactRupiah(g.targetAmount)})</span>
                       </span>
                     </div>
                     <div className="h-1.5 w-full overflow-hidden rounded-full bg-gray-100">
                       <div
-                        className="h-full rounded-full bg-emerald-600 transition-all duration-500"
+                        className="bar-fill h-full rounded-full bg-emerald-600"
                         style={{ width: `${percent}%` }}
                       />
                     </div>
@@ -352,22 +332,24 @@ export default function DashboardPage() {
         </div>
 
         {/* ── Daily Wisdom ── */}
-        <div className="rounded-xl border border-gray-200 bg-white p-6">
-          <div className="flex items-start gap-4">
-            <Sparkles className="h-5 w-5 shrink-0 text-amber-500 mt-0.5" />
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-2">
-                Tuntunan Finansial Hari Ini
-              </p>
-              <blockquote className="text-[15px] font-medium italic text-gray-700 leading-relaxed">
-                &ldquo;Tangan yang di atas (memberi) lebih baik daripada tangan yang di bawah (meminta-minta). Dan mulailah dari orang yang menjadi tanggunganmu.&rdquo;
-              </blockquote>
-              <p className="mt-2 text-[13px] text-gray-400">
-                Hadits Riwayat Al-Bukhari no. 1429 & Muslim no. 1036
-              </p>
+        {account.notifications.dailyHadith && (
+          <div className="rounded-xl border border-gray-200 bg-white p-6">
+            <div className="flex items-start gap-4">
+              <BookOpen className="h-5 w-5 shrink-0 text-amber-500 mt-0.5" />
+              <div>
+                <p className="text-xs font-semibold text-gray-400 mb-2">
+                  Tuntunan Finansial Hari Ini
+                </p>
+                <blockquote className="text-[15px] font-medium italic text-gray-700 leading-relaxed">
+                  &ldquo;Tangan yang di atas (memberi) lebih baik daripada tangan yang di bawah (meminta-minta). Dan mulailah dari orang yang menjadi tanggunganmu.&rdquo;
+                </blockquote>
+                <p className="mt-2 text-[13px] text-gray-400">
+                  Hadits Riwayat Al-Bukhari no. 1429 & Muslim no. 1036
+                </p>
+              </div>
             </div>
           </div>
-        </div>
+        )}
 
       </div>
     </AppShell>

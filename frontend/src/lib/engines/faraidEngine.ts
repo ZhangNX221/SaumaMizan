@@ -26,6 +26,7 @@ export interface FaraidResult {
   totalDeductions: number;
   netEstateForDistribution: number;
   heirs: HeirShare[];
+  undistributedAmount: number; // Sisa untuk ashabah di luar kalkulator ini (saudara, paman) atau radd
   shariaNotes: string[];
 }
 
@@ -91,9 +92,15 @@ export function calculateFaraid(input: FaraidInput): FaraidResult {
 
   // 2. Ibu
   if (motherAlive) {
-    // Ibu: 1/6 jika ada anak, 1/3 jika tidak ada anak
-    const frac = hasChildren ? 1 / 6 : 1 / 3;
-    const fracLabel = hasChildren ? '1/6 (Ada anak)' : '1/3 (Tanpa anak)';
+    // Ibu: 1/6 jika ada anak, 1/3 jika tidak ada anak.
+    // Gharrawain: bersama pasangan dan ayah, 1/3 dihitung dari sisa setelah bagian pasangan.
+    const isGharrawain = !hasChildren && hasSpouse && fatherAlive;
+    const frac = hasChildren ? 1 / 6 : isGharrawain ? (1 - allocatedFraction) / 3 : 1 / 3;
+    const fracLabel = hasChildren
+      ? '1/6 (Ada anak)'
+      : isGharrawain
+        ? '1/3 dari sisa (Gharrawain)'
+        : '1/3 (Tanpa anak)';
     allocatedFraction += frac;
     heirs.push({
       relationship: 'Ibu Kandung',
@@ -167,6 +174,7 @@ export function calculateFaraid(input: FaraidInput): FaraidResult {
     const daughterFrac = daughtersCount === 1 ? 1 / 2 : 2 / 3;
     const daughterFracLabel = daughtersCount === 1 ? '1/2 (Tunggal)' : '2/3 (Lebih dari 1)';
     const totalDaughterAmount = Math.round(netEstate * daughterFrac);
+    allocatedFraction += daughterFrac;
 
     heirs.push({
       relationship: 'Anak Perempuan',
@@ -204,6 +212,21 @@ export function calculateFaraid(input: FaraidInput): FaraidResult {
     });
   }
 
+  // 'Aul: jumlah bagian pasti melebihi harta, jadi semua bagian dikecilkan sebanding.
+  if (allocatedFraction > 1 + 1e-9) {
+    for (const heir of heirs) {
+      heir.fractionLabel += " → 'Aul";
+      heir.sharePercentage /= allocatedFraction;
+      heir.totalAmount = Math.round(heir.totalAmount / allocatedFraction);
+      heir.amountPerPerson = Math.round(heir.totalAmount / heir.count);
+    }
+  }
+
+  const hasResiduaryHeir = sonsCount > 0 || fatherAlive;
+  const undistributedAmount = hasResiduaryHeir
+    ? 0
+    : Math.round(netEstate * Math.max(0, 1 - allocatedFraction));
+
   const shariaNotes = [
     'Harta waris wajib dibagikan setelah melunasi biaya jenazah, hutang, dan wasiat (maksimal sepertiga).',
     'Simulasi ini mengacu pada hukum waris Islam (Faraid) Dzawil Furudh dan Ashabah yang bersumber dari Al-Qur\'an surat An-Nisa.',
@@ -215,6 +238,7 @@ export function calculateFaraid(input: FaraidInput): FaraidResult {
     totalDeductions: preDeductions + actualWills,
     netEstateForDistribution: netEstate,
     heirs,
+    undistributedAmount,
     shariaNotes,
   };
 }

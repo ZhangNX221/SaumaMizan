@@ -5,12 +5,7 @@ import Link from 'next/link';
 import {
   Hourglass,
   ArrowLeft,
-  Calendar,
   Save,
-  ShieldCheck,
-  TrendingUp,
-  Coins,
-  Sparkles,
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -27,7 +22,7 @@ import { calculatePension } from '@/lib/engines/pensionEngine';
 import { formatRupiah, formatCompactRupiah, formatPercent } from '@/lib/utils/formatters';
 
 export default function PensionCalculatorPage() {
-  const { saveCalculation } = useFamilyStore();
+  const { settings, saveCalculation } = useFamilyStore();
 
   // State sliders and inputs
   const [currentAge, setCurrentAge] = useState<number>(30);
@@ -36,7 +31,7 @@ export default function PensionCalculatorPage() {
   const [currentMonthlyExpense, setCurrentMonthlyExpense] = useState<number>(8_000_000);
   const [replacementRatio, setReplacementRatio] = useState<number>(0.70);
   const [currentSavings, setCurrentSavings] = useState<number>(50_000_000);
-  const [inflationRate, setInflationRate] = useState<number>(0.05);
+  const [inflationRate, setInflationRate] = useState<number>(settings.inflationAssumption);
   const [expectedReturn, setExpectedReturn] = useState<number>(0.08);
   const [saveSuccess, setSaveSuccess] = useState<boolean>(false);
 
@@ -90,7 +85,7 @@ export default function PensionCalculatorPage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl flex items-center gap-2">
-                <Hourglass className="h-7 w-7 text-teal-600" />
+                <Hourglass className="h-7 w-7 text-emerald-600" />
                 Kalkulator Dana Pensiun Syariah
               </h1>
               <p className="mt-1 text-xs text-gray-500">
@@ -113,15 +108,15 @@ export default function PensionCalculatorPage() {
           <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
             <span className="text-[11px] font-semibold text-gray-500">Total Dana Pensiun Dibutuhkan</span>
             <p className="mt-1 text-2xl font-black text-gray-900">{formatCompactRupiah(result.totalFundNeeded)}</p>
-            <span className="text-[10px] text-gray-400 mt-1 block">
+            <span className="text-xs text-gray-400 mt-1 block">
               Untuk {result.retirementPeriodYears} tahun masa pensiun
             </span>
           </div>
 
           <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
             <span className="text-[11px] font-semibold text-gray-500">Nilai Tabungan Saat Pensiun (FV)</span>
-            <p className="mt-1 text-2xl font-black text-teal-700">{formatCompactRupiah(result.futureValueCurrentSavings)}</p>
-            <span className="text-[10px] text-gray-400 mt-1 block">
+            <p className="mt-1 text-2xl font-black text-emerald-700">{formatCompactRupiah(result.futureValueCurrentSavings)}</p>
+            <span className="text-xs text-gray-400 mt-1 block">
               Dari modal awal {formatCompactRupiah(currentSavings)}
             </span>
           </div>
@@ -129,15 +124,15 @@ export default function PensionCalculatorPage() {
           <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
             <span className="text-[11px] font-semibold text-gray-500">Kekurangan Dana (Gap)</span>
             <p className="mt-1 text-2xl font-black text-rose-600">{formatCompactRupiah(result.gapAmount)}</p>
-            <span className="text-[10px] text-gray-400 mt-1 block">
+            <span className="text-xs text-gray-400 mt-1 block">
               Perlu dikejar dalam {result.yearsToRetirement} tahun
             </span>
           </div>
 
-          <div className="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-teal-50/50 p-5 shadow-sm">
+          <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm">
             <span className="text-[11px] font-bold text-emerald-800">Setoran Bulanan yang Dibutuhkan</span>
             <p className="mt-1 text-2xl font-black text-emerald-700">{formatRupiah(result.monthlySavingNeeded)}</p>
-            <span className="text-[10px] text-emerald-800/80 mt-1 block font-medium">
+            <span className="text-xs text-emerald-800/80 mt-1 block font-medium">
               Investasi rutin per bulan
             </span>
           </div>
@@ -164,7 +159,13 @@ export default function PensionCalculatorPage() {
                   min="20"
                   max="60"
                   value={currentAge}
-                  onChange={(e) => setCurrentAge(parseInt(e.target.value, 10))}
+                  onChange={(e) => {
+                      const age = parseInt(e.target.value, 10);
+                      const nextRetirementAge = Math.max(retirementAge, age + 1);
+                      setCurrentAge(age);
+                      setRetirementAge(nextRetirementAge);
+                      setLifeExpectancy(Math.max(lifeExpectancy, nextRetirementAge + 1));
+                    }}
                   className="w-full accent-emerald-600"
                 />
               </div>
@@ -172,15 +173,19 @@ export default function PensionCalculatorPage() {
               <div>
                 <div className="flex justify-between mb-1">
                   <span>Target Usia Pensiun:</span>
-                  <span className="font-bold text-teal-700">{retirementAge} Tahun ({result.yearsToRetirement} thn lagi)</span>
+                  <span className="font-bold text-emerald-700">{retirementAge} Tahun ({result.yearsToRetirement} thn lagi)</span>
                 </div>
                 <input
                   type="range"
                   min={currentAge + 1}
                   max="70"
                   value={retirementAge}
-                  onChange={(e) => setRetirementAge(parseInt(e.target.value, 10))}
-                  className="w-full accent-teal-600"
+                  onChange={(e) => {
+                      const age = parseInt(e.target.value, 10);
+                      setRetirementAge(age);
+                      setLifeExpectancy(Math.max(lifeExpectancy, age + 1));
+                    }}
+                  className="w-full accent-emerald-600"
                 />
               </div>
 
@@ -295,7 +300,7 @@ export default function PensionCalculatorPage() {
                   <LineChart data={result.yearlyProjections}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
                     <XAxis dataKey="age" tick={{ fontSize: 11 }} label={{ value: 'Usia', position: 'insideBottomRight', offset: -5 }} />
-                    <YAxis tick={{ fontSize: 11 }} tickFormatter={(val) => formatCompactRupiah(val)} />
+                    <YAxis width="auto" tick={{ fontSize: 11 }} tickFormatter={(val) => formatCompactRupiah(val)} />
                     <Tooltip
                       formatter={(val) => formatRupiah(Number(val))}
                       labelFormatter={(label) => `Usia ${label} Tahun`}
@@ -304,7 +309,7 @@ export default function PensionCalculatorPage() {
                       type="monotone"
                       dataKey="fundBalance"
                       name="Saldo Terkumpul"
-                      stroke="#047857"
+                      stroke="#1f9774"
                       strokeWidth={3}
                       dot={false}
                     />
@@ -340,7 +345,7 @@ export default function PensionCalculatorPage() {
                     <tr>
                       <td className="py-2.5 font-bold text-gray-600">{result.scenarios.optimistic.label}</td>
                       <td>{formatPercent(result.scenarios.optimistic.expectedReturn)}</td>
-                      <td className="font-bold text-teal-700">{formatRupiah(result.scenarios.optimistic.monthlySavingNeeded)}/bln</td>
+                      <td className="font-bold text-emerald-700">{formatRupiah(result.scenarios.optimistic.monthlySavingNeeded)}/bln</td>
                     </tr>
                   </tbody>
                 </table>
@@ -355,7 +360,6 @@ export default function PensionCalculatorPage() {
         <div className="rounded-xl border border-gray-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
           <div>
             <h3 className="text-base font-bold text-gray-900 flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-amber-500" />
               Rekomendasi Alokasi Portofolio Pensiun Syariah
             </h3>
             <p className="text-xs text-gray-500 mt-1">
@@ -368,7 +372,7 @@ export default function PensionCalculatorPage() {
               <div key={idx} className="rounded-2xl border border-gray-200 bg-gray-50/60 p-4 space-y-2">
                 <div className="flex justify-between items-center">
                   <span className="text-xl font-black text-emerald-700">{port.allocationPercent}%</span>
-                  <span className="rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-bold text-gray-700">
+                  <span className="rounded-full bg-slate-200 px-2 py-0.5 text-xs font-bold text-gray-700">
                     Risiko {port.riskCategory}
                   </span>
                 </div>

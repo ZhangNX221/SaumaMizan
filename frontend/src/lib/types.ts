@@ -103,19 +103,74 @@ export interface AccountNotificationSettings {
   hajjReminder: boolean;
 }
 
+export type UserRole = 'ADMIN' | 'ANGGOTA';
+
+export const ROLE_LABEL: Record<UserRole, string> = {
+  ADMIN: 'Admin Keluarga',
+  ANGGOTA: 'Anggota Keluarga',
+};
+
 export interface AccountInfo {
   name: string;
   email: string;
   phone: string;
-  role: string;
-  twoFactorEnabled: boolean;
+  role: UserRole;
   notifications: AccountNotificationSettings;
 }
 
 export interface AppSettings {
-  goldPricePerGram: number; // in IDR
-  inflationAssumption: number; // default e.g. 0.045 (4.5%)
+  goldPricePerGram: number; // dalam rupiah
+  inflationAssumption: number; // contoh: 0.045 untuk 4,5%
   currency: string;
-  theme: 'light' | 'dark' | 'system';
+}
+
+/** Seluruh data satu keluarga. Bentuk ini dipakai sama persis oleh store, API, dan database. */
+export interface FamilyDocument {
+  familyName: string;
+  city: string;
+  province: string;
+  hasCompletedOnboarding: boolean;
+  settings: AppSettings;
+  members: FamilyMember[];
+  incomes: CashFlowItem[];
+  expenses: CashFlowItem[];
+  assets: AssetItem[];
+  liabilities: LiabilityItem[];
+  goals: FinancialGoal[];
+  history: CalculationRecord[];
+}
+
+export interface AppUser {
+  id: string;
+  username: string;
+  name: string;
+  email: string;
+  phone: string;
+  role: UserRole;
+  isActive: boolean;
+  createdAt: string;
+  lastSeenAt: string | null;
+}
+
+export interface ActivityEntry {
+  id: number;
+  userName: string;
+  action: string;
+  detail: string;
+  createdAt: string;
+}
+
+/**
+ * Dipakai halaman server dan komponen klien sekaligus. Harus tinggal di modul netral:
+ * nilai yang diekspor komponen 'use client' berubah jadi referensi klien di sisi server.
+ */
+export const ACTIVITY_PAGE_SIZE = 50;
+
+export interface ReportSummary {
+  id: string;
+  title: string;
+  period: string;
+  createdBy: string;
+  createdAt: string;
 }
 

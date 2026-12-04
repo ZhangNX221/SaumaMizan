@@ -3,13 +3,10 @@
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import {
-  Award,
+  Network,
   ArrowLeft,
-  Users,
-  Sparkles,
   Save,
   BookOpen,
-  Info,
 } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
 import { useFamilyStore } from '@/lib/store/useFamilyStore';
@@ -85,7 +82,7 @@ export default function FaraidCalculatorPage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl flex items-center gap-2">
-                <Award className="h-7 w-7 text-purple-600" />
+                <Network className="h-7 w-7 text-emerald-700" />
                 Kalkulator Waris Islam (Faraid)
               </h1>
               <p className="mt-1 text-xs text-gray-500">
@@ -115,7 +112,7 @@ export default function FaraidCalculatorPage() {
             <p className="mt-1 text-2xl font-black text-rose-600">-{formatRupiah(result.totalDeductions)}</p>
           </div>
 
-          <div className="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-teal-50/50 p-5 shadow-sm">
+          <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm">
             <span className="text-[11px] font-bold text-emerald-800">Harta Bersih Siap Dibagi (Tirkah)</span>
             <p className="mt-1 text-2xl font-black text-emerald-700">{formatRupiah(result.netEstateForDistribution)}</p>
           </div>
@@ -162,6 +159,18 @@ export default function FaraidCalculatorPage() {
                     className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
                   />
                 </div>
+              </div>
+
+              <div>
+                <label className="block mb-1 text-rose-700">Wasiat (Rp, maksimal 1/3 sisa harta)</label>
+                <input
+                  type="number"
+                  min="0"
+                  step="1000000"
+                  value={wills}
+                  onChange={(e) => setWills(parseFloat(e.target.value) || 0)}
+                  className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
+                />
               </div>
 
               <div>
@@ -279,22 +288,34 @@ export default function FaraidCalculatorPage() {
                       <tr key={i} className="hover:bg-gray-50/70">
                         <td className="p-2.5 font-bold">
                           <p className="text-gray-900">{h.relationship}</p>
-                          <span className="text-[10px] text-gray-400 font-normal">{h.dalilNote}</span>
+                          <span className="text-xs text-gray-400 font-normal">{h.dalilNote}</span>
                         </td>
                         <td className="p-2.5 text-emerald-700 font-semibold">{h.fractionLabel}</td>
                         <td className="p-2.5 font-bold text-right text-gray-900">{formatRupiah(h.totalAmount)}</td>
                         <td className="p-2.5 text-right font-extrabold text-emerald-700">{formatRupiah(h.amountPerPerson)}</td>
                       </tr>
                     ))}
+                    {result.undistributedAmount > 0 && (
+                      <tr className="bg-amber-50 text-amber-900">
+                        <td colSpan={2} className="p-2.5">
+                          <p className="font-bold">Sisa belum terbagi</p>
+                          <span className="text-xs">
+                            Hak ashabah lain (saudara, paman). Bila tidak ada, konsultasikan pengembalian (radd).
+                          </span>
+                        </td>
+                        <td className="p-2.5 font-bold text-right">{formatRupiah(result.undistributedAmount)}</td>
+                        <td />
+                      </tr>
+                    )}
                   </tbody>
                 </table>
               </div>
             </div>
 
             {/* Notes */}
-            <div className="rounded-xl border border-purple-100 bg-purple-50/50 p-5 text-xs text-purple-900 space-y-2">
+            <div className="rounded-xl border border-gray-200 bg-white p-5 text-xs text-gray-900 space-y-2">
               <div className="flex items-center gap-2 font-bold">
-                <BookOpen className="h-4 w-4 text-purple-700" />
+                <BookOpen className="h-4 w-4 text-emerald-700" />
                 <span>Rujukan Fiqih Mawaris Islam</span>
               </div>
               <ul className="list-disc list-inside space-y-1 text-gray-600">

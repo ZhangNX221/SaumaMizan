@@ -4,16 +4,14 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
-  Sparkles,
   ArrowRight,
   ArrowLeft,
   CheckCircle2,
   Users,
   Wallet,
   Target,
-  ShieldCheck,
-  Building,
 } from 'lucide-react';
+import { Logo } from '@/components/ui/Logo';
 import { useFamilyStore } from '@/lib/store/useFamilyStore';
 import { formatRupiah } from '@/lib/utils/formatters';
 
@@ -27,7 +25,6 @@ export default function OnboardingPage() {
     incomes,
     expenses,
     assets,
-    liabilities,
     goals,
     updateFamilyProfile,
     completeOnboarding,
@@ -57,11 +54,8 @@ export default function OnboardingPage() {
         
         {/* Header */}
         <div className="text-center mb-8">
-          <Link href="/dashboard" className="inline-flex items-center gap-2 mb-4">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-700 text-white shadow-md">
-              <Sparkles className="h-5 w-5 text-amber-300" />
-            </div>
-            <span className="text-xl font-bold text-gray-900">SaumaFin</span>
+          <Link href="/dashboard" className="mizan-settle inline-flex mb-4">
+            <Logo />
           </Link>
           <h1 className="text-2xl font-black tracking-tight text-gray-900 sm:text-3xl">
             Onboarding Setup Keuangan Keluarga
@@ -348,7 +342,7 @@ export default function OnboardingPage() {
                 </button>
                 <button
                   onClick={handleFinish}
-                  className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 px-6 py-2.5 text-xs font-bold text-white shadow-md hover:from-emerald-700 hover:to-teal-800 transition"
+                  className="flex items-center gap-2 rounded-xl bg-emerald-700 px-6 py-2.5 text-xs font-bold text-white hover:bg-emerald-800 transition-colors"
                 >
                   <span>Selesai & Masuk ke Dashboard</span>
                   <ArrowRight className="h-4 w-4" />

@@ -1,4 +1,4 @@
-# 05. Relational Database Schema & Data Models — SaumaFin
+# 05. Relational Database Schema & Data Models — SaumaMizan
 
 ## 1. Entity-Relationship Diagram (ERD)
 
@@ -120,7 +120,7 @@ erDiagram
 
 ```sql
 -- ============================================
--- SAUMAFIN DATABASE SCHEMA
+-- SAUMAMIZAN DATABASE SCHEMA
 -- PostgreSQL 15+
 -- ============================================
 

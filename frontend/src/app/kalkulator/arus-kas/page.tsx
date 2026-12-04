@@ -11,7 +11,8 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
-import { useFamilyStore } from '@/lib/store/useFamilyStore';
+import { canEdit, useFamilyStore } from '@/lib/store/useFamilyStore';
+import { ReadOnlyNotice } from '@/components/ui/PageShell';
 import { formatRupiah } from '@/lib/utils/formatters';
 import { Modal } from '@/components/ui/Modal';
 import { CashFlowItem } from '@/lib/types';
@@ -19,6 +20,7 @@ import { CashFlowItem } from '@/lib/types';
 
 export default function CashFlowPage() {
   const {
+    user,
     incomes,
     expenses,
     addIncome,
@@ -29,6 +31,7 @@ export default function CashFlowPage() {
     getTotalMonthlyExpense,
     getMonthlySurplus,
   } = useFamilyStore();
+  const bisaUbah = canEdit(user);
 
   // Add Income Modal state
   const [showAddIncome, setShowAddIncome] = useState(false);
@@ -104,6 +107,8 @@ export default function CashFlowPage() {
           </div>
         </div>
 
+        <ReadOnlyNotice canEdit={bisaUbah} />
+
         {/* 3 Overview Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
@@ -112,7 +117,7 @@ export default function CashFlowPage() {
               Total Pemasukan Bulanan
             </span>
             <p className="mt-1 text-2xl font-black text-emerald-900">{formatRupiah(totalIncome)}</p>
-            <span className="text-[10px] text-gray-400 mt-1 block">{incomes.length} Sumber Pendapatan</span>
+            <span className="text-xs text-gray-400 mt-1 block">{incomes.length} Sumber Pendapatan</span>
           </div>
 
           <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
@@ -121,17 +126,17 @@ export default function CashFlowPage() {
               Total Pengeluaran Rutin
             </span>
             <p className="mt-1 text-2xl font-black text-gray-900">{formatRupiah(totalExpense)}</p>
-            <span className="text-[10px] text-gray-400 mt-1 block">{expenses.length} Pos Alokasi</span>
+            <span className="text-xs text-gray-400 mt-1 block">{expenses.length} Pos Alokasi</span>
           </div>
 
           <div className={`rounded-2xl border p-5 shadow-sm ${
-            surplus >= 0 ? 'bg-gradient-to-br from-emerald-50 to-teal-50/50 border-emerald-200' : 'bg-rose-50 border-rose-200'
+            surplus >= 0 ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'
           }`}>
             <span className="text-[11px] font-bold text-gray-700">Surplus Bersih Bulanan</span>
             <p className={`mt-1 text-2xl font-black ${surplus >= 0 ? 'text-emerald-700' : 'text-rose-600'}`}>
               {formatRupiah(surplus)}
             </p>
-            <span className="text-[10px] text-gray-500 mt-1 block">
+            <span className="text-xs text-gray-500 mt-1 block">
               {surplus >= 0 ? 'Dapat dialokasikan ke investasi & infaq' : 'Defisit! Evaluasi pos pengeluaran'}
             </span>
           </div>
@@ -144,13 +149,15 @@ export default function CashFlowPage() {
           <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm space-y-4">
             <div className="flex items-center justify-between border-b border-gray-100 pb-3">
               <h3 className="text-sm font-bold text-gray-900">Daftar Sumber Pemasukan</h3>
-              <button
-                onClick={() => setShowAddIncome(true)}
-                className="flex items-center gap-1 rounded-xl bg-emerald-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-800 transition"
-              >
-                <Plus className="h-3.5 w-3.5" />
-                <span>Tambah</span>
-              </button>
+              {bisaUbah && (
+                <button
+                  onClick={() => setShowAddIncome(true)}
+                  className="flex items-center gap-1 rounded-xl bg-emerald-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-800 transition"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  <span>Tambah</span>
+                </button>
+              )}
             </div>
 
             <div className="space-y-2.5">
@@ -158,18 +165,20 @@ export default function CashFlowPage() {
                 <div key={inc.id} className="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50/70 p-3 text-xs">
                   <div>
                     <p className="font-bold text-gray-900">{inc.title}</p>
-                    <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[9px] font-semibold text-emerald-800">
+                    <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[11px] font-semibold text-emerald-800">
                       {inc.category}
                     </span>
                   </div>
                   <div className="flex items-center gap-3">
                     <span className="font-extrabold text-emerald-700">{formatRupiah(inc.amount)}</span>
-                    <button
-                      onClick={() => removeIncome(inc.id)}
-                      className="text-gray-400 hover:text-rose-600 transition"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
+                    {bisaUbah && (
+                      <button
+                        onClick={() => removeIncome(inc.id)}
+                        className="text-gray-400 hover:text-rose-600 transition"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    )}
                   </div>
                 </div>
               ))}
@@ -180,13 +189,15 @@ export default function CashFlowPage() {
           <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm space-y-4">
             <div className="flex items-center justify-between border-b border-gray-100 pb-3">
               <h3 className="text-sm font-bold text-gray-900">Daftar Pos Pengeluaran</h3>
-              <button
-                onClick={() => setShowAddExpense(true)}
-                className="flex items-center gap-1 rounded-xl bg-slate-800 px-3 py-1.5 text-xs font-bold text-white hover:bg-slate-900 transition"
-              >
-                <Plus className="h-3.5 w-3.5" />
-                <span>Tambah</span>
-              </button>
+              {bisaUbah && (
+                <button
+                  onClick={() => setShowAddExpense(true)}
+                  className="flex items-center gap-1 rounded-xl bg-slate-800 px-3 py-1.5 text-xs font-bold text-white hover:bg-slate-900 transition"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  <span>Tambah</span>
+                </button>
+              )}
             </div>
 
             <div className="space-y-2.5">
@@ -194,18 +205,20 @@ export default function CashFlowPage() {
                 <div key={exp.id} className="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50/70 p-3 text-xs">
                   <div>
                     <p className="font-bold text-gray-900">{exp.title}</p>
-                    <span className="rounded bg-slate-200 px-1.5 py-0.5 text-[9px] font-semibold text-gray-700">
+                    <span className="rounded bg-slate-200 px-1.5 py-0.5 text-[11px] font-semibold text-gray-700">
                       {exp.category}
                     </span>
                   </div>
                   <div className="flex items-center gap-3">
                     <span className="font-extrabold text-gray-900">{formatRupiah(exp.amount)}</span>
-                    <button
-                      onClick={() => removeExpense(exp.id)}
-                      className="text-gray-400 hover:text-rose-600 transition"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
+                    {bisaUbah && (
+                      <button
+                        onClick={() => removeExpense(exp.id)}
+                        className="text-gray-400 hover:text-rose-600 transition"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    )}
                   </div>
                 </div>
               ))}
@@ -231,7 +244,6 @@ export default function CashFlowPage() {
                 value={incomeTitle}
                 onChange={(e) => setIncomeTitle(e.target.value)}
                 className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none"
-                autoFocus
               />
             </div>
             <div>
@@ -295,7 +307,6 @@ export default function CashFlowPage() {
                 value={expenseTitle}
                 onChange={(e) => setExpenseTitle(e.target.value)}
                 className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none"
-                autoFocus
               />
             </div>
             <div>

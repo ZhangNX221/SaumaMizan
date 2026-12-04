@@ -39,17 +39,13 @@ export function calculateMurabahah(input: MurabahahInput): MurabahahResult {
   const monthlyInstallment = Math.round(totalSellingPrice / totalMonths);
 
   const amortizationPreview: MurabahahResult['amortizationPreview'] = [];
-  let remaining = totalSellingPrice;
-  let cumulative = 0;
 
   for (let y = 1; y <= tenorYears; y++) {
-    const annualPaid = monthlyInstallment * 12;
-    remaining = Math.max(0, remaining - annualPaid);
-    cumulative += annualPaid;
+    const cumulativePayment = Math.round((totalSellingPrice * y) / tenorYears);
     amortizationPreview.push({
       year: y,
-      remainingPrincipal: remaining,
-      cumulativePayment: cumulative,
+      remainingPrincipal: totalSellingPrice - cumulativePayment,
+      cumulativePayment,
     });
   }
 

@@ -8,9 +8,6 @@ import {
   CheckCircle2,
   AlertCircle,
   Save,
-  Download,
-  Share2,
-  Sparkles,
   Info,
 } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
@@ -111,13 +108,13 @@ export default function ZakatCalculatorPage() {
 
             {/* Nisab Info Badge */}
             <div className="rounded-2xl border border-amber-200 bg-amber-50/80 px-4 py-2.5 text-xs">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-amber-900 block">
+              <span className="text-xs font-bold text-amber-900 block">
                 Acuan Nisab Hari Ini (85gr Emas)
               </span>
               <span className="text-sm font-extrabold text-amber-950">
                 {formatRupiah(malResult.nisabAmount)}
               </span>
-              <span className="text-[10px] text-amber-800/80 block">
+              <span className="text-xs text-amber-800/80 block">
                 Emas: {formatRupiah(settings.goldPricePerGram)} / gram
               </span>
             </div>
@@ -248,9 +245,9 @@ export default function ZakatCalculatorPage() {
 
             {/* Result Column */}
             <div className="space-y-6 lg:col-span-5">
-              <div className="rounded-xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-teal-50/50 to-white p-6 shadow-sm space-y-5">
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-6 shadow-sm space-y-5">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800">
+                  <span className="text-xs font-bold text-emerald-800">
                     Hasil Kalkulasi Zakat Mal
                   </span>
                   <div className="mt-2 flex items-center justify-between">
@@ -317,7 +314,7 @@ export default function ZakatCalculatorPage() {
                   <span>Ketentuan Syariah Zakat Mal</span>
                 </div>
                 <p>
-                  Harta simpanan wajib dikeluarkan zakatnya sebesar 2,5% apabila telah memenuhi syarat: beragama Islam, milik sempurna (*milk at-tamm*), telah mencapai batas nisab 85 gram emas, dan telah mengendap selama 1 tahun hijriah (*haul*).
+                  Harta simpanan wajib dikeluarkan zakatnya sebesar 2,5% apabila telah memenuhi syarat: beragama Islam, milik sempurna (<em>milk at-tamm</em>), telah mencapai batas nisab 85 gram emas, dan telah mengendap selama 1 tahun hijriah (<em>haul</em>).
                 </p>
               </div>
             </div>
@@ -372,7 +369,7 @@ export default function ZakatCalculatorPage() {
                       }`}
                     >
                       <p className="font-bold">Pendapatan Bruto</p>
-                      <p className="text-[10px] text-gray-500 mt-0.5">2,5% dari total pemasukan kotor</p>
+                      <p className="text-xs text-gray-500 mt-0.5">2,5% dari total pemasukan kotor</p>
                     </button>
 
                     <button
@@ -385,7 +382,7 @@ export default function ZakatCalculatorPage() {
                       }`}
                     >
                       <p className="font-bold">Pendapatan Neto</p>
-                      <p className="text-[10px] text-gray-500 mt-0.5">Setelah dikurangi kebutuhan pokok</p>
+                      <p className="text-xs text-gray-500 mt-0.5">Setelah dikurangi kebutuhan pokok</p>
                     </button>
                   </div>
                 </div>
@@ -407,8 +404,8 @@ export default function ZakatCalculatorPage() {
             </div>
 
             <div className="space-y-6 lg:col-span-5">
-              <div className="rounded-xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white p-6 shadow-sm space-y-4">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800">
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-6 shadow-sm space-y-4">
+                <span className="text-xs font-bold text-emerald-800">
                   Hasil Zakat Profesi
                 </span>
 
@@ -480,8 +477,8 @@ export default function ZakatCalculatorPage() {
             </div>
 
             <div className="space-y-6 lg:col-span-5">
-              <div className="rounded-xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white p-6 shadow-sm space-y-4">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800">
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-6 shadow-sm space-y-4">
+                <span className="text-xs font-bold text-emerald-800">
                   Hasil Zakat Fitrah
                 </span>
 

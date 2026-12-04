@@ -1,4 +1,4 @@
-# 04. Technical Architecture, Tech Stack & API Design — SaumaFin
+# 04. Technical Architecture, Tech Stack & API Design — SaumaMizan
 
 ## 1. System Topology & Architecture Diagrams
 

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
+import { Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -8,14 +8,8 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: 'swap',
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
-  display: 'swap',
-});
-
 export const metadata: Metadata = {
-  title: 'SaumaFin — Kalkulator Keuangan Keluarga Islam Berbasis Syariah',
+  title: 'SaumaMizan: Finansial Keluarga Islam Terpadu',
   description:
     'Platform perencanaan, analisis, dan kalkulator keuangan keluarga Muslim terlengkap berbasis prinsip syariah anti-riba: Zakat, Dana Pensiun, Arus Kas, Faraid & Health Check.',
   keywords: [
@@ -25,12 +19,13 @@ export const metadata: Metadata = {
     'dana pensiun syariah',
     'financial health check syariah',
     'kalkulator waris islam',
-    'saumafin',
+    'saumamizan',
   ],
 };
 
 import Script from 'next/script';
 import { ThemeProvider } from '@/components/layout/ThemeProvider';
+import { FamilyDataGate } from '@/components/layout/FamilyDataGate';
 
 export default function RootLayout({
   children,
@@ -38,7 +33,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id" suppressHydrationWarning className={`${plusJakartaSans.variable} ${jetbrainsMono.variable}`}>
+    <html lang="id" suppressHydrationWarning className={plusJakartaSans.variable}>
       <head>
         <Script
           id="theme-initializer"
@@ -47,12 +42,12 @@ export default function RootLayout({
           {`
             (function() {
               try {
-                var raw = localStorage.getItem('saumafin_family_storage_v1');
+                var raw = localStorage.getItem('saumamizan_tema');
                 var theme = 'light';
                 if (raw) {
                   var parsed = JSON.parse(raw);
-                  if (parsed && parsed.state && parsed.state.settings && parsed.state.settings.theme) {
-                    theme = parsed.state.settings.theme;
+                  if (parsed && parsed.state && parsed.state.theme) {
+                    theme = parsed.state.theme;
                   }
                 }
                 var isDark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
@@ -70,7 +65,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)] antialiased selection:bg-emerald-100 selection:text-emerald-900 dark:selection:bg-emerald-800 dark:selection:text-emerald-100">
         <ThemeProvider>
-          {children}
+          <FamilyDataGate>{children}</FamilyDataGate>
         </ThemeProvider>
       </body>
     </html>

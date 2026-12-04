@@ -5,12 +5,8 @@ import Link from 'next/link';
 import {
   ShieldCheck,
   ArrowLeft,
-  CheckCircle2,
   AlertCircle,
   Save,
-  Coins,
-  Building,
-  CreditCard,
 } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
 import { useFamilyStore } from '@/lib/store/useFamilyStore';
@@ -64,7 +60,7 @@ export default function EmergencyFundPage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl flex items-center gap-2">
-                <ShieldCheck className="h-7 w-7 text-blue-600" />
+                <ShieldCheck className="h-7 w-7 text-emerald-700" />
                 Kalkulator Dana Darurat Keluarga
               </h1>
               <p className="mt-1 text-xs text-gray-500">
@@ -87,7 +83,7 @@ export default function EmergencyFundPage() {
           <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
             <span className="text-[11px] font-semibold text-gray-500">Kebutuhan Cadangan Ideal</span>
             <p className="mt-1 text-3xl font-black text-gray-900">{result.recommendedMonths} Bulan</p>
-            <span className="text-[10px] text-gray-400 mt-1 block">
+            <span className="text-xs text-gray-400 mt-1 block">
               Berdasarkan status keluarga & tanggungan
             </span>
           </div>
@@ -95,15 +91,15 @@ export default function EmergencyFundPage() {
           <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
             <span className="text-[11px] font-semibold text-gray-500">Nominal Target Ideal</span>
             <p className="mt-1 text-3xl font-black text-emerald-700">{formatRupiah(result.idealFundNeeded)}</p>
-            <span className="text-[10px] text-gray-400 mt-1 block">
+            <span className="text-xs text-gray-400 mt-1 block">
               {result.recommendedMonths} x {formatRupiah(monthlyExpense)}/bln
             </span>
           </div>
 
           <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
             <span className="text-[11px] font-semibold text-gray-500">Kesiapan Saat Ini</span>
-            <p className="mt-1 text-3xl font-black text-blue-700">{result.fundedPercentage}%</p>
-            <span className="text-[10px] text-gray-400 mt-1 block">
+            <p className="mt-1 text-3xl font-black text-emerald-700">{result.fundedPercentage}%</p>
+            <span className="text-xs text-gray-400 mt-1 block">
               Status: {result.statusLabel}
             </span>
           </div>

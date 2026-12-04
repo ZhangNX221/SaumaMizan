@@ -5,15 +5,12 @@ import Link from 'next/link';
 import {
   Scale,
   ArrowLeft,
-  CheckCircle2,
-  Sparkles,
   Save,
-  Info,
 } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
 import { useFamilyStore } from '@/lib/store/useFamilyStore';
 import { calculateMurabahah } from '@/lib/engines/murabahahEngine';
-import { formatRupiah, formatCompactRupiah, formatPercent } from '@/lib/utils/formatters';
+import { formatRupiah, formatCompactRupiah } from '@/lib/utils/formatters';
 
 export default function ShariaInstallmentPage() {
   const { saveCalculation } = useFamilyStore();
@@ -81,10 +78,10 @@ export default function ShariaInstallmentPage() {
 
         {/* 4 Result Highlight Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-teal-50/50 p-5 shadow-sm">
+          <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm">
             <span className="text-[11px] font-bold text-emerald-800">Angsuran Bulanan Tetap</span>
             <p className="mt-1 text-2xl font-black text-emerald-700">{formatRupiah(result.monthlyInstallment)}</p>
-            <span className="text-[10px] text-emerald-800/80 mt-1 block font-semibold">
+            <span className="text-xs text-emerald-800/80 mt-1 block font-semibold">
               Selama {result.totalMonths} Bulan ({tenorYears} Tahun)
             </span>
           </div>
@@ -92,19 +89,19 @@ export default function ShariaInstallmentPage() {
           <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
             <span className="text-[11px] font-semibold text-gray-500">Uang Muka (DP)</span>
             <p className="mt-1 text-2xl font-black text-gray-900">{formatRupiah(result.downPaymentAmount)}</p>
-            <span className="text-[10px] text-gray-400 mt-1 block">{downPaymentPercent}% dari harga objek</span>
+            <span className="text-xs text-gray-400 mt-1 block">{downPaymentPercent}% dari harga objek</span>
           </div>
 
           <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
             <span className="text-[11px] font-semibold text-gray-500">Pokok Pembiayaan</span>
             <p className="mt-1 text-2xl font-black text-gray-900">{formatRupiah(result.principalFinancing)}</p>
-            <span className="text-[10px] text-gray-400 mt-1 block">Dana ditalangi bank syariah</span>
+            <span className="text-xs text-gray-400 mt-1 block">Dana ditalangi bank syariah</span>
           </div>
 
           <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
             <span className="text-[11px] font-semibold text-gray-500">Total Harga Jual Akad</span>
-            <p className="mt-1 text-2xl font-black text-teal-800">{formatRupiah(result.totalSellingPrice)}</p>
-            <span className="text-[10px] text-gray-400 mt-1 block">Pokok + Margin Transparan</span>
+            <p className="mt-1 text-2xl font-black text-emerald-800">{formatRupiah(result.totalSellingPrice)}</p>
+            <span className="text-xs text-gray-400 mt-1 block">Pokok + Margin Transparan</span>
           </div>
         </div>
 
@@ -182,7 +179,6 @@ export default function ShariaInstallmentPage() {
           <div className="space-y-6 lg:col-span-6">
             <div className="rounded-xl border border-emerald-100 bg-white p-6 shadow-sm space-y-4">
               <h3 className="text-sm font-bold text-gray-900 flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-emerald-600" />
                 Prinsip Syariah Akad Murabahah
               </h3>
               <div className="space-y-2 text-xs text-gray-600 leading-relaxed">

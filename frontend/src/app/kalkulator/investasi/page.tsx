@@ -5,7 +5,6 @@ import Link from 'next/link';
 import {
   TrendingUp,
   ArrowLeft,
-  Sparkles,
   Save,
 } from 'lucide-react';
 import {
@@ -161,7 +160,7 @@ export default function InvestmentPage() {
               <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
                 <span className="text-[11px] font-semibold text-gray-500">Total Modal Disetor (Principal)</span>
                 <p className="mt-1 text-2xl font-black text-gray-900">{formatRupiah(growthResult.totalInvestedCapital)}</p>
-                <span className="text-[10px] text-gray-400 mt-1 block">
+                <span className="text-xs text-gray-400 mt-1 block">
                   Modal awal + setoran {tenorYears} tahun
                 </span>
               </div>
@@ -169,15 +168,15 @@ export default function InvestmentPage() {
               <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
                 <span className="text-[11px] font-semibold text-gray-500">Potensi Nilai Akumulasi (FV)</span>
                 <p className="mt-1 text-2xl font-black text-emerald-700">{formatRupiah(growthResult.futureValue)}</p>
-                <span className="text-[10px] text-emerald-600 mt-1 block font-semibold">
+                <span className="text-xs text-emerald-600 mt-1 block font-semibold">
                   Pertumbuhan nilai masa depan
                 </span>
               </div>
 
-              <div className="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-teal-50/50 p-5 shadow-sm">
+              <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm">
                 <span className="text-[11px] font-bold text-emerald-800">Total Imbal Hasil Bagi Hasil</span>
-                <p className="mt-1 text-2xl font-black text-teal-800">+{formatRupiah(growthResult.totalEarnings)}</p>
-                <span className="text-[10px] text-emerald-700 mt-1 block font-medium">
+                <p className="mt-1 text-2xl font-black text-emerald-800">+{formatRupiah(growthResult.totalEarnings)}</p>
+                <span className="text-xs text-emerald-700 mt-1 block font-medium">
                   {((growthResult.totalEarnings / (growthResult.totalInvestedCapital || 1)) * 100).toFixed(1)}% keuntungan
                 </span>
               </div>
@@ -242,7 +241,7 @@ export default function InvestmentPage() {
                       onChange={(e) => setExpectedReturn(parseFloat(e.target.value))}
                       className="w-full accent-emerald-600"
                     />
-                    <span className="text-[10px] text-gray-400 mt-1 block">
+                    <span className="text-xs text-gray-400 mt-1 block">
                       Catatan: Nisbah bagi hasil bersifat indikatif sesuai kinerja portofolio syariah nyata.
                     </span>
                   </div>
@@ -271,7 +270,7 @@ export default function InvestmentPage() {
                     <LineChart data={growthResult.yearlyMilestones}>
                       <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
                       <XAxis dataKey="year" tick={{ fontSize: 11 }} label={{ value: 'Tahun', position: 'insideBottomRight', offset: -5 }} />
-                      <YAxis tick={{ fontSize: 11 }} tickFormatter={(v) => formatCompactRupiah(v)} />
+                      <YAxis width="auto" tick={{ fontSize: 11 }} tickFormatter={(v) => formatCompactRupiah(v)} />
                       <Tooltip formatter={(val) => formatRupiah(Number(val))} />
                       <Line
                         type="monotone"
@@ -285,7 +284,7 @@ export default function InvestmentPage() {
                         type="monotone"
                         dataKey="totalBalance"
                         name="Total Saldo Berkah"
-                        stroke="#047857"
+                        stroke="#1f9774"
                         strokeWidth={3}
                         dot={false}
                       />
@@ -336,11 +335,8 @@ export default function InvestmentPage() {
               </div>
 
               {/* Result Profile */}
-              <div className="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white p-6 space-y-3">
-                <div className="flex items-center gap-2">
-                  <Sparkles className="h-5 w-5 text-amber-500" />
-                  <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">Hasil Profil Risiko Anda:</span>
-                </div>
+              <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-6 space-y-3">
+                <p className="text-xs font-semibold text-gray-500">Profil risiko Anda</p>
                 <h3 className="text-xl font-black text-emerald-900">{riskProfile.title}</h3>
                 <p className="text-xs text-gray-600 leading-relaxed">{riskProfile.description}</p>
 

@@ -8,7 +8,6 @@ import {
   Plus,
   Trash2,
   Save,
-  Sparkles,
 } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
 import { useFamilyStore } from '@/lib/store/useFamilyStore';
@@ -18,8 +17,8 @@ import { formatRupiah, formatCompactRupiah, formatPercent } from '@/lib/utils/fo
 export default function EducationFundPage() {
   const { saveCalculation } = useFamilyStore();
 
-  const [educationInflation, setEducationInflation] = useState<number>(0.10); // 10% inflasi pendidikan
-  const [expectedReturn, setExpectedReturn] = useState<number>(0.08); // 8% return syariah
+  const educationInflation = 0.10; // 10% inflasi pendidikan
+  const expectedReturn = 0.08; // 8% return syariah
   const [saveSuccess, setSaveSuccess] = useState<boolean>(false);
 
   const [plans, setPlans] = useState<ChildEducationPlan[]>([
@@ -130,17 +129,17 @@ export default function EducationFundPage() {
             <p className="mt-1 text-2xl sm:text-3xl font-black text-gray-900">
               {formatCompactRupiah(result.totalFutureCostAllChildren)}
             </p>
-            <span className="text-[10px] text-rose-600 mt-1 block font-semibold">
+            <span className="text-xs text-rose-600 mt-1 block font-semibold">
               Dengan laju inflasi pendidikan {formatPercent(educationInflation, 0)}/tahun
             </span>
           </div>
 
-          <div className="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-teal-50/50 p-5 shadow-sm">
+          <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm">
             <span className="text-[11px] font-bold text-emerald-800">Total Setoran Bulanan Rutin Dibutuhkan</span>
             <p className="mt-1 text-2xl sm:text-3xl font-black text-emerald-700">
               {formatRupiah(result.totalMonthlySavingNeeded)}
             </p>
-            <span className="text-[10px] text-emerald-700 mt-1 block">
+            <span className="text-xs text-emerald-700 mt-1 block">
               Untuk mengcover seluruh target jenjang pendidikan
             </span>
           </div>

@@ -1,9 +1,9 @@
 ---
-description: "Aturan alur kerja Git untuk SaumaFin: Jangan commit atau push otomatis. Tunggu perintah eksplisit dari pengguna."
+description: "Aturan alur kerja Git untuk SaumaMizan: Jangan commit atau push otomatis. Tunggu perintah eksplisit dari pengguna."
 alwaysApply: true
 ---
 
-# Aturan Alur Kerja Git (SaumaFin)
+# Aturan Alur Kerja Git (SaumaMizan)
 
 1. **Tidak Ada Commit & Push Otomatis**:
    - Setelah mengedit kode atau memperbaiki bug, jangan langsung menjalankan `git commit` ataupun `git push`.

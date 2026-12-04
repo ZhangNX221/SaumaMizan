@@ -1,4 +1,4 @@
-# 06. Non-Functional Requirements, Security, Testing & Design System — SaumaFin
+# 06. Non-Functional Requirements, Security, Testing & Design System — SaumaMizan
 
 ## 1. Non-Functional Requirements (NFR)
 

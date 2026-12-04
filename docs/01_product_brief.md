@@ -1,6 +1,6 @@
-# 01. Product Brief & Business Scope — SaumaFin
+# 01. Product Brief & Business Scope — SaumaMizan
 
-# SaumaFin — Kalkulator Keuangan Keluarga Islam
+# SaumaMizan — Kalkulator Keuangan Keluarga Islam
 
 > **Version**: 1.0.0  
 > **Author**: SaumaTech Team  
@@ -14,7 +14,7 @@
 
 ### 1.1 Ringkasan Produk
 
-**SaumaFin** adalah aplikasi web kalkulator keuangan keluarga berbasis prinsip **syariah Islam** yang dirancang untuk membantu keluarga Muslim merencanakan, mengelola, dan menganalisis keuangan mereka secara menyeluruh tanpa melibatkan unsur **riba** (bunga), **gharar** (ketidakpastian berlebihan), dan **maysir** (spekulasi/judi).
+**SaumaMizan** adalah aplikasi web kalkulator keuangan keluarga berbasis prinsip **syariah Islam** yang dirancang untuk membantu keluarga Muslim merencanakan, mengelola, dan menganalisis keuangan mereka secara menyeluruh tanpa melibatkan unsur **riba** (bunga), **gharar** (ketidakpastian berlebihan), dan **maysir** (spekulasi/judi).
 
 Aplikasi ini menyediakan berbagai kalkulator keuangan yang terintegrasi, mulai dari perencanaan keuangan, analisis kesehatan keuangan, manajemen arus kas, perencanaan investasi syariah, hingga perhitungan zakat dan dana pensiun — semua dalam satu platform yang mudah digunakan.
 
@@ -31,7 +31,7 @@ Aplikasi ini menyediakan berbagai kalkulator keuangan yang terintegrasi, mulai d
 
 ### 1.4 Prinsip Syariah yang Diterapkan
 
-| Prinsip | Penerapan di SaumaFin |
+| Prinsip | Penerapan di SaumaMizan |
 |---------|----------------------|
 | **Anti-Riba** | Semua kalkulasi menggunakan skema bagi hasil (nisbah), bukan bunga tetap |
 | **Halal Investment** | Filter investasi hanya instrumen syariah (sukuk, reksadana syariah, saham syariah) |
@@ -53,7 +53,7 @@ Aplikasi ini menyediakan berbagai kalkulator keuangan yang terintegrasi, mulai d
 
 ### 2.2 Solusi
 
-SaumaFin hadir sebagai **one-stop solution** yang mengintegrasikan seluruh kebutuhan kalkulasi keuangan keluarga Islam dalam satu platform yang:
+SaumaMizan hadir sebagai **one-stop solution** yang mengintegrasikan seluruh kebutuhan kalkulasi keuangan keluarga Islam dalam satu platform yang:
 - User-friendly dan mudah dipahami
 - Sesuai prinsip syariah Islam
 - Menyediakan insight dan rekomendasi actionable
@@ -154,7 +154,7 @@ SaumaFin hadir sebagai **one-stop solution** yang mengintegrasikan seluruh kebut
 
 ```mermaid
 gantt
-    title SaumaFin Development Roadmap
+    title SaumaMizan Development Roadmap
     dateFormat  YYYY-MM-DD
     
     section Phase 1 - MVP

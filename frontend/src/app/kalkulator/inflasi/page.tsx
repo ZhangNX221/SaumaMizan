@@ -5,17 +5,15 @@ import Link from 'next/link';
 import {
   Percent,
   ArrowLeft,
-  Coins,
-  TrendingDown,
-  TrendingUp,
-  Sparkles,
 } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
+import { useFamilyStore } from '@/lib/store/useFamilyStore';
 import { formatRupiah, formatPercent } from '@/lib/utils/formatters';
 
 export default function InflationCalculatorPage() {
+  const { settings } = useFamilyStore();
   const [presentValue, setPresentValue] = useState<number>(100_000_000);
-  const [inflationRate, setInflationRate] = useState<number>(0.05); // 5%
+  const [inflationRate, setInflationRate] = useState<number>(settings.inflationAssumption);
   const [tenorYears, setTenorYears] = useState<number>(10);
   const [investmentReturn, setInvestmentReturn] = useState<number>(0.09); // 9%
 
@@ -45,7 +43,7 @@ export default function InflationCalculatorPage() {
           </Link>
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl flex items-center gap-2">
-              <Percent className="h-7 w-7 text-cyan-600" />
+              <Percent className="h-7 w-7 text-emerald-700" />
               Kalkulator Kenaikan Inflasi & Daya Beli
             </h1>
             <p className="mt-1 text-xs text-gray-500">
@@ -59,7 +57,7 @@ export default function InflationCalculatorPage() {
           <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
             <span className="text-[11px] font-semibold text-gray-500">Biaya Setara di Masa Depan</span>
             <p className="mt-1 text-2xl font-black text-rose-600">{formatRupiah(futureCostEquivalent)}</p>
-            <span className="text-[10px] text-gray-400 mt-1 block">
+            <span className="text-xs text-gray-400 mt-1 block">
               Dibutuhkan dalam {tenorYears} tahun untuk daya beli setara
             </span>
           </div>
@@ -67,15 +65,15 @@ export default function InflationCalculatorPage() {
           <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
             <span className="text-[11px] font-semibold text-gray-500">Daya Beli Uang Anda Nanti</span>
             <p className="mt-1 text-2xl font-black text-amber-700">{formatRupiah(futurePurchasingPower)}</p>
-            <span className="text-[10px] text-gray-400 mt-1 block">
+            <span className="text-xs text-gray-400 mt-1 block">
               Nilai riil dari {formatRupiah(presentValue)} jika hanya disimpan di kas
             </span>
           </div>
 
-          <div className="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-teal-50/50 p-5 shadow-sm">
+          <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm">
             <span className="text-[11px] font-bold text-emerald-800">Imbal Hasil Riil (Real Return)</span>
-            <p className="mt-1 text-2xl font-black text-emerald-700">+{formatPercent(realReturn, 2)}</p>
-            <span className="text-[10px] text-emerald-800/80 mt-1 block">
+            <p className="mt-1 text-2xl font-black text-emerald-700">{realReturn > 0 && '+'}{formatPercent(realReturn, 2)}</p>
+            <span className="text-xs text-emerald-800/80 mt-1 block">
               Setelah dikurangi laju inflasi tahunan
             </span>
           </div>
@@ -101,7 +99,7 @@ export default function InflationCalculatorPage() {
 
             <div>
               <div className="flex justify-between mb-1">
-                <span>Jangka Waktu Waktu:</span>
+                <span>Jangka Waktu:</span>
                 <span className="font-bold text-emerald-700">{tenorYears} Tahun</span>
               </div>
               <input

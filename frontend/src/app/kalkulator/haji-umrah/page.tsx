@@ -5,8 +5,6 @@ import Link from 'next/link';
 import {
   Plane,
   ArrowLeft,
-  Sparkles,
-  Calendar,
   Save,
   Clock,
 } from 'lucide-react';
@@ -86,7 +84,7 @@ export default function HajjUmrahPage() {
           <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
             <span className="text-[11px] font-semibold text-gray-500">Estimasi Biaya Masa Depan</span>
             <p className="mt-1 text-2xl font-black text-gray-900">{formatCompactRupiah(result.futureTotalCost)}</p>
-            <span className="text-[10px] text-gray-400 mt-1 block">
+            <span className="text-xs text-gray-400 mt-1 block">
               Untuk {pilgrimCount} orang jamaah dalam {targetYears} tahun
             </span>
           </div>
@@ -97,13 +95,13 @@ export default function HajjUmrahPage() {
               <Clock className="h-5 w-5" />
               <span>{result.estimatedWaitingQueueYears > 0 ? `~${result.estimatedWaitingQueueYears} Tahun` : 'Langsung Berangkat'}</span>
             </p>
-            <span className="text-[10px] text-gray-400 mt-1 block">Setelah pendaftaran setoran awal</span>
+            <span className="text-xs text-gray-400 mt-1 block">Setelah pendaftaran setoran awal</span>
           </div>
 
-          <div className="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-teal-50/50 p-5 shadow-sm">
+          <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm">
             <span className="text-[11px] font-bold text-emerald-800">Setoran Bulanan yang Dibutuhkan</span>
             <p className="mt-1 text-2xl font-black text-emerald-700">{formatRupiah(result.monthlySavingNeeded)}</p>
-            <span className="text-[10px] text-emerald-800/80 mt-1 block font-semibold">
+            <span className="text-xs text-emerald-800/80 mt-1 block font-semibold">
               Rutin selama {targetYears * 12} bulan
             </span>
           </div>
@@ -126,7 +124,7 @@ export default function HajjUmrahPage() {
               }`}
             >
               <p className="text-xs font-bold">Haji Reguler Kemenag</p>
-              <p className="text-[10px] text-gray-500 mt-1">Biaya terjangkau (~Rp 56jt/org), antrean panjang</p>
+              <p className="text-xs text-gray-500 mt-1">Biaya terjangkau (~Rp 56jt/org), antrean panjang</p>
             </button>
 
             <button
@@ -139,7 +137,7 @@ export default function HajjUmrahPage() {
               }`}
             >
               <p className="text-xs font-bold">Haji Khusus / Plus</p>
-              <p className="text-[10px] text-gray-500 mt-1">Fasilitas hotel dekat, antrean ~5-7 tahun</p>
+              <p className="text-xs text-gray-500 mt-1">Fasilitas hotel dekat, antrean ~5-7 tahun</p>
             </button>
 
             <button
@@ -152,7 +150,7 @@ export default function HajjUmrahPage() {
               }`}
             >
               <p className="text-xs font-bold">Ibadah Umrah</p>
-              <p className="text-[10px] text-gray-500 mt-1">Berangkat sewaktu-waktu tanpa antrean kuota</p>
+              <p className="text-xs text-gray-500 mt-1">Berangkat sewaktu-waktu tanpa antrean kuota</p>
             </button>
           </div>
 

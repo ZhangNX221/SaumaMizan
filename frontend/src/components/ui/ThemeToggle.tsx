@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { Sun, Moon, Laptop, Check } from 'lucide-react';
-import { useFamilyStore } from '@/lib/store/useFamilyStore';
+import { useThemeStore } from '@/lib/store/useThemeStore';
 
 interface ThemeToggleProps {
   variant?: 'compact' | 'segmented';
@@ -10,8 +10,8 @@ interface ThemeToggleProps {
 }
 
 export function ThemeToggle({ variant = 'compact', className = '' }: ThemeToggleProps) {
-  const { settings, updateSettings } = useFamilyStore();
-  const currentTheme = settings?.theme || 'light';
+  const currentTheme = useThemeStore((state) => state.theme);
+  const setTheme = useThemeStore((state) => state.setTheme);
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -28,7 +28,7 @@ export function ThemeToggle({ variant = 'compact', className = '' }: ThemeToggle
   }, [isOpen]);
 
   const handleSelect = (mode: 'light' | 'dark' | 'system') => {
-    updateSettings({ theme: mode });
+    setTheme(mode);
     setIsOpen(false);
   };
 
@@ -59,7 +59,7 @@ export function ThemeToggle({ variant = 'compact', className = '' }: ThemeToggle
           }`}
           title="Mode Gelap"
         >
-          <Moon className="h-3.5 w-3.5 text-indigo-400" />
+          <Moon className="h-3.5 w-3.5" />
           <span>Gelap</span>
         </button>
 
@@ -91,14 +91,14 @@ export function ThemeToggle({ variant = 'compact', className = '' }: ThemeToggle
         aria-label="Ganti tema tampilan"
         aria-expanded={isOpen}
       >
-        {currentTheme === 'dark' && <Moon className="h-4 w-4 text-indigo-400" />}
+        {currentTheme === 'dark' && <Moon className="h-4 w-4" />}
         {currentTheme === 'light' && <Sun className="h-4 w-4 text-amber-500" />}
         {currentTheme === 'system' && <Laptop className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />}
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 top-full mt-2 w-44 origin-top-right rounded-xl border border-gray-200 bg-white p-1.5 shadow-lg backdrop-blur-md dark:border-[#222E42] dark:bg-[#131B2A] z-50">
-          <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-400">
+        <div className="absolute right-0 top-full mt-2 w-44 origin-top-right rounded-xl border border-gray-200 bg-white p-1.5 shadow-lg pop-in dark:border-[#222E42] dark:bg-[#131B2A] z-50">
+          <div className="px-2.5 py-1 text-xs font-semibold text-gray-400">
             Pilih Tema
           </div>
           
@@ -128,7 +128,7 @@ export function ThemeToggle({ variant = 'compact', className = '' }: ThemeToggle
             }`}
           >
             <div className="flex items-center gap-2">
-              <Moon className="h-3.5 w-3.5 text-indigo-400" />
+              <Moon className="h-3.5 w-3.5" />
               <span>Mode Gelap</span>
             </div>
             {currentTheme === 'dark' && <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />}

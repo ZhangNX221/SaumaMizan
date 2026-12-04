@@ -1,4 +1,4 @@
-# 02. Functional Requirements & Feature Specifications — SaumaFin
+# 02. Functional Requirements & Feature Specifications — SaumaMizan
 
 ## 1. Feature Map & Prioritization Matrix
 
@@ -6,7 +6,7 @@
 
 ```mermaid
 mindmap
-  root((SaumaFin))
+  root((SaumaMizan))
     Dashboard
       Ringkasan Skor
       Widget Arus Kas

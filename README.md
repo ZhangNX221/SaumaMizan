@@ -1,236 +1,111 @@
-# 🌙 SaumaFin — Platform Finansial Keluarga Islam Terpadu
+<p align="center">
+  <img src="docs/logo-bulat.png" alt="Logo SaumaMizan" width="160">
+</p>
 
-> **Perencanaan, Analisis, dan Kalkulator Keuangan Keluarga Muslim Modern Berbasis Prinsip Syariah Anti-Riba.**
+<h1 align="center">SaumaMizan</h1>
 
-[![Next.js 16](https://img.shields.io/badge/Next.js-16.3.5-black?style=flat-square&logo=next.js)](https://nextjs.org/)
-[![React 19](https://img.shields.io/badge/React-19.0.0-blue?style=flat-square&logo=react)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178c6?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
-[![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-v4-38bdf8?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
-[![Zustand](https://img.shields.io/badge/State-Zustand_5-4338ca?style=flat-square)](https://github.com/pmndrs/zustand)
-[![Sharia Compliant](https://img.shields.io/badge/Fiqih-DSN--MUI-047857?style=flat-square)](https://dsnmui.or.id/)
+<p align="center">Satu neraca untuk seluruh keuangan keluarga Muslim.<br>Zakat, waris, dana pendidikan, sampai laporan bulanan tercatat di satu tempat, dan hanya terbuka untuk akun keluarga Anda.</p>
 
----
+<p align="center"><b>v0.2.1</b> · Next.js 16 · SQLite · satu instalasi per keluarga</p>
 
-## 📌 Tentang SaumaFin
+<p align="center"><img src="docs/beranda.png" alt="Beranda SaumaMizan: skor kesehatan finansial, kekayaan bersih, arus kas bulan berjalan, dan target keluarga" width="860"></p>
 
-**SaumaFin** adalah platform web modern komprehensif yang didesain khusus untuk membantu keluarga Muslim merencanakan, mengaudit, dan mengelola keuangan rumah tangga secara mandiri sesuai dengan tuntunan syariat Islam (Al-Qur'an, As-Sunnah, dan Fatwa DSN-MUI). 
+## Fitur
 
-Platform ini mengintegrasikan **15+ kalkulator finansial syariah**, audit kesehatan finansial 5 dimensi dengan visualisasi Radar Chart, budgeting 50/30/20 syariah, proyeksi dana pensiun, dana darurat bertingkat, perencanaan waris Islam (Faraid), hingga laporan keuangan bulanan siap cetak (*print-friendly*).
+- **Skor kesehatan finansial 0–100.** Lima dimensi diaudit sekaligus: dana darurat, beban cicilan, rasio tabungan, kecukupan investasi, dan kepatuhan zakat, lengkap dengan rekomendasi yang menunjuk angka keluarga Anda sendiri.
+- **Dua belas kalkulator syariah.** Zakat mal, profesi dan fitrah; waris faraid; murabahah; dana pensiun, darurat, pendidikan dan haji; simulasi investasi bagi hasil; inflasi; arus kas; serta kekayaan bersih.
+- **Waris faraid bersumber ayat.** Pembagian mengikuti An-Nisa 11, 12 dan 176, dengan urutan tajhiz, pelunasan hutang, wasiat maksimal sepertiga, lalu dzawil furudh dan ashabah.
+- **Data keluarga tersimpan di server Anda sendiri.** Satu berkas SQLite, bukan layanan pihak ketiga, dan bukan pula localStorage yang hilang begitu peramban dibersihkan.
+- **Admin mengubah, anggota melihat.** Satu data keluarga dipakai bersama. Akun anggota tidak bisa menyimpan perubahan, dan tombol pengubah data disembunyikan dari mereka, bukan dibiarkan jadi tombol mati.
+- **Simpan otomatis dengan penjaga versi.** Setiap perubahan tersimpan sendiri dalam setengah detik; kalau perangkat lain menyimpan lebih dulu, layar diambil ulang supaya tidak ada angka yang tertimpa diam-diam.
+- **Log aktivitas dari selisih dokumen.** Server membandingkan data lama dan baru, lalu mencatat kalimat yang bisa dibaca: siapa menambah aset apa, siapa mengubah harga emas, siapa memulihkan cadangan.
+- **Laporan yang dibekukan.** Setiap laporan menyimpan salinan angka saat dibuat, jadi isinya tetap sama walau data keluarga berubah. Siap dicetak atau disimpan sebagai PDF lewat dialog cetak peramban.
+- **Cadangan SQL dan JSON.** Unduh seluruh isi database sebagai berkas SQL dan pulihkan kapan saja. Berkas yang bukan hasil unduhan aplikasi ditolak, dan pemulihan mencabut semua sesi yang sedang berjalan.
+- **Nyaman di ponsel, terang maupun gelap.** Navigasi bawah untuk tujuan utama, lembar menu untuk sisanya, dan tema yang mengikuti sistem atau pilihan Anda.
 
----
+## Halaman
 
-## ✨ Fitur & Modul Unggulan
+| Kelompok | Isi |
+|---|---|
+| Menu Utama | Beranda, Cek Keuangan, Log Aktivitas *(admin)* |
+| Kalkulator Syariah | Hitung Zakat, Dana Pensiun, Simulasi Investasi, Cicilan Syariah, Bagi Waris, Tabungan Haji |
+| Finansial Keluarga | Arus Kas, Total Harta, Dana Darurat, Dana Pendidikan, Hitung Inflasi, Laporan |
+| Pengaturan | Profil Keluarga, Akun Saya, Keamanan, Manajemen User *(admin)*, Parameter Syariah, Cadangkan Data |
 
-### 1. 🛡️ Audit Kesehatan Keuangan Syariah (*Financial Health Check*)
-* Audit skor kesehatan keuangan holistik skala 0–100 berdasarkan 5 dimensi syariah:
-  1. **Dana Darurat** (Kecukupan cadangan likuid 3–15 bulan pengeluaran).
-  2. **Beban Hutang** (Batas aman rasio cicilan syariah < 30% dari penghasilan).
-  3. **Rasio Tabungan & Investasi** (Target alokasi masa depan >= 20–30%).
-  4. **Kecukupan Investasi** (Coverage portofolio terhadap biaya hidup tahunan).
-  5. **Kepatuhan Zakat** (Evaluasi kewajiban zakat mal & profesi terhadap nisab emas).
-* Visualisasi interaktif **Radar Chart** (Recharts) dengan radar skor aktual vs standar ideal.
-* Rekomendasi aksi nyata yang dipersonalisasi sesuai kategori kesehatan (*Kritis, Kurang Sehat, Cukup, Sehat, Sangat Sehat*).
+## Menjalankan
 
-### 2. 🪙 Kalkulator Zakat Komprehensif
-* **Zakat Mal (Harta Kekayaan)**: Menghitung zakat simpanan emas, tabungan perbankan syariah, deposito mudharabah, saham syariah, dan piutang lancar yang telah mencapai haul (1 tahun) dikurangi hutang jatuh tempo.
-* **Zakat Profesi / Penghasilan**: Mendukung 2 metode fiqih: pendekatan **Bruto** (pendapatan kotor) dan **Neto** (pendapatan bersih setelah kebutuhan pokok minimum).
-* **Zakat Fitrah**: Perhitungan kewajiban seluruh jiwa keluarga beras 2.5 kg / 3.5 liter atau konversi nilai rupiah.
-* **Acuan Nisab Real-Time**: Standar nisab 85 gram emas murni yang dapat disesuaikan secara instan.
+Butuh Node.js 22 atau lebih baru, karena database memakai modul bawaan `node:sqlite`.
 
-### 3. ⏳ Dana Pensiun Syariah (*Retirement Plan*)
-* Proyeksi dana hari tua mandiri bebas riba dengan memperhitungkan *replacement ratio* biaya hidup, laju inflasi, dan ekspektasi imbal hasil investasi syariah.
-* Perbandingan 3 skenario proyeksi (*Konservatif/Pesimistis 6%*, *Moderat*, *Agresif/Optimistis 10%*).
-* Rekomendasi alokasi portofolio syariah: Sukuk Ritel (SBSN), Reksadana Pendapatan Tetap Syariah, Saham Syariah (JII), dan Emas Batangan.
-
-### 4. ⚖️ Pembiayaan & Cicilan Murabahah
-* Simulasi pembiayaan jual-beli syariah dengan margin keuntungan tetap (*flat margin*) yang transparan dan disepakati di awal akad.
-* Menampilkan rincian uang muka (DP), pokok pembiayaan, total harga jual bank, angsuran tetap per bulan, serta tabel proyeksi amortisasi tahunan.
-* Edukasi fiqih tentang larangan denda riba (*riba nasiah*) dan keabsahan akad jual beli murabahah.
-
-### 5. 📜 Waris Islam (Kalkulator Faraid)
-* Perhitungan otomatis pembagian porsi waris hukum Islam bersumber langsung dari Al-Qur'an Surat An-Nisa (ayat 11, 12, dan 176).
-* Alur pelunasan bertingkat: Biaya jenazah & tajhiz -> Pelunasan hutang pewaris -> Wasiat (maksimal 1/3) -> Pembagian Dzawil Furudh & Ashabah.
-* Perhitungan porsi suami/istri, ibu, ayah, serta pembagian anak laki-laki dan anak perempuan (*Ashabah bil Ghair*, rasio 2:1).
-
-### 6. 🛡️ Dana Darurat Syariah
-* Matriks cadangan darurat keluarga disesuaikan dengan status pernikahan dan jumlah tanggungan anak (3 s/d 15 bulan pengeluaran).
-* Rekomendasi alokasi 3 kantong likuiditas: Rekening Operasional (30%), Deposito Syariah (40%), dan Logam Mulia Emas (30%).
-
-### 7. 🎓 Perencanaan Dana Pendidikan Anak
-* Perhitungan kebutuhan multi-anak mulai dari jenjang TK, SD, SMP, SMA, hingga Perguruan Tinggi (S1).
-* Memperhitungkan inflasi biaya pendidikan Indonesia (8% – 12% per tahun) dan imbal hasil tabungan/investasi.
-
-### 8. 📈 Investasi Syariah & Profil Risiko
-* Simulasi *compound growth* metode DCA (*Dollar Cost Averaging* bulanan) vs *Lump Sum*.
-* Kuesioner interaktif 5 pertanyaan untuk menentukan profil risiko syariah: **Konservatif**, **Moderat**, atau **Agresif**.
-
-### 9. 🕋 Tabungan Haji & Umrah
-* Simulasi setoran bulanan untuk Haji Reguler Kemenag, Haji Khusus/Plus, dan Umrah Mandiri dengan estimasi tahun antrean porsi.
-
-### 10. 💼 Arus Kas & Budgeting Syariah
-* Manajemen pencatatan pemasukan dan pos pengeluaran bulanan.
-* Analisis surplus/defisit serta audit rasio budgeting 50% Kebutuhan Pokok, 30% Tabungan/Investasi/Zakat, dan 20% Keinginan Halal.
-
-### 11. 🏛️ Kekayaan Bersih (*Net Worth*)
-* Pencatatan neraca aset (kas, deposito syariah, emas, sukuk, properti, bisnis) dikurangi liabilitas syariah (KPR Murabahah, dll.) dilengkapi diagram Donut distribusi aset.
-
-### 12. 📊 Laporan Keuangan Bulanan
-* Halaman laporan rekapitulasi keuangan keluarga yang rapi dan *print-friendly* (siap cetak langsung atau disimpan sebagai dokumen PDF).
-
-### 13. ⚙️ Pengaturan Terpadu (Profil & Akun)
-* **Pengaturan Profil**: Identitas kepala keluarga, domisili, manajemen susunan anggota keluarga (tambah/hapus anggota), dan ringkasan status syariah rumah tangga.
-* **Pengaturan Akun**: Informasi pengguna, keamanan sandi & PIN transaksi 6-digit, switch Verifikasi 2-Langkah (2FA), preferensi notifikasi haul zakat & defisit cashflow, penyesuaian harga emas nisab, serta ekspor/impor cadangan data JSON.
-
-### 14. 📱 Antarmuka Mobile-First Responsif
-* Bottom Navigation Bar 5 menu utama pada mode smartphone: **Beranda**, **Keuangan**, **Menu (Drawer Pusat)**, **Zakat**, dan **Profile**.
-* Modal dan drawer di-portal langsung ke `document.body` menggunakan React `createPortal` untuk mencegah bug pemotongan styling (*CSS containing block*).
-
----
-
-## 🛠️ Arsitektur Teknologi
-
-* **Framework**: Next.js 16 (App Router + React 19 Compiler)
-* **Bahasa**: TypeScript 5 (Strict Mode, 100% type safety)
-* **Styling**: Tailwind CSS v4 + Vanilla CSS Tokens
-* **Visualisasi Data**: Recharts (Radar Chart, Line Chart, Pie Chart)
-* **State Management & Offline Storage**: Zustand 5 dengan `persist` middleware (`localStorage`), mendukung backup & restore JSON mandiri (*Privacy-First*).
-* **Ikonografi**: Lucide React Icons
-* **Prinsip Syariah**: Berpedoman pada Fatwa DSN-MUI, fiqih muamalah Islam, dan Al-Qur'an Surat An-Nisa.
-
----
-
-## 📂 Struktur Direktori
-
-```text
-SaumaFin/
-├── PRD_SaumaFin.md              # Dokumen PRD Utama
-├── docs/                        # Dokumentasi Modular Teknis & Fiqih
-│   ├── 01_product_brief.md
-│   ├── 02_features_requirements.md
-│   ├── 03_ux_flows.md
-│   ├── 04_technical_architecture.md
-│   ├── 05_data_schema.md
-│   └── 06_security_non_functional.md
-├── package.json                 # Workspace Root Configuration
-├── frontend/
-│   ├── package.json
-│   ├── next.config.ts
-│   ├── tsconfig.json
-│   └── src/
-│       ├── app/
-│       │   ├── layout.tsx       # Root Layout
-│       │   ├── page.tsx         # Modern Landing Page
-│       │   ├── dashboard/       # Dashboard Utama
-│       │   ├── onboarding/      # Onboarding Wizard 5 Langkah
-│       │   ├── laporan/         # Laporan Keuangan Cetak / PDF
-│       │   ├── riwayat/         # Riwayat Kalkulasi Tersimpan
-│       │   ├── pengaturan/      # Pengaturan Tabbed (Profil & Akun)
-│       │   ├── profil/          # Redirect ke /pengaturan?tab=profil
-│       │   └── kalkulator/      # 10+ Halaman Kalkulator Finansial
-│       │       ├── health-check/
-│       │       ├── zakat/
-│       │       ├── dana-pensiun/
-│       │       ├── dana-darurat/
-│       │       ├── dana-pendidikan/
-│       │       ├── cicilan-syariah/
-│       │       ├── waris-faraid/
-│       │       ├── investasi/
-│       │       ├── arus-kas/
-│       │       ├── kekayaan/
-│       │       ├── haji-umrah/
-│       │       └── inflasi/
-│       ├── components/
-│       │   ├── layout/          # AppShell, Navbar, Sidebar, MobileNav
-│       │   └── ui/              # Modal (createPortal), Card, dsb.
-│       └── lib/
-│           ├── engines/         # 9 Pure TS Calculation Engines
-│           ├── store/           # Zustand useFamilyStore (LocalStorage)
-│           ├── types.ts         # TypeScript Interfaces
-│           └── utils/           # Formatters (Rupiah, Persen, Tanggal)
-```
-
----
-
-## 🚀 Panduan Menjalankan Aplikasi
-
-### Prasyarat
-* Node.js versi 18.18 atau lebih baru
-* npm versi 9 atau lebih baru
-
-### 1. Clone Repositori
-```bash
-git clone https://github.com/ZhangNX221/SaumaFin.git
-cd SaumaFin
-```
-
-### 2. Pasang Dependensi
 ```bash
 npm install
-```
-
-### 3. Jalankan Development Server
-```bash
 npm run dev
 ```
-Buka browser dan akses [http://localhost:3000](http://localhost:3000).
 
-### 4. Build untuk Produksi
+Buka `http://localhost:3000`. Database dan data contoh satu keluarga dibuat sendiri saat pertama kali dijalankan, di `frontend/data/saumamizan.db`.
+
+Akun pertama: nama pengguna `admin`, kata sandi `mizan2026`. **Ganti lewat Pengaturan → Keamanan sebelum dipakai bersama.** Untuk menentukan sandi awal sendiri, hapus dulu folder `frontend/data/`, lalu jalankan dengan `SAUMAMIZAN_ADMIN_PASSWORD` terisi.
+
+## Perintah
+
 ```bash
-npm run build
-npm run start
+npm test            # mesin faraid, kesehatan finansial, murabahah, lapisan server (node --test)
+npm run lint
+npm run build && npm start
 ```
 
----
+## Konfigurasi
 
-## 📜 Kepatuhan Syariah & Nilai Utama
+| Variabel | Fungsi |
+|---|---|
+| `SAUMAMIZAN_DB` | Lokasi berkas SQLite (default `frontend/data/saumamizan.db`) |
+| `SAUMAMIZAN_ADMIN_PASSWORD` | Sandi admin pertama. Hanya dibaca saat database dibuat |
 
-1. **Bebas Riba**: Tidak menggunakan sistem bunga majemuk konvensional pada perhitungan hutang/angsuran. Cicilan menggunakan prinsip *Murabahah* (margin jual-beli tetap yang disepakati di awal).
-2. **Bebas Gharar & Maysir**: Menghindari ketidakpastian dan spekulasi tidak wajar. Portofolio investasi merekomendasikan instrumen efek syariah terdaftar di OJK/BEI (DES/ISSI/JII), Sukuk Negara, dan Logam Mulia.
-3. **Privasi & Keamanan Data (Offline-First)**: Seluruh data keluarga, catatan keuangan, dan simulasi tersimpan secara privat di perangkat pengguna (*local storage*). Pengguna memiliki kontrol penuh untuk mengekspor atau menghapus datanya kapan saja.
+## Keamanan
 
----
+- Kata sandi disimpan sebagai hash **scrypt** bergaram acak, tidak pernah sebagai teks biasa.
+- Sesi memakai cookie `httpOnly`, `sameSite=lax`, dan `secure` di produksi, berumur 14 hari. Yang tersimpan di database hanya sidik jari SHA-256 token, bukan tokennya.
+- Halaman masuk dibatasi 8 percobaan per 5 menit per nama pengguna, dan membalas dengan pesan serta lama proses yang sama untuk nama pengguna salah, sandi salah, maupun akun nonaktif.
+- Setiap data yang masuk divalidasi ulang di server: daftar nilai yang diizinkan, batas nominal, panjang teks, dan id ganda.
+- Pemulihan cadangan hanya menerima pernyataan `INSERT` dan `DELETE` pada tabel data. `ATTACH`, `PRAGMA`, `DROP` dan kerabatnya ditolak sebelum dijalankan.
+- Mengganti sandi atau menonaktifkan akun langsung mencabut sesi akun itu di semua perangkat.
+- Berkas cadangan tidak memuat tabel sesi, jadi token tidak ikut keluar.
 
-## 📋 Changelog
+## Memasang di server
 
-### v0.1.1 — Design System Overhaul
-> Eliminasi "AI slop" dan penerapan standar desain profesional.
+Satu proses `npm start` per keluarga. Pasang HTTPS di depannya (Nginx atau Caddy) supaya cookie `secure` bekerja. Cadangkan `frontend/data/saumamizan.db`; database berjalan dalam mode WAL, jadi gunakan `sqlite3 .backup` atau salin juga berkas `-wal` dan `-shm`. Menu **Cadangkan Data** juga menyediakan unduhan SQL yang bisa dijadwalkan sendiri.
 
-**Design System:**
-- Overhaul `globals.css`: refined CSS custom properties, custom range slider styling, proper `:focus-visible` rings, tabular numerics utility
-- Unified color palette: migrated from `slate-*` to `gray-*` for warmer, less sterile tone
-- Removed generic utility classes: `glass-panel`, `card-hover`, `emerald-gradient`, `gold-gradient`
+## Susunan kode
 
-**Layout & Typography:**
-- Slimmer Navbar (h-14), icon-only action buttons, cleaner gold price indicator
-- Sidebar width reduced (w-60), lighter section headings, subtle active states (no heavy shadows)
-- Mobile bottom nav with minimal active states, cleaner drawer animation (CSS keyframe, not animate-in)
-- Heading hierarchy: removed all kicker/eyebrow labels above headings (craft-floor violation)
+```
+frontend/src/
+  app/            halaman dan route handler (/api/...)
+  components/     tata letak, kartu, komponen bersama
+  lib/
+    engines/      mesin hitung murni: faraid, kesehatan, murabahah
+    server/       database, auth, validasi, log, cadangan, laporan
+    store/        zustand + penyelaras simpan otomatis
+```
 
-**Landing Page:**
-- Removed gradient text from hero heading — emphasis via weight/size only
-- Removed section numbers (01/02/03) — no informational sequence
-- Feature grid redesigned: border-grid layout replacing uniform colored-icon cards
-- Key numbers displayed flat (not in card boxes)
+Mesin hitung tidak menyentuh database dan tidak menyentuh React, jadi bisa diuji sendiri. Semua halaman kalkulator membaca satu store yang sama, dan store itu punya satu lapis penjaga yang menolak perubahan dari akun anggota.
 
-**Dashboard:**
-- Health score card: added meaningful progress bar, removed hero-metric icon-box pattern
-- Calculator quick-access: horizontal icon+text layout instead of centered card grid
-- Cards use `rounded-xl` instead of `rounded-3xl`
-- All financial numbers use `font-tabular` for aligned digits
+## Dokumentasi
 
-**Settings & Modals:**
-- Simplified settings header: plain heading without icon-in-gradient-box
-- Tab bar styling cleaned up
-- Modal: cleaner backdrop (`black/40`), `rounded-xl`, consistent tokens
+[PRD_SaumaMizan.md](PRD_SaumaMizan.md) · [docs/01_product_brief.md](docs/01_product_brief.md) · [docs/04_technical_architecture.md](docs/04_technical_architecture.md) · [docs/05_data_schema.md](docs/05_data_schema.md) · [docs/Web-DESIGN.md](docs/Web-DESIGN.md) · [docs/Mobile-DESIGN.md](docs/Mobile-DESIGN.md)
 
-### v0.1.0 — Initial Release
-- Full-featured Islamic Family Financial Calculator with 15+ modules
-- Zakat, Faraid, Murabahah, Pension, Health Check, and more
-- Zustand state management with localStorage persistence
-- Responsive design with desktop sidebar + mobile bottom navigation
+## Catatan Rilis
 
----
+### v0.2.1
 
-## 📄 Lisensi & Hak Cipta
-Dikelola oleh **SaumaDev** © 2026. Seluruh hak cipta dilindungi undang-undang.
+- Data keluarga pindah dari localStorage ke SQLite; login menjadi wajib dan klaim "data tidak dikirim ke server" di halaman depan diganti dengan yang sebenarnya.
+- Manajemen user dengan peran admin dan anggota, log aktivitas, daftar laporan tersimpan, serta cadangan SQL yang bisa diunduh dan dipulihkan.
+- Kartu di Pengaturan dipecah jadi menu sendiri: Keamanan, Parameter Syariah, dan Cadangkan Data.
+- Halaman masuk dua panel dengan jalinan bintang delapan dan lengkung mihrab yang mengikuti bentuk logo.
+- Perbaikan: halaman Log Aktivitas gagal dimuat karena konstanta diekspor lintas batas komponen klien; perubahan akun anggota tampil lalu hilang tanpa pemberitahuan; override tema gelap ikut mengenai kelas bervarian sehingga gaya `hover:` menjadi permanen dan seluruh halaman tersiram hijau; garis pembatas pertama pada setiap daftar tidak ikut digelapkan.
 
+### v0.1.0
+
+Dua belas kalkulator syariah, audit kesehatan finansial lima dimensi, mode gelap, dan penyimpanan di localStorage peramban.
+
+## Batasan v0.2.1
+
+Satu instalasi melayani satu keluarga; tidak ada multi-tenant. Anggota tidak bisa mereset sandinya sendiri, harus lewat admin. Laporan dicetak lewat dialog cetak peramban, belum ada ekspor PDF tersendiri. Modul `node:sqlite` masih ditandai eksperimental oleh Node, jadi akan muncul `ExperimentalWarning` di log. Belum diuji di Safari dan iOS.

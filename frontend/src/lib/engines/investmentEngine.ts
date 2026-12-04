@@ -1,4 +1,4 @@
-import { RiskProfileType } from '../types';
+import type { RiskProfileType } from '../types';
 
 export interface InvestmentGrowthInput {
   initialLumpSum: number;

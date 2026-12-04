@@ -34,6 +34,7 @@ export function formatPercent(value: number, decimals: number = 1): string {
 export function formatDateId(dateInput?: string | Date): string {
   if (!dateInput) return '-';
   const date = typeof dateInput === 'string' ? new Date(dateInput) : dateInput;
+  if (isNaN(date.getTime())) return '-';
   return new Intl.DateTimeFormat('id-ID', {
     day: 'numeric',
     month: 'long',

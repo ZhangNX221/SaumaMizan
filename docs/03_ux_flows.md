@@ -1,4 +1,4 @@
-# 03. UX Flows, Task Sequences & Wireframes — SaumaFin
+# 03. UX Flows, Task Sequences & Wireframes — SaumaMizan
 
 ## 1. User Flows
 
@@ -97,11 +97,11 @@ flowchart TD
 ### 2.1 Task Flow: Registrasi & Onboarding
 
 > **Actor**: User (Kepala Keluarga)  
-> **Precondition**: User belum memiliki akun SaumaFin
+> **Precondition**: User belum memiliki akun SaumaMizan
 
 | No | Task User | System Response |
 |----|-----------|----------------|
-| 1 | Buka halaman SaumaFin | Tampilkan landing page |
+| 1 | Buka halaman SaumaMizan | Tampilkan landing page |
 | 2 | Klik "Mulai Sekarang" | Redirect ke halaman registrasi |
 | 3 | Pilih metode: Email atau Google | Tampilkan form registrasi |
 | 4 | Isi form (nama, email, password) | Validasi real-time (email format, password strength) |
@@ -212,7 +212,7 @@ flowchart TD
 │  └──────────┘ └──────────┘ └──────────┘ └──────────┘               │
 │                                                                      │
 ├──────────────────────────────────────────────────────────────────────┤
-│  KENAPA SAUMAFIN? (3 kolom)                                         │
+│  KENAPA SAUMAMIZAN? (3 kolom)                                        │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐              │
 │  │  Syariah     │  │  Aman &      │  │  Mudah       │              │
 │  │  Compliant   │  │  Privasi     │  │  Digunakan   │              │
@@ -220,7 +220,7 @@ flowchart TD
 │                                                                      │
 ├──────────────────────────────────────────────────────────────────────┤
 │  FOOTER                                                              │
-│  SaumaFin (c) 2026 | Tentang | Privasi | Syarat | Kontak           │
+│  SaumaMizan (c) 2026 | Tentang | Privasi | Syarat | Kontak           │
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -403,7 +403,7 @@ flowchart TD
 ```
 MOBILE (< 768px)
 ┌──────────────────────┐
-│  ┌────┐ SaumaFin ┌─┐ │
+│  ┌────┐SaumaMizan┌─┐ │
 │  │ =  │          │@│ │
 │  └────┘          └─┘ │
 ├──────────────────────┤

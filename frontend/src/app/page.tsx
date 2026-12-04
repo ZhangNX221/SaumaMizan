@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import {
-  Sparkles,
   Coins,
   HeartPulse,
   Hourglass,
@@ -11,10 +10,10 @@ import {
   GraduationCap,
   Building2,
   Wallet,
-  ArrowRight,
   CheckCircle2,
-  Award,
+  Network,
 } from 'lucide-react';
+import { Logo, LogoMark } from '@/components/ui/Logo';
 import { formatRupiah } from '@/lib/utils/formatters';
 
 export default function LandingPage() {
@@ -29,13 +28,13 @@ export default function LandingPage() {
   const features = [
     {
       title: 'Cek Kesehatan Keuangan',
-      desc: 'Audit 5 dimensi: dana darurat, rasio cicilan, tabungan, proteksi, dan zakat dengan skor 0–100.',
+      desc: 'Skor 0 sampai 100 dari dana darurat, cicilan, tabungan, investasi, dan zakat.',
       icon: HeartPulse,
       href: '/kalkulator/health-check',
     },
     {
       title: 'Kalkulator Zakat Terpadu',
-      desc: 'Zakat Mal, Profesi, Fitrah, dan Saham dengan acuan harga emas murni 85 gram terkini.',
+      desc: 'Zakat mal, profesi, dan fitrah dengan nisab 85 gram emas sesuai harga yang Anda atur.',
       icon: Coins,
       href: '/kalkulator/zakat',
     },
@@ -47,7 +46,7 @@ export default function LandingPage() {
     },
     {
       title: 'Arus Kas & Budgeting Islam',
-      desc: 'Kelola pemasukan dan alokasi 50/30/20 yang diadaptasi untuk sedekah, infaq, dan masa depan.',
+      desc: 'Catat pemasukan dan pengeluaran bulanan, termasuk zakat, infaq, dan tabungan.',
       icon: Wallet,
       href: '/kalkulator/arus-kas',
     },
@@ -66,7 +65,7 @@ export default function LandingPage() {
     {
       title: 'Kalkulator Waris (Faraid)',
       desc: "Distribusi porsi ahli waris Dzawil Furudh dan Ashabah merujuk Al-Qur'an surat An-Nisa.",
-      icon: Award,
+      icon: Network,
       href: '/kalkulator/waris-faraid',
     },
     {
@@ -80,15 +79,10 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-[var(--bg-page)] text-gray-900">
       {/* ── Navbar ── */}
-      <header className="sticky top-0 z-40 border-b border-gray-200 bg-white/95 backdrop-blur-sm">
+      <header className="sticky top-0 z-40 border-b border-gray-200 bg-white">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-700 text-white">
-              <Sparkles className="h-4.5 w-4.5 text-amber-300" />
-            </div>
-            <span className="text-lg font-bold tracking-tight text-gray-900">
-              Sauma<span className="text-emerald-700">Fin</span>
-            </span>
+          <Link href="/" className="mizan-settle">
+            <Logo />
           </Link>
 
           <nav className="hidden items-center gap-8 text-[13px] font-medium text-gray-500 md:flex">
@@ -106,18 +100,16 @@ export default function LandingPage() {
             </Link>
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-4 py-2 text-[13px] font-semibold text-white shadow-sm hover:bg-emerald-800 transition-colors"
+              className="rounded-lg bg-emerald-700 px-4 py-2 text-[13px] font-semibold text-white hover:bg-emerald-800 transition-colors"
             >
-              <span>Dashboard</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              Dashboard
             </Link>
           </div>
         </div>
       </header>
 
       {/* ── Hero ── */}
-      <section className="relative overflow-hidden pb-20 pt-16 lg:pb-28 lg:pt-24">
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-emerald-50/60 to-transparent" />
+      <section className="pb-16 pt-10 sm:pt-16 lg:pb-28 lg:pt-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="grid grid-cols-1 items-start gap-16 lg:grid-cols-12">
             <div className="lg:col-span-7 space-y-6">
@@ -125,21 +117,16 @@ export default function LandingPage() {
                 Kelola Keuangan Keluarga Muslim Lebih Berkah & Terarah
               </h1>
               <p className="max-w-xl text-base leading-relaxed text-gray-600 sm:text-lg">
-                Platform kalkulator keuangan keluarga Islam terlengkap. Rencanakan dana pensiun syariah,
-                audit kesehatan finansial, hitung zakat mal secara akurat, hingga simulasi cicilan
-                murabahah — semua dalam satu aplikasi.
-              </p>
-              <p className="text-sm font-medium text-emerald-800">
-                100% Bebas Riba • Transparan • Berpedoman Fatwa DSN-MUI
+                Hitung zakat, rencanakan dana pensiun dan haji, cek kesehatan keuangan, sampai simulasi
+                cicilan murabahah dalam satu aplikasi.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   href="/dashboard"
-                  className="inline-flex items-center gap-2 rounded-lg bg-emerald-700 px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-emerald-900/15 hover:bg-emerald-800 transition-colors"
+                  className="rounded-lg bg-emerald-700 px-6 py-3.5 text-sm font-bold text-white hover:bg-emerald-800 transition-colors"
                 >
-                  Mulai Sekarang — Gratis
-                  <ArrowRight className="h-4 w-4" />
+                  Buka Dashboard Gratis
                 </Link>
                 <Link
                   href="/kalkulator/health-check"
@@ -149,48 +136,39 @@ export default function LandingPage() {
                 </Link>
               </div>
 
-              {/* Key numbers – flat, no card wrapper */}
-              <div className="flex items-center gap-10 border-t border-gray-200 pt-7 mt-4">
-                <div>
-                  <p className="text-2xl font-bold text-gray-900 font-tabular">15+</p>
-                  <p className="text-[13px] text-gray-500">Kalkulator Syariah</p>
+              <dl className="grid grid-cols-3 divide-x divide-gray-200 border-t border-gray-200 pt-6 text-[13px] text-gray-500">
+                <div className="pr-3">
+                  <dt className="text-sm font-bold text-gray-900 sm:text-lg">12 kalkulator</dt>
+                  <dd>zakat sampai waris</dd>
                 </div>
-                <div className="h-8 w-px bg-gray-200" />
-                <div>
-                  <p className="text-2xl font-bold text-gray-900">100%</p>
-                  <p className="text-[13px] text-gray-500">Bebas Bunga Riba</p>
+                <div className="px-3 sm:px-6">
+                  <dt className="text-sm font-bold text-gray-900 sm:text-lg">Satu data keluarga</dt>
+                  <dd>admin &amp; anggota</dd>
                 </div>
-                <div className="h-8 w-px bg-gray-200" />
-                <div>
-                  <p className="text-2xl font-bold text-gray-900">DSN-MUI</p>
-                  <p className="text-[13px] text-gray-500">Pedoman Fiqih</p>
+                <div className="pl-3 sm:pl-6">
+                  <dt className="text-sm font-bold text-gray-900 sm:text-lg">Server sendiri</dt>
+                  <dd>bukan layanan pihak ketiga</dd>
                 </div>
-              </div>
+              </dl>
             </div>
 
             {/* ── Interactive Zakat Widget ── */}
             <div className="lg:col-span-5" id="simulasi-zakat">
               <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-7">
                 <div className="flex items-center justify-between pb-5 border-b border-gray-100">
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-amber-700">
-                      <Coins className="h-4.5 w-4.5" />
-                    </div>
-                    <div>
-                      <h3 className="text-sm font-bold text-gray-900">Simulasi Cepat Zakat Mal</h3>
-                      <p className="text-[11px] text-gray-500 font-tabular">Nisab 85g = {formatRupiah(nisab)}</p>
-                    </div>
+                  <div>
+                    <h2 className="text-base font-bold text-gray-900">Simulasi Cepat Zakat Mal</h2>
+                    <p className="text-xs text-gray-500">Nisab 85g = {formatRupiah(nisab)}</p>
                   </div>
-                  <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
-                    Live
-                  </span>
+                  {/* Piringan kanan adalah harta: turun saat harta melewati nisab. */}
+                  <LogoMark className="h-14" tilt={Math.max(-9, Math.min(9, (netAssets / nisab - 1) * 12))} />
                 </div>
 
                 <div className="mt-5 space-y-5">
                   <div>
                     <div className="flex justify-between text-[13px] font-medium text-gray-700 mb-2">
                       <span>Total Tabungan & Investasi</span>
-                      <span className="font-semibold text-gray-900 font-tabular">{formatRupiah(quickSavings)}</span>
+                      <span className="font-semibold text-gray-900">{formatRupiah(quickSavings)}</span>
                     </div>
                     <input
                       type="range"
@@ -199,13 +177,14 @@ export default function LandingPage() {
                       step="5000000"
                       value={quickSavings}
                       onChange={(e) => setQuickSavings(parseInt(e.target.value, 10))}
+                      aria-label="Total tabungan dan investasi"
                     />
                   </div>
 
                   <div>
                     <div className="flex justify-between text-[13px] font-medium text-gray-700 mb-2">
                       <span>Hutang Jatuh Tempo</span>
-                      <span className="font-semibold text-rose-700 font-tabular">{formatRupiah(quickDebts)}</span>
+                      <span className="font-semibold text-rose-700">{formatRupiah(quickDebts)}</span>
                     </div>
                     <input
                       type="range"
@@ -214,14 +193,14 @@ export default function LandingPage() {
                       step="2500000"
                       value={quickDebts}
                       onChange={(e) => setQuickDebts(parseInt(e.target.value, 10))}
-                      className="accent-rose"
+                      aria-label="Hutang jatuh tempo"
                     />
                   </div>
 
                   <div className="rounded-xl bg-gray-50 p-4 space-y-2.5">
                     <div className="flex justify-between items-center text-[13px] text-gray-600">
                       <span>Harta Bersih Wajib Zakat</span>
-                      <span className="font-bold text-gray-900 font-tabular">{formatRupiah(netAssets)}</span>
+                      <span className="font-bold text-gray-900">{formatRupiah(netAssets)}</span>
                     </div>
                     <div className="flex justify-between items-center text-[13px] text-gray-600">
                       <span>Status Kewajiban</span>
@@ -238,7 +217,7 @@ export default function LandingPage() {
 
                     <div className="pt-2.5 border-t border-gray-200 flex justify-between items-baseline">
                       <span className="text-[13px] font-semibold text-gray-700">Zakat Dikeluarkan</span>
-                      <span className="text-xl font-bold text-emerald-800 font-tabular">
+                      <span className="text-xl font-bold text-emerald-800">
                         {formatRupiah(zakatNominal)}
                       </span>
                     </div>
@@ -249,7 +228,6 @@ export default function LandingPage() {
                     className="flex items-center justify-center gap-2 w-full rounded-lg bg-emerald-700 py-2.5 text-[13px] font-bold text-white hover:bg-emerald-800 transition-colors"
                   >
                     Buka Kalkulator Zakat Lengkap
-                    <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
               </div>
@@ -263,10 +241,10 @@ export default function LandingPage() {
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="max-w-2xl">
             <h2 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
-              15+ Kalkulator & Modul Terstruktur untuk Keluarga Muslim
+              Kalkulator untuk setiap keputusan keuangan keluarga
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-gray-500">
-              Setiap kalkulator dibangun dengan formula matematis presisi dan kepatuhan hukum fiqih muamalah kontemporer.
+              Semua hitungan berjalan di perangkat Anda, lalu hasilnya bisa disimpan ke riwayat keluarga.
             </p>
           </div>
 
@@ -283,12 +261,9 @@ export default function LandingPage() {
                   <h3 className="text-[15px] font-bold text-gray-900 group-hover:text-emerald-800 transition-colors">
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-gray-500 flex-1">
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-gray-500">
                     {item.desc}
                   </p>
-                  <span className="mt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-emerald-700 opacity-0 group-hover:opacity-100 transition-opacity">
-                    Mulai Hitung <ArrowRight className="h-3 w-3" />
-                  </span>
                 </Link>
               );
             })}
@@ -300,7 +275,7 @@ export default function LandingPage() {
       <section className="py-20 bg-[var(--bg-page)]" id="keunggulan">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <h2 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl max-w-lg">
-            Mengapa Memilih SaumaFin?
+            Mengapa Memilih SaumaMizan?
           </h2>
 
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -314,14 +289,14 @@ export default function LandingPage() {
             <div className="rounded-xl border border-gray-200 bg-white p-6">
               <h3 className="text-base font-bold text-gray-900">Privasi Keluarga Terjaga</h3>
               <p className="mt-3 text-[13px] leading-relaxed text-gray-500">
-                Data finansial keluarga tersimpan secara privat di perangkat Anda via local storage. Tidak ada data yang dijual atau dibagikan ke pihak ketiga.
+                Data finansial keluarga tersimpan di database SaumaMizan yang Anda jalankan sendiri, bukan di layanan pihak ketiga. Setiap perubahan tercatat di log aktivitas, dan seluruh isinya bisa diunduh sebagai cadangan SQL kapan saja.
               </p>
             </div>
 
             <div className="rounded-xl border border-gray-200 bg-white p-6">
-              <h3 className="text-base font-bold text-gray-900">Terintegrasi & Actionable</h3>
+              <h3 className="text-base font-bold text-gray-900">Ada Langkah Berikutnya</h3>
               <p className="mt-3 text-[13px] leading-relaxed text-gray-500">
-                Bukan sekadar kalkulator statis. SaumaFin menghubungkan hasil hitungan dengan skor kesehatan keuangan dan memberikan rekomendasi langkah nyata.
+                Catatan arus kas dan aset diolah menjadi skor kesehatan keuangan, lengkap dengan rekomendasi untuk bagian yang paling lemah.
               </p>
             </div>
           </div>
@@ -332,13 +307,13 @@ export default function LandingPage() {
       <section className="bg-emerald-900 py-20 text-white">
         <div className="mx-auto max-w-3xl px-5 sm:px-8 text-center">
           <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-            Mulai Perjalanan Keuangan Keluarga yang Lebih Berkah
+            Mulai catat keuangan keluarga hari ini
           </h2>
           <p className="mt-4 text-[15px] text-emerald-200 leading-relaxed">
-            Gunakan SaumaFin secara gratis sekarang. Rencanakan masa depan keluarga, persiapkan dana haji,
+            Gunakan SaumaMizan secara gratis sekarang. Rencanakan masa depan keluarga, persiapkan dana haji,
             dan penuhi hak sesama dengan zakat yang benar.
           </p>
-          <div className="mt-8 flex justify-center gap-3">
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link
               href="/dashboard"
               className="rounded-lg bg-white px-6 py-3 text-sm font-bold text-emerald-900 hover:bg-emerald-50 transition-colors"
@@ -349,7 +324,7 @@ export default function LandingPage() {
               href="/onboarding"
               className="rounded-lg border border-emerald-600 px-6 py-3 text-sm font-semibold text-emerald-100 hover:bg-emerald-800 transition-colors"
             >
-              Panduan Onboarding
+              Panduan Awal
             </Link>
           </div>
         </div>
@@ -359,7 +334,7 @@ export default function LandingPage() {
       <footer className="border-t border-gray-200 bg-white py-10 text-center">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <p className="text-sm font-semibold text-gray-800">
-            SaumaFin &copy; 2026 — SaumaTech Team
+            &copy; 2026 SaumaMizan oleh SaumaTech Team
           </p>
           <p className="mt-1.5 text-[13px] text-gray-400">
             Seluruh formula dan perhitungan zakat, waris, dan investasi syariah merujuk pada fatwa DSN-MUI dan konsensus jumhur ulama.

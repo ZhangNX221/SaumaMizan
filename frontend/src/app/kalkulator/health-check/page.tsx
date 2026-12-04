@@ -10,9 +10,6 @@ import {
   Wallet,
   TrendingUp,
   Coins,
-  ArrowRight,
-  AlertTriangle,
-  CheckCircle2,
   Save,
   RotateCcw,
 } from 'lucide-react';
@@ -26,34 +23,25 @@ import {
 import { AppShell } from '@/components/layout/AppShell';
 import { useFamilyStore } from '@/lib/store/useFamilyStore';
 import { calculateHealthScore } from '@/lib/engines/healthEngine';
-import { formatRupiah } from '@/lib/utils/formatters';
 
 export default function HealthCheckPage() {
   const {
     settings,
     saveCalculation,
-    getTotalMonthlyIncome,
-    getTotalMonthlyExpense,
-    getEmergencyFundTotal,
-    getTotalAssets,
-    getZakatableAssetsTotal,
+    getHealthCheckInput,
   } = useFamilyStore();
 
-  const defaultIncome = getTotalMonthlyIncome();
-  const defaultExpense = getTotalMonthlyExpense();
-  const defaultEmergency = getEmergencyFundTotal();
-  const defaultAssets = getTotalAssets();
-  const defaultZakatable = getZakatableAssetsTotal();
+  const defaults = getHealthCheckInput();
 
   // Local interactive form state pre-filled from family store
-  const [income, setIncome] = useState<number>(defaultIncome);
-  const [expense, setExpense] = useState<number>(defaultExpense);
-  const [emergency, setEmergency] = useState<number>(defaultEmergency);
-  const [debtPayment, setDebtPayment] = useState<number>(4_500_000);
-  const [savingsMonthly, setSavingsMonthly] = useState<number>(5_500_000);
-  const [totalInvestments, setTotalInvestments] = useState<number>(defaultAssets - defaultEmergency);
-  const [zakatableAssets, setZakatableAssets] = useState<number>(defaultZakatable);
-  const [hasPaidZakat, setHasPaidZakat] = useState<boolean>(true);
+  const [income, setIncome] = useState<number>(defaults.monthlyIncome);
+  const [expense, setExpense] = useState<number>(defaults.monthlyExpense);
+  const [emergency, setEmergency] = useState<number>(defaults.emergencyFund);
+  const [debtPayment, setDebtPayment] = useState<number>(defaults.totalMonthlyDebtPayment);
+  const [savingsMonthly, setSavingsMonthly] = useState<number>(defaults.monthlySavingsAndInvestments);
+  const [totalInvestments, setTotalInvestments] = useState<number>(defaults.totalInvestments);
+  const [zakatableAssets, setZakatableAssets] = useState<number>(defaults.totalZakatableAssets);
+  const [hasPaidZakat, setHasPaidZakat] = useState<boolean>(defaults.hasPaidZakat);
   const [saveSuccess, setSaveSuccess] = useState<boolean>(false);
 
   const result = useMemo(() => {
@@ -83,11 +71,14 @@ export default function HealthCheckPage() {
   };
 
   const handleResetToStore = () => {
-    setIncome(defaultIncome);
-    setExpense(defaultExpense);
-    setEmergency(defaultEmergency);
-    setTotalInvestments(defaultAssets - defaultEmergency);
-    setZakatableAssets(defaultZakatable);
+    setIncome(defaults.monthlyIncome);
+    setExpense(defaults.monthlyExpense);
+    setEmergency(defaults.emergencyFund);
+    setDebtPayment(defaults.totalMonthlyDebtPayment);
+    setSavingsMonthly(defaults.monthlySavingsAndInvestments);
+    setTotalInvestments(defaults.totalInvestments);
+    setZakatableAssets(defaults.totalZakatableAssets);
+    setHasPaidZakat(defaults.hasPaidZakat);
   };
 
   return (
@@ -131,10 +122,10 @@ export default function HealthCheckPage() {
             {/* Score & Category */}
             <div className="lg:col-span-5 text-center lg:text-left space-y-4">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
-                ● Status: {result.categoryLabel}
+                {result.categoryLabel}
               </span>
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-gray-400">Total Skor Kesehatan</p>
+                <p className="text-sm font-medium text-gray-500">Total Skor Kesehatan</p>
                 <div className="mt-1 flex items-baseline justify-center lg:justify-start gap-2">
                   <span className="text-6xl sm:text-7xl font-black tracking-tight text-gray-900">
                     {result.totalScore}
@@ -170,7 +161,7 @@ export default function HealthCheckPage() {
                   <Radar
                     name="Skor Anda"
                     dataKey="score"
-                    stroke="#047857"
+                    stroke="#1f9774"
                     fill="#10b981"
                     fillOpacity={0.45}
                   />
@@ -184,38 +175,38 @@ export default function HealthCheckPage() {
         {/* 5 Area Sub-Score Cards */}
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
           <div className="rounded-2xl border border-gray-200 bg-white p-4 text-center">
-            <ShieldCheck className="h-5 w-5 mx-auto text-blue-600 mb-1" />
+            <ShieldCheck className="h-5 w-5 mx-auto text-emerald-700 mb-1" />
             <p className="text-[11px] text-gray-500 font-semibold">Dana Darurat</p>
             <p className="text-xl font-bold text-gray-900 mt-1">{result.emergencyScore}/100</p>
-            <span className="text-[10px] text-gray-400">Bobot 25%</span>
+            <span className="text-xs text-gray-400">Bobot 25%</span>
           </div>
 
           <div className="rounded-2xl border border-gray-200 bg-white p-4 text-center">
             <Scale className="h-5 w-5 mx-auto text-rose-600 mb-1" />
             <p className="text-[11px] text-gray-500 font-semibold">Beban Hutang</p>
             <p className="text-xl font-bold text-gray-900 mt-1">{result.debtScore}/100</p>
-            <span className="text-[10px] text-gray-400">Bobot 25%</span>
+            <span className="text-xs text-gray-400">Bobot 25%</span>
           </div>
 
           <div className="rounded-2xl border border-gray-200 bg-white p-4 text-center">
-            <Wallet className="h-5 w-5 mx-auto text-teal-600 mb-1" />
+            <Wallet className="h-5 w-5 mx-auto text-emerald-700 mb-1" />
             <p className="text-[11px] text-gray-500 font-semibold">Tabungan</p>
             <p className="text-xl font-bold text-gray-900 mt-1">{result.savingsScore}/100</p>
-            <span className="text-[10px] text-gray-400">Bobot 20%</span>
+            <span className="text-xs text-gray-400">Bobot 20%</span>
           </div>
 
           <div className="rounded-2xl border border-gray-200 bg-white p-4 text-center">
-            <TrendingUp className="h-5 w-5 mx-auto text-indigo-600 mb-1" />
+            <TrendingUp className="h-5 w-5 mx-auto text-emerald-700 mb-1" />
             <p className="text-[11px] text-gray-500 font-semibold">Investasi</p>
             <p className="text-xl font-bold text-gray-900 mt-1">{result.investmentScore}/100</p>
-            <span className="text-[10px] text-gray-400">Bobot 20%</span>
+            <span className="text-xs text-gray-400">Bobot 20%</span>
           </div>
 
           <div className="rounded-2xl border border-gray-200 bg-white p-4 text-center col-span-2 sm:col-span-1">
             <Coins className="h-5 w-5 mx-auto text-amber-600 mb-1" />
             <p className="text-[11px] text-gray-500 font-semibold">Zakat</p>
             <p className="text-xl font-bold text-emerald-700 mt-1">{result.zakatScore}/100</p>
-            <span className="text-[10px] text-gray-400">Bobot 10%</span>
+            <span className="text-xs text-gray-400">Bobot 10%</span>
           </div>
         </div>
 
@@ -257,8 +248,8 @@ export default function HealthCheckPage() {
                 onChange={(e) => setEmergency(parseFloat(e.target.value) || 0)}
                 className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
               />
-              <span className="text-[10px] text-gray-400 mt-0.5 block">
-                Mencukupi {(emergency / (expense || 1)).toFixed(1)}x pengeluaran bulanan
+              <span className="text-xs text-gray-400 mt-0.5 block">
+                Mencukupi {(expense > 0 ? emergency / expense : 0).toFixed(1)}x pengeluaran bulanan
               </span>
             </div>
 
@@ -270,8 +261,8 @@ export default function HealthCheckPage() {
                 onChange={(e) => setDebtPayment(parseFloat(e.target.value) || 0)}
                 className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
               />
-              <span className="text-[10px] text-gray-400 mt-0.5 block">
-                Rasio hutang: {((debtPayment / (income || 1)) * 100).toFixed(1)}% (Maks. ideal: 30%)
+              <span className="text-xs text-gray-400 mt-0.5 block">
+                Rasio hutang: {(income > 0 ? (debtPayment / income) * 100 : debtPayment > 0 ? 100 : 0).toFixed(1)}% (Maks. ideal: 30%)
               </span>
             </div>
 
@@ -330,7 +321,7 @@ export default function HealthCheckPage() {
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                      className={`rounded-full px-2 py-0.5 text-xs font-bold ${
                         rec.level === 'CRITICAL'
                           ? 'bg-rose-100 text-rose-800'
                           : rec.level === 'WARNING'
@@ -350,8 +341,7 @@ export default function HealthCheckPage() {
                     href={rec.actionUrl}
                     className="shrink-0 flex items-center gap-1 text-xs font-bold text-emerald-700 hover:underline"
                   >
-                    <span>Tindak Lanjuti</span>
-                    <ArrowRight className="h-3 w-3" />
+                    Tindak Lanjuti
                   </Link>
                 )}
               </div>

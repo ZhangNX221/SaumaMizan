@@ -1,4 +1,4 @@
-import { HealthCheckResult, HealthCategory } from '../types';
+import type { HealthCheckResult, HealthCategory } from '../types';
 
 export interface HealthCheckInput {
   monthlyIncome: number;
@@ -25,12 +25,9 @@ export function calculateHealthScore(input: HealthCheckInput): HealthCheckResult
     goldPricePerGram = 1_450_000,
   } = input;
 
-  const validIncome = Math.max(monthlyIncome, 1);
-  const validExpense = Math.max(monthlyExpense, 1);
-
   // 1. S_darurat (Dana Darurat)
   // ideal >= 6x expense
-  const emergencyMonths = emergencyFund / validExpense;
+  const emergencyMonths = monthlyExpense > 0 ? emergencyFund / monthlyExpense : 0;
   let emergencyScore = 0;
   if (emergencyMonths >= 6) emergencyScore = 100;
   else if (emergencyMonths >= 3) emergencyScore = 60 + ((emergencyMonths - 3) / 3) * 40;
@@ -39,7 +36,9 @@ export function calculateHealthScore(input: HealthCheckInput): HealthCheckResult
 
   // 2. S_hutang (Rasio Beban Cicilan terhadap Pendapatan)
   // ideal rasio <= 30%
-  const debtRatio = totalMonthlyDebtPayment / validIncome;
+  // Ada cicilan tanpa pemasukan dihitung sebagai beban 100%.
+  const debtRatio =
+    monthlyIncome > 0 ? totalMonthlyDebtPayment / monthlyIncome : totalMonthlyDebtPayment > 0 ? 1 : 0;
   let debtScore = 0;
   if (debtRatio === 0) debtScore = 100;
   else if (debtRatio <= 0.30) debtScore = 80 + ((0.30 - debtRatio) / 0.30) * 20;
@@ -48,7 +47,7 @@ export function calculateHealthScore(input: HealthCheckInput): HealthCheckResult
 
   // 3. S_tabungan (Rasio Tabungan & Investasi Bulanan)
   // ideal >= 20-30%
-  const savingRatio = monthlySavingsAndInvestments / validIncome;
+  const savingRatio = monthlyIncome > 0 ? monthlySavingsAndInvestments / monthlyIncome : 0;
   let savingsScore = 0;
   if (savingRatio >= 0.30) savingsScore = 100;
   else if (savingRatio >= 0.20) savingsScore = 80 + ((savingRatio - 0.20) / 0.10) * 20;
@@ -57,8 +56,7 @@ export function calculateHealthScore(input: HealthCheckInput): HealthCheckResult
 
   // 4. S_investasi (Kecukupan Akumulasi Investasi terhadap Pengeluaran Tahunan)
   // Coverage = Total Investasi / (12 x pengeluaran bulanan)
-  const annualExpense = validExpense * 12;
-  const investmentCoverage = totalInvestments / annualExpense;
+  const investmentCoverage = monthlyExpense > 0 ? totalInvestments / (monthlyExpense * 12) : 0;
   let investmentScore = 0;
   if (investmentCoverage >= 1.0) investmentScore = 100;
   else if (investmentCoverage >= 0.7) investmentScore = 70 + ((investmentCoverage - 0.7) / 0.3) * 30;
@@ -138,7 +136,7 @@ export function calculateHealthScore(input: HealthCheckInput): HealthCheckResult
     });
   }
 
-  if (debtRatio > 0.35) {
+  if (debtRatio > 0.30) {
     recommendations.push({
       area: 'Rasio Beban Cicilan',
       level: 'CRITICAL',
@@ -169,7 +167,7 @@ export function calculateHealthScore(input: HealthCheckInput): HealthCheckResult
     recommendations.push({
       area: 'Kepatuhan Zakat',
       level: 'CRITICAL',
-      title: 'Harta Telah Mencapai Nisab — Segera Tunaikan Zakat',
+      title: 'Harta Telah Mencapai Nisab, Segera Tunaikan Zakat',
       advice: `Total harta simpanan Anda telah melampaui nisab emas 85gr. Tunaikan 2,5% zakat mal untuk membersihkan dan memberkahi harta keluarga.`,
       actionUrl: '/kalkulator/zakat',
     });
