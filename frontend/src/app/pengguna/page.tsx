@@ -1,5 +1,5 @@
-import { currentUser } from '@/lib/server/auth';
-import { listUsers } from '@/lib/server/users';
+import { currentUser } from '@/lib/sesi';
+import { listUsers } from '@saumamizan/backend/users';
 import { Notice, PageShell } from '@/components/ui/PageShell';
 import { ManajemenUser } from './ManajemenUser';
 

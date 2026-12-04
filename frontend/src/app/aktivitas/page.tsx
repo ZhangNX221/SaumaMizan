@@ -1,5 +1,5 @@
-import { currentUser } from '@/lib/server/auth';
-import { readActivity } from '@/lib/server/activity';
+import { currentUser } from '@/lib/sesi';
+import { readActivity } from '@saumamizan/backend/activity';
 import { Notice, PageShell } from '@/components/ui/PageShell';
 import { ACTIVITY_PAGE_SIZE } from '@/lib/types';
 import { LogAktivitas } from './LogAktivitas';

@@ -1,5 +1,5 @@
 import { getDb } from './db';
-import type { ActivityEntry } from '../types';
+import type { ActivityEntry } from './types';
 
 export function logActivity(actor: { id: string; name: string }, action: string, detail = '') {
   getDb()

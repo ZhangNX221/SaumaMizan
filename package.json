@@ -1,6 +1,6 @@
 {
   "name": "saumamizan",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": true,
   "description": "SaumaMizan — Kalkulator Keuangan Keluarga Islam",
   "scripts": {
@@ -8,9 +8,11 @@
     "build": "npm run build --workspace=frontend",
     "start": "npm run start --workspace=frontend",
     "lint": "npm run lint --workspace=frontend",
-    "test": "npm run test --workspace=frontend"
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
   },
   "workspaces": [
+    "backend",
     "frontend"
   ],
   "keywords": [

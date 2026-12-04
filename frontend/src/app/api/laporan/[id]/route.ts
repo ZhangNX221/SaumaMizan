@@ -1,6 +1,6 @@
-import { requireUser } from '@/lib/server/auth';
-import { handle, HttpError } from '@/lib/server/errors';
-import { deleteReport, readReport } from '@/lib/server/reports';
+import { requireUser } from '@/lib/sesi';
+import { handle, HttpError } from '@saumamizan/backend/errors';
+import { deleteReport, readReport } from '@saumamizan/backend/reports';
 
 type Context = { params: Promise<{ id: string }> };
 

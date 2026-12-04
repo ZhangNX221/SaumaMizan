@@ -1,6 +1,6 @@
-import { requireUser } from '@/lib/server/auth';
-import { handle, HttpError } from '@/lib/server/errors';
-import { parseFamily, readFamily, writeFamily } from '@/lib/server/family';
+import { requireUser } from '@/lib/sesi';
+import { handle, HttpError } from '@saumamizan/backend/errors';
+import { parseFamily, readFamily, writeFamily } from '@saumamizan/backend/family';
 
 export async function GET() {
   return handle(async () => {

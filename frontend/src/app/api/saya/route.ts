@@ -1,7 +1,7 @@
-import { currentUser, requireUser } from '@/lib/server/auth';
-import { handle } from '@/lib/server/errors';
-import { toUser, updateOwnProfile } from '@/lib/server/users';
-import { getDb } from '@/lib/server/db';
+import { currentUser, requireUser } from '@/lib/sesi';
+import { handle } from '@saumamizan/backend/errors';
+import { toUser, updateOwnProfile } from '@saumamizan/backend/users';
+import { getDb } from '@saumamizan/backend/db';
 
 const withNotifications = (userId: string) => {
   const row = getDb().prepare('SELECT * FROM users WHERE id = ?').get(userId) as never as {

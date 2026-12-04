@@ -1,15 +1,17 @@
 {
   "name": "frontend",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --import ./test/register.mjs --test \"src/**/*.test.mjs\""
+    "test": "node --import ./test/register.mjs --test \"src/**/*.test.mjs\"",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@saumamizan/backend": "*",
     "canvas-confetti": "^1.9.4",
     "clsx": "^2.1.1",
     "framer-motion": "^13.4.0",

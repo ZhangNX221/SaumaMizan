@@ -1,9 +1,9 @@
-import { getDb, hashPassword, verifyPassword } from '@/lib/server/db';
-import { requireUser, startSession } from '@/lib/server/auth';
-import { handle, HttpError } from '@/lib/server/errors';
-import { logActivity } from '@/lib/server/activity';
-import { checkPassword } from '@/lib/server/users';
-import { rateLimit } from '@/lib/server/rateLimit';
+import { getDb, hashPassword, verifyPassword } from '@saumamizan/backend/db';
+import { requireUser, startSession } from '@/lib/sesi';
+import { handle, HttpError } from '@saumamizan/backend/errors';
+import { logActivity } from '@saumamizan/backend/activity';
+import { checkPassword } from '@saumamizan/backend/users';
+import { rateLimit } from '@saumamizan/backend/rateLimit';
 
 export async function POST(request: Request) {
   return handle(async () => {

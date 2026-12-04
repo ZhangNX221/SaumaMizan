@@ -1,5 +1,5 @@
-import { currentUser } from '@/lib/server/auth';
-import { listReports } from '@/lib/server/reports';
+import { currentUser } from '@/lib/sesi';
+import { listReports } from '@saumamizan/backend/reports';
 import { Notice, PageShell } from '@/components/ui/PageShell';
 import { DaftarLaporan } from './DaftarLaporan';
 

@@ -2,7 +2,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
-import { SAMPLE_FAMILY } from '../sampleData';
+import { SAMPLE_FAMILY } from './sampleData';
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS family (

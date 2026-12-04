@@ -21,7 +21,7 @@ export function toUser(row: UserRow): AppUser {
   };
 }
 import { logActivity } from './activity';
-import type { AppUser, UserRole } from '../types';
+import type { AppUser, UserRole } from './types';
 
 const USERNAME = /^[a-z0-9][a-z0-9._-]{2,23}$/;
 const MIN_PASSWORD = 8;

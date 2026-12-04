@@ -15,7 +15,7 @@ import type {
 } from '../types';
 import type { HealthCheckInput } from '../engines/healthEngine';
 import { deriveHealthInput } from '../engines/healthInput';
-import { EMPTY_FAMILY, SAMPLE_FAMILY } from '../sampleData';
+import { EMPTY_FAMILY, SAMPLE_FAMILY } from '@saumamizan/backend/sampleData';
 
 export type LoadStatus = 'memuat' | 'siap' | 'belum-masuk' | 'gagal';
 

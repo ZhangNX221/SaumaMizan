@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Backend adalah paket workspace berisi TypeScript mentah, jadi Next yang mengompilasinya.
+  transpilePackages: ["@saumamizan/backend"],
 };
 
 export default nextConfig;

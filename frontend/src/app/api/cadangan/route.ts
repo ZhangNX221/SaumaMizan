@@ -1,9 +1,9 @@
-import { requireAdmin } from '@/lib/server/auth';
-import { handle, HttpError } from '@/lib/server/errors';
+import { requireAdmin } from '@/lib/sesi';
+import { handle, HttpError } from '@saumamizan/backend/errors';
 
 const MAX_RESTORE_BYTES = 40_000_000;
-import { dumpSql, restoreSql } from '@/lib/server/backup';
-import { logActivity } from '@/lib/server/activity';
+import { dumpSql, restoreSql } from '@saumamizan/backend/backup';
+import { logActivity } from '@saumamizan/backend/activity';
 
 export async function GET() {
   return handle(async () => {

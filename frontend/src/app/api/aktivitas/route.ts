@@ -1,6 +1,6 @@
-import { requireAdmin } from '@/lib/server/auth';
-import { handle } from '@/lib/server/errors';
-import { readActivity } from '@/lib/server/activity';
+import { requireAdmin } from '@/lib/sesi';
+import { handle } from '@saumamizan/backend/errors';
+import { readActivity } from '@saumamizan/backend/activity';
 
 export async function GET(request: Request) {
   return handle(async () => {

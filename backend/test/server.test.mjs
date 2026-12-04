@@ -3,12 +3,12 @@ process.env.SAUMAMIZAN_ADMIN_PASSWORD = 'kata-sandi-uji';
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getDb, hashPassword, verifyPassword } from './server/db.ts';
-import { parseFamily, readFamily, writeFamily } from './server/family.ts';
-import { dumpSql, restoreSql } from './server/backup.ts';
-import { createUser, deleteUser, listUsers, updateUser } from './server/users.ts';
-import { readActivity } from './server/activity.ts';
-import { SAMPLE_FAMILY } from './sampleData.ts';
+import { getDb, hashPassword, verifyPassword } from '../src/db.ts';
+import { parseFamily, readFamily, writeFamily } from '../src/family.ts';
+import { dumpSql, restoreSql } from '../src/backup.ts';
+import { createUser, deleteUser, listUsers, updateUser } from '../src/users.ts';
+import { readActivity } from '../src/activity.ts';
+import { SAMPLE_FAMILY } from '../src/sampleData.ts';
 
 const ADMIN = { id: 'usr-admin', name: 'Admin Keluarga', role: 'ADMIN' };
 const valid = () => structuredClone(SAMPLE_FAMILY);

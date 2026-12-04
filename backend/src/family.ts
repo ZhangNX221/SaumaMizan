@@ -2,7 +2,7 @@ import type { DatabaseSync } from 'node:sqlite';
 import { getDb, transaction } from './db';
 import { badRequest, HttpError } from './errors';
 import { logActivity } from './activity';
-import type { FamilyDocument } from '../types';
+import type { FamilyDocument } from './types';
 
 const RELATIONSHIPS = ['HEAD', 'SPOUSE', 'CHILD', 'DEPENDENT'];
 const CASH_CATEGORIES = [

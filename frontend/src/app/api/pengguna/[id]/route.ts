@@ -1,6 +1,6 @@
-import { requireAdmin } from '@/lib/server/auth';
-import { handle } from '@/lib/server/errors';
-import { deleteUser, updateUser } from '@/lib/server/users';
+import { requireAdmin } from '@/lib/sesi';
+import { handle } from '@saumamizan/backend/errors';
+import { deleteUser, updateUser } from '@saumamizan/backend/users';
 
 type Context = { params: Promise<{ id: string }> };
 

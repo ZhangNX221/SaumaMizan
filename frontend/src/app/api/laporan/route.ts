@@ -1,6 +1,8 @@
-import { requireUser } from '@/lib/server/auth';
-import { handle, HttpError } from '@/lib/server/errors';
-import { createReport, listReports } from '@/lib/server/reports';
+import { requireUser } from '@/lib/sesi';
+import { handle, HttpError } from '@saumamizan/backend/errors';
+import { createReport, listReports } from '@saumamizan/backend/reports';
+import { calculateHealthScore } from '@/lib/engines/healthEngine';
+import { deriveHealthInput } from '@/lib/engines/healthInput';
 
 export async function GET() {
   return handle(async () => {
@@ -15,6 +17,7 @@ export async function POST() {
     if (user.role !== 'ADMIN') {
       throw new HttpError(403, 'HANYA_BACA', 'Hanya admin keluarga yang bisa menyimpan laporan baru.');
     }
-    return Response.json({ report: createReport(user) }, { status: 201 });
+    const report = createReport(user, (doc) => calculateHealthScore(deriveHealthInput(doc)));
+    return Response.json({ report }, { status: 201 });
   });
 }

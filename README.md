@@ -6,7 +6,7 @@
 
 <p align="center">Satu neraca untuk seluruh keuangan keluarga Muslim.<br>Zakat, waris, dana pendidikan, sampai laporan bulanan tercatat di satu tempat, dan hanya terbuka untuk akun keluarga Anda.</p>
 
-<p align="center"><b>v0.2.1</b> · Next.js 16 · SQLite · satu instalasi per keluarga</p>
+<p align="center"><b>v0.2.2</b> · Next.js 16 · SQLite · satu instalasi per keluarga</p>
 
 <p align="center"><img src="docs/beranda.png" alt="Beranda SaumaMizan: skor kesehatan finansial, kekayaan bersih, arus kas bulan berjalan, dan target keluarga" width="860"></p>
 
@@ -48,7 +48,8 @@ Akun pertama: nama pengguna `admin`, kata sandi `mizan2026`. **Ganti lewat Penga
 ## Perintah
 
 ```bash
-npm test            # mesin faraid, kesehatan finansial, murabahah, lapisan server (node --test)
+npm test            # kedua workspace: mesin hitung di frontend, lapisan data di backend
+npm run typecheck   # tsc --noEmit untuk backend dan frontend
 npm run lint
 npm run build && npm start
 ```
@@ -76,23 +77,46 @@ Satu proses `npm start` per keluarga. Pasang HTTPS di depannya (Nginx atau Caddy
 
 ## Susunan kode
 
+Dua workspace npm dalam satu repositori, dijalankan sebagai satu proses: Next.js yang melayani halaman sekaligus `/api`, dengan lapisan data berdiri di foldernya sendiri.
+
 ```
+backend/              paket @saumamizan/backend — tanpa Next.js, tanpa React
+  src/
+    types.ts          model data, dipakai bersama frontend
+    db.ts             koneksi SQLite, skema, hash sandi, transaksi
+    sessions.ts       sesi sebagai data; cookie bukan urusannya
+    family.ts         validasi dokumen keluarga + penjaga versi
+    users.ts          akun, peran, reset sandi
+    activity.ts       log aktivitas
+    reports.ts        laporan yang dibekukan
+    backup.ts         dump dan pulih SQL
+    errors.ts         HttpError dan pembungkus respons
+  test/               uji lapisan server (node --test)
+
 frontend/src/
-  app/            halaman dan route handler (/api/...)
-  components/     tata letak, kartu, komponen bersama
+  app/                halaman dan route handler (/api/...)
+  components/         tata letak, kartu, komponen bersama
   lib/
-    engines/      mesin hitung murni: faraid, kesehatan, murabahah
-    server/       database, auth, validasi, log, cadangan, laporan
-    store/        zustand + penyelaras simpan otomatis
+    sesi.ts           satu-satunya jembatan cookie Next.js ke backend
+    engines/          mesin hitung murni: faraid, kesehatan, murabahah
+    store/            zustand + penyelaras simpan otomatis
 ```
 
-Mesin hitung tidak menyentuh database dan tidak menyentuh React, jadi bisa diuji sendiri. Semua halaman kalkulator membaca satu store yang sama, dan store itu punya satu lapis penjaga yang menolak perubahan dari akun anggota.
+Arah ketergantungannya satu arah: frontend memanggil backend, tidak sebaliknya. Backend tidak mengimpor apa pun dari Next.js maupun React, jadi kalau nanti ia perlu berdiri sebagai service sendiri, yang berubah hanya lapisan route-nya.
+
+Mesin hitung tidak menyentuh database dan tidak menyentuh React, jadi bisa diuji sendiri. Karena itu skor kesehatan pada laporan dihitung pemanggil lalu diserahkan ke backend untuk disimpan, bukan dihitung di dalam backend. Semua halaman kalkulator membaca satu store yang sama, dan store itu punya satu lapis penjaga yang menolak perubahan dari akun anggota.
 
 ## Dokumentasi
 
 [PRD_SaumaMizan.md](PRD_SaumaMizan.md) · [docs/01_product_brief.md](docs/01_product_brief.md) · [docs/04_technical_architecture.md](docs/04_technical_architecture.md) · [docs/05_data_schema.md](docs/05_data_schema.md) · [docs/Web-DESIGN.md](docs/Web-DESIGN.md) · [docs/Mobile-DESIGN.md](docs/Mobile-DESIGN.md)
 
 ## Catatan Rilis
+
+### v0.2.2
+
+- Lapisan data dipindah ke workspace `backend/` sebagai paket `@saumamizan/backend`, terpisah dari aplikasi Next.js namun tetap satu proses saat dijalankan.
+- Backend tidak lagi menyentuh Next.js: pembacaan cookie sesi pindah ke `frontend/src/lib/sesi.ts`, dan perhitungan skor kesehatan untuk laporan diserahkan ke pemanggil.
+- Uji dipecah mengikuti batas yang sama: 11 uji lapisan data di `backend/test/`, 10 uji mesin hitung dan store di `frontend/`.
 
 ### v0.2.1
 
@@ -106,6 +130,6 @@ Mesin hitung tidak menyentuh database dan tidak menyentuh React, jadi bisa diuji
 
 Dua belas kalkulator syariah, audit kesehatan finansial lima dimensi, mode gelap, dan penyimpanan di localStorage peramban.
 
-## Batasan v0.2.1
+## Batasan v0.2.2
 
-Satu instalasi melayani satu keluarga; tidak ada multi-tenant. Anggota tidak bisa mereset sandinya sendiri, harus lewat admin. Laporan dicetak lewat dialog cetak peramban, belum ada ekspor PDF tersendiri. Modul `node:sqlite` masih ditandai eksperimental oleh Node, jadi akan muncul `ExperimentalWarning` di log. Belum diuji di Safari dan iOS.
+Backend masih dijalankan oleh Next.js, belum berdiri sebagai service HTTP sendiri. Satu instalasi melayani satu keluarga; tidak ada multi-tenant. Anggota tidak bisa mereset sandinya sendiri, harus lewat admin. Laporan dicetak lewat dialog cetak peramban, belum ada ekspor PDF tersendiri. Modul `node:sqlite` masih ditandai eksperimental oleh Node, jadi akan muncul `ExperimentalWarning` di log. Belum diuji di Safari dan iOS.

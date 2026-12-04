@@ -2,9 +2,7 @@ import { getDb } from './db';
 import { HttpError } from './errors';
 import { logActivity } from './activity';
 import { readFamily } from './family';
-import { deriveHealthInput } from '../engines/healthInput';
-import { calculateHealthScore } from '../engines/healthEngine';
-import type { FamilyDocument, HealthCheckResult, ReportSummary } from '../types';
+import type { FamilyDocument, HealthCheckResult, ReportSummary } from './types';
 
 export interface SavedReport extends ReportSummary {
   doc: FamilyDocument;
@@ -45,8 +43,15 @@ export function readReport(id: string): SavedReport {
   };
 }
 
-/** Membekukan keadaan keuangan hari ini, supaya laporan lama tetap menunjukkan angka saat itu. */
-export function createReport(actor: { id: string; name: string }): ReportSummary {
+/**
+ * Membekukan keadaan keuangan hari ini, supaya laporan lama tetap menunjukkan angka saat itu.
+ * Skor kesehatan dihitung oleh pemanggil: mesin hitungnya milik lapisan domain di frontend,
+ * jadi backend cukup menyimpan hasilnya.
+ */
+export function createReport(
+  actor: { id: string; name: string },
+  hitungSkor: (doc: FamilyDocument) => HealthCheckResult
+): ReportSummary {
   const { doc } = readFamily();
   const now = new Date();
   const period = `${MONTHS[now.getMonth()]} ${now.getFullYear()}`;
@@ -64,7 +69,7 @@ export function createReport(actor: { id: string; name: string }): ReportSummary
       report.id,
       report.title,
       report.period,
-      JSON.stringify({ doc, health: calculateHealthScore(deriveHealthInput(doc)) }),
+      JSON.stringify({ doc, health: hitungSkor(doc) }),
       report.createdBy,
       report.createdAt
     );

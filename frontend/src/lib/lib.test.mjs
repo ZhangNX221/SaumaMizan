@@ -4,7 +4,7 @@ import { calculateFaraid } from './engines/faraidEngine.ts';
 import { calculateHealthScore } from './engines/healthEngine.ts';
 import { calculateMurabahah } from './engines/murabahahEngine.ts';
 import { deriveHealthInput } from './engines/healthInput.ts';
-import { SAMPLE_FAMILY, EMPTY_FAMILY } from './sampleData.ts';
+import { SAMPLE_FAMILY, EMPTY_FAMILY } from '@saumamizan/backend/sampleData';
 import { useFamilyStore, toDocument } from './store/useFamilyStore.ts';
 
 const NO_HEIRS = {
