@@ -1,33 +1,86 @@
-# Progres SaumaMizan
+# PROGRESS: Status Pengembangan SaumaMizan
 
-Catatan kerja 4 Desember 2026, dari aplikasi bernama SaumaFin yang menyimpan data di localStorage sampai **v0.2.2** yang menyimpan di SQLite dengan backend di foldernya sendiri. Semua sudah di-commit, di-push, dan diberi tag di `ZhangNX221/SaumaMizan`.
+Diperbarui 23 Desember 2026. Versi saat ini: **v0.2.2**. Tugas berikutnya ada di [TASK.md](TASK.md).
 
-## Ringkasan status
+## Status
 
-| Bagian | Status |
+| Pemeriksaan (23 Desember 2026) | Hasil |
 |---|---|
-| Ganti nama SaumaFin → SaumaMizan (aplikasi, repo, folder lokal) | Selesai |
-| Data pindah dari localStorage ke SQLite, login wajib | Selesai, teruji di browser |
-| Manajemen user, log aktivitas, cadangan SQL | Selesai, teruji di browser |
-| Peran admin dan anggota | Selesai, teruji sampai lapisan API |
-| Halaman masuk dua panel + motif Islami | Selesai |
-| Backend dipisah ke workspace `backend/` | Selesai |
-| Rilis v0.2.1 dan v0.2.2 ke GitHub | Selesai, bertag |
+| `npm test` | 23/23 lulus (11 backend, 12 frontend) |
+| `npm run typecheck` | Bersih |
+| `npm run lint` | Bersih |
+| `npm run build` | Berhasil |
+| `npm start` dengan database sementara | Halaman publik terbuka, login berhasil, `/api/keluarga` tanpa sesi ditolak 401 |
 
-Hasil cek terakhir: `npm run typecheck` bersih, `npm run lint` bersih, `npm test` 21/21 (11 backend + 10 frontend), `npm run build` berhasil.
+## Fitur selesai
 
-## 1. Ganti nama dan pembersihan kode
+- 12 halaman kalkulator dan pencatatan; 9 di antaranya dapat menyimpan hasil ke riwayat.
+- Skor kesehatan finansial beserta rekomendasi.
+- Login, peran admin dan anggota, manajemen user, serta ganti dan reset sandi.
+- Penyimpanan SQLite, simpan otomatis, dan penjaga versi.
+- Log aktivitas, laporan tersimpan, cetak lewat browser, cadangan SQL dan JSON.
+- Tema terang, gelap, dan sistem; navigasi desktop dan ponsel.
+- Pemisahan workspace `backend` dan `frontend`.
+
+## Dalam proses
+
+Tidak ada pekerjaan kode yang tertunda. Bagian yang sudah ada tetapi belum lengkap:
+
+- **Target finansial:** data dan aksi store tersedia, tetapi belum ada UI untuk menambah, mengubah, atau menghapus.
+- **Onboarding:** hanya langkah identitas yang menerima input; empat langkah lain hanya menampilkan data.
+- **Notifikasi:** haul zakat, defisit, dan tabungan haji masih berupa pilihan nonaktif.
+- **Kalkulator inflasi:** hasil belum bisa disimpan walaupun tipe `INFLATION` sudah ada.
+
+## Bug dan isu yang diketahui
+
+| Isu | Dampak | Dasar temuan |
+|---|---|---|
+| Pesan status di navbar dipotong pada 140px di ponsel dan 260px di layar lebih lebar | Pesan panjang, termasuk pesan konflik, tidak terbaca utuh | Pembacaan kode (`Navbar.tsx`) |
+| Nama berkas cadangan yang diunduh dari UI masih memakai tanggal UTC (`pengaturan/data/page.tsx`) | Tanggal mundur sehari antara pukul 00.00 dan 07.00 WIB. Perbaikan sebelumnya hanya mengenai nama dari server | Pembacaan kode |
+| Zakat, pensiun, pendidikan, dan haji berisi nilai awal contoh, bukan data keluarga | Hasil awal bisa disangka milik keluarga | Pembacaan kode |
+| Skor zakat menganggap adanya pos `ZAKAT_INFAQ` sebagai bukti zakat sudah dibayar | Skor bisa terlalu tinggi | Pembacaan kode; ditandai `shortcut` di `healthInput.ts` |
+| Sesi kedaluwarsa tidak pernah dihapus dari database | Tabel `sessions` terus bertambah; sesi lama tetap ditolak | Pembacaan kode |
+| Pembatas login hanya berdasarkan nama pengguna | Orang lain bisa mengunci login sebuah akun selama 5 menit; tidak ada batas per IP | Pembacaan kode |
+| Teks onboarding menyebut "15+ kalkulator" | Tidak sesuai dengan 12 yang tersedia | Pembacaan kode |
+| `docs/Web-DESIGN.md` berisi desain SaumaWedding, dan `docs/04` serta `docs/05` memuat arsitektur yang tidak dibangun | Menyesatkan pengembang dan agent | Pembacaan dokumen |
+
+## Keterbatasan
+
+- Satu instalasi untuk satu keluarga, dijalankan sebagai satu proses.
+- Belum ada migrasi skema, Docker, CI/CD, atau endpoint *health check*.
+- Enam mesin hitung belum punya tes khusus: zakat, pensiun, pendidikan, darurat, haji, dan investasi. Route API juga belum diuji otomatis.
+- Anggota yang lupa sandi harus meminta reset kepada admin.
+- Belum ada ekspor PDF tersendiri.
+- `node:sqlite` masih ditandai eksperimental di Node 22.
+- Belum diuji di Safari dan iOS.
+
+## Perubahan terakhir
+
+| Tanggal | Perubahan |
+|---|---|
+| 23 Des 2026 | Simpan otomatis tidak lagi terpicu saat data dimuat; pesan konflik 409 tetap tampil setelah data dimuat ulang; 2 tes ditambahkan |
+| 23 Des 2026 | Dokumentasi proyek disusun ulang dan `logo.svg` ditambahkan |
+| 22 Des 2026 | `PROGRESS.md` ditambahkan (`52524f8`) |
+| 4 Des 2026 | v0.2.2: lapisan data dipisah ke workspace backend (`ae68ebe`) |
+| 4 Des 2026 | v0.2.1: SQLite, login, peran, log, laporan, dan cadangan (`f408f44`) |
+| 22–23 Sep 2026 | v0.1.1: perombakan desain, mode gelap, dan perapian navigasi |
+
+## Catatan pengerjaan 4 Desember 2026
+
+Dipertahankan dari versi dokumen sebelumnya karena memuat alasan di balik keputusan.
+
+### 1. Ganti nama dan pembersihan kode
 
 - Seluruh kode, dokumen, dan PRD diganti dari SaumaFin ke **SaumaMizan**.
 - Pemindaian keamanan dan tinjauan kode dijalankan atas seluruh berkas, hasilnya ada di bagian [Bug yang ditemukan](#bug-yang-ditemukan-dan-diperbaiki).
 
-## 2. Logo dan penghalusan tampilan
+### 2. Logo dan penghalusan tampilan
 
 - Logo neraca dalam bingkai lengkung dipasang sebagai SVG (`components/ui/Logo.tsx` dan `logoPaths.ts`), dengan animasi `mizan-settle`: neraca berayun lalu diam saat halaman dibuka atau logo disorot.
 - Sisa desain generik dibersihkan tanpa mengubah tata letak, sesuai permintaan.
 - Animasi dibuat seperlunya dan semuanya menghormati `prefers-reduced-motion`.
 
-## 3. Data pindah ke SQLite (v0.2.1)
+### 3. Data pindah ke SQLite (v0.2.1)
 
 Dua keputusan diambil pengguna sebelum pekerjaan dimulai:
 
@@ -47,7 +100,7 @@ Yang dibangun:
 
 Dua belas halaman kalkulator tidak disentuh: bentuk dan daftar aksi store dipertahankan persis, dan penyelarasan dilakukan di lapisan `sync.ts`.
 
-## 4. Halaman masuk dan penataan menu
+### 4. Halaman masuk dan penataan menu
 
 - **Halaman masuk dua panel**, mengikuti contoh dari SaumaCare tetapi dengan warna SaumaMizan.
 - **Hiasan latar** diganti dari lingkaran polos menjadi motif yang punya alasan:
@@ -57,7 +110,7 @@ Dua belas halaman kalkulator tidak disentuh: bentuk dan daftar aksi store dipert
 - **Tombol lihat kata sandi** ditambahkan. Kotak centang "Ingat saya" dari contoh **tidak** disalin karena sesi aplikasi ini tetap 14 hari; menaruh kotak centang yang tidak menyambung ke apa pun hanya akan jadi kontrol mati.
 - **Penataan menu** atas permintaan: Log Aktivitas pindah ke Menu Utama, Manajemen User pindah ke Pengaturan, Manajemen Data berganti nama jadi **Cadangkan Data**. Kelompok "Administrasi" dihapus, dan penyaringan admin berubah dari per kelompok menjadi per butir supaya menu admin bisa menyatu di kelompok biasa.
 
-## 5. Rilis ke GitHub
+### 5. Rilis ke GitHub
 
 - Repo `ZhangNX221/SaumaFin` diganti nama jadi **SaumaMizan**; tautan lama masih diteruskan GitHub.
 - README ditulis ulang mengikuti gaya SaumaRank dan SaumaVentory, menggantikan gaya lama yang penuh emoji dan deretan badge.
@@ -65,7 +118,7 @@ Dua belas halaman kalkulator tidak disentuh: bentuk dan daftar aksi store dipert
 - Tag `v0.2.1` lalu `v0.2.2`.
 - Folder lokal diganti dari `SaumaFin/` menjadi `SaumaMizan/`, beserta entri `saumamizan-dev` di `.claude/launch.json` milik folder induk.
 
-## 6. Backend dipisah (v0.2.2)
+### 6. Backend dipisah (v0.2.2)
 
 Sebelum ini backend sudah ada tetapi menumpang di dalam Next.js: 1.035 baris logika di `frontend/src/lib/server/` dan 10 route handler. Pengguna memilih **folder terpisah, satu proses** daripada service Fastify sendiri seperti SaumaCBT.
 
@@ -76,7 +129,7 @@ Sebelum ini backend sudah ada tetapi menumpang di dalam Next.js: 1.035 baris log
 - `frontend/src/lib/types.ts` dibiarkan ada berisi satu baris penerusan, sehingga 16 berkas yang mengimpornya tidak perlu diubah sementara sumber modelnya satu di backend.
 - Arah ketergantungan jadi satu arah: frontend memanggil backend, tidak sebaliknya.
 
-## Bug yang ditemukan dan diperbaiki
+### Bug yang ditemukan dan diperbaiki
 
 Beberapa di antaranya tidak terlihat dari membaca kode dan baru muncul saat diuji di browser.
 
@@ -99,36 +152,9 @@ Tiga halaman yang memakai `useState` di dalam efek tidak diberi penekan lint, me
 
 Klaim di halaman depan juga diluruskan karena sudah tidak benar: "Tanpa akun / langsung dipakai" dan "Data lokal / tidak dikirim ke server" diganti jadi "Satu data keluarga / admin & anggota" dan "Server sendiri / bukan layanan pihak ketiga".
 
-## Keputusan yang tidak terlihat dari kode
+### Keputusan yang tidak terlihat dari kode
 
 - **Berkas database tetap di `frontend/data/saumamizan.db`** walaupun backend sudah pindah folder, karena lokasinya mengikuti direktori kerja Next.js. Memindahkannya ke `backend/data/` akan membuat aplikasi membuat database baru yang kosong, dan itu akan terlihat seperti data hilang.
 - **Tema disimpan terpisah** di localStorage (`saumamizan_tema`), bukan di server, supaya skrip anti-kedip di `layout.tsx` tetap bisa membacanya sebelum React jalan.
 - **Tabel `sessions` tidak ikut dalam cadangan SQL**, jadi token sesi tidak bocor lewat berkas cadangan.
 - **Akun uji `fatimah`** (peran anggota) sengaja dibiarkan di database atas permintaan pengguna, untuk melihat tampilan sisi anggota. Hapus lewat ikon tong sampah di Manajemen User bila tidak diperlukan lagi.
-
-## Cara menjalankan
-
-```bash
-npm install
-npm run dev      # http://localhost:3000
-```
-
-Database dan data contoh dibuat sendiri saat pertama kali dijalankan. Akun pertama `admin` dengan sandi `mizan2026`; **ganti lewat Pengaturan → Keamanan sebelum dipakai bersama.**
-
-```bash
-npm test         # kedua workspace
-npm run typecheck
-npm run lint
-npm run build && npm start
-```
-
-Catatan untuk sesi agen: `git push` gagal di dalam sandbox jaringan dengan `HTTP 408` lalu `curl 56: Can't assign requested address`, padahal `git fetch` dan `gh repo view` tetap jalan. Hanya arah unggah yang diblokir. Jalankan push di luar sandbox dan di latar belakang; menaikkan `http.postBuffer` tidak menolong karena ini bukan masalah ukuran.
-
-## Belum dikerjakan atau belum diuji
-
-- Backend masih dijalankan Next.js, belum berdiri sebagai service HTTP sendiri seperti SaumaCBT. Kalau nanti diperlukan, yang perlu ditulis ulang tinggal lapisan route-nya.
-- Satu instalasi melayani satu keluarga; tidak ada multi-tenant.
-- Anggota tidak bisa mereset sandinya sendiri, harus lewat admin.
-- Laporan dicetak lewat dialog cetak peramban; belum ada ekspor PDF tersendiri.
-- `node:sqlite` masih ditandai eksperimental oleh Node, jadi `ExperimentalWarning` akan muncul di log.
-- Belum diuji di Safari dan iOS. Pemindaian desain penuh juga belum pernah jalan karena mesin ini tidak punya Chrome; pemeriksaan tampilan dilakukan dengan mata lewat panel browser.
