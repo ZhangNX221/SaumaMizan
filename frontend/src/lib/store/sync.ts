@@ -12,8 +12,11 @@ export async function readError(response: Response): Promise<string> {
 
 type Me = AppUser & { notifications: AccountInfo['notifications'] };
 
-/** Mengambil user dan dokumen keluarga. Dipanggil sekali saat aplikasi dibuka. */
-export async function loadFamily(): Promise<void> {
+/**
+ * Mengambil user dan dokumen keluarga saat aplikasi dibuka, setelah masuk, dan setelah konflik versi.
+ * `notice` tetap tampil sesudah data siap, untuk menjelaskan kenapa data dimuat ulang.
+ */
+export async function loadFamily(notice: string | null = null): Promise<void> {
   useFamilyStore.setState({ status: 'memuat', message: null });
   try {
     const meResponse = await fetch('/api/saya');
@@ -42,7 +45,7 @@ export async function loadFamily(): Promise<void> {
         notifications: me.notifications,
       },
       status: 'siap',
-      message: null,
+      message: notice,
     });
   } catch {
     useFamilyStore.setState({ status: 'gagal', message: 'Tidak bisa menghubungi server.' });
@@ -73,8 +76,11 @@ async function save(): Promise<void> {
       useFamilyStore.setState({ version, message: null });
     } else if (response.status === 409) {
       // Perangkat lain menyimpan lebih dulu. Ambil ulang supaya layar tidak menampilkan angka basi.
-      useFamilyStore.setState({ message: await readError(response) });
-      await loadFamily();
+      // Simpanan yang masih mengantre berasal dari data lama, jadi ikut dibatalkan.
+      if (timer) clearTimeout(timer);
+      timer = null;
+      queued = false;
+      await loadFamily('Perubahan tidak tersimpan. Data terbaru dari perangkat lain sudah dimuat.');
     } else {
       useFamilyStore.setState({ message: await readError(response) });
     }
@@ -94,9 +100,14 @@ async function save(): Promise<void> {
 export function watchAndSave(): () => void {
   let previous = JSON.stringify(toDocument(useFamilyStore.getState()));
 
-  return useFamilyStore.subscribe((state) => {
+  return useFamilyStore.subscribe((state, before) => {
     if (state.status !== 'siap' || !canEdit(state.user)) return;
     const next = JSON.stringify(toDocument(state));
+    // Dokumen yang baru tiba dari server menjadi acuan, bukan perubahan yang perlu disimpan.
+    if (before.status !== 'siap') {
+      previous = next;
+      return;
+    }
     if (next === previous) return;
     previous = next;
 
