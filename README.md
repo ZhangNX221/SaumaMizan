@@ -1,135 +1,155 @@
 <p align="center">
-  <img src="docs/logo-bulat.png" alt="Logo SaumaMizan" width="160">
+  <img src="docs/logo-bulat.png" alt="Logo SaumaMizan" width="140">
 </p>
 
 <h1 align="center">SaumaMizan</h1>
 
-<p align="center">Satu neraca untuk seluruh keuangan keluarga Muslim.<br>Zakat, waris, dana pendidikan, sampai laporan bulanan tercatat di satu tempat, dan hanya terbuka untuk akun keluarga Anda.</p>
+<p align="center">Harta, arus kas, zakat, dan waris satu keluarga Muslim dalam satu aplikasi.<br>Dipasang di server sendiri, dan hanya bisa dibuka oleh akun keluarga Anda.</p>
 
-<p align="center"><b>v0.2.2</b> · Next.js 16 · SQLite · satu instalasi per keluarga</p>
+<p align="center"><b>v0.2.2</b> · Next.js 16 · React 19 · SQLite · satu instalasi per keluarga</p>
 
-<p align="center"><img src="docs/beranda.png" alt="Beranda SaumaMizan: skor kesehatan finansial, kekayaan bersih, arus kas bulan berjalan, dan target keluarga" width="860"></p>
+<p align="center">
+  <img src="docs/tampilan-beranda.webp" alt="Beranda SaumaMizan: skor kesehatan finansial, kekayaan bersih, arus kas bulan berjalan, dan target keluarga" width="860">
+</p>
+
+<p align="center">
+  <a href="#fitur">Fitur</a> · <a href="#coba-di-komputer-sendiri">Coba</a> · <a href="#memasang-di-server">Pasang di server</a> · <a href="#keamanan-dan-privasi">Keamanan</a> · <a href="#batasan">Batasan</a>
+</p>
 
 ## Fitur
 
-- **Skor kesehatan finansial 0–100.** Lima dimensi diaudit sekaligus: dana darurat, beban cicilan, rasio tabungan, kecukupan investasi, dan kepatuhan zakat, lengkap dengan rekomendasi yang menunjuk angka keluarga Anda sendiri.
-- **Dua belas kalkulator syariah.** Zakat mal, profesi dan fitrah; waris faraid; murabahah; dana pensiun, darurat, pendidikan dan haji; simulasi investasi bagi hasil; inflasi; arus kas; serta kekayaan bersih.
-- **Waris faraid bersumber ayat.** Pembagian mengikuti An-Nisa 11, 12 dan 176, dengan urutan tajhiz, pelunasan hutang, wasiat maksimal sepertiga, lalu dzawil furudh dan ashabah.
-- **Data keluarga tersimpan di server Anda sendiri.** Satu berkas SQLite, bukan layanan pihak ketiga, dan bukan pula localStorage yang hilang begitu peramban dibersihkan.
-- **Admin mengubah, anggota melihat.** Satu data keluarga dipakai bersama. Akun anggota tidak bisa menyimpan perubahan, dan tombol pengubah data disembunyikan dari mereka, bukan dibiarkan jadi tombol mati.
-- **Simpan otomatis dengan penjaga versi.** Setiap perubahan tersimpan sendiri dalam setengah detik; kalau perangkat lain menyimpan lebih dulu, layar diambil ulang supaya tidak ada angka yang tertimpa diam-diam.
-- **Log aktivitas dari selisih dokumen.** Server membandingkan data lama dan baru, lalu mencatat kalimat yang bisa dibaca: siapa menambah aset apa, siapa mengubah harga emas, siapa memulihkan cadangan.
-- **Laporan yang dibekukan.** Setiap laporan menyimpan salinan angka saat dibuat, jadi isinya tetap sama walau data keluarga berubah. Siap dicetak atau disimpan sebagai PDF lewat dialog cetak peramban.
-- **Cadangan SQL dan JSON.** Unduh seluruh isi database sebagai berkas SQL dan pulihkan kapan saja. Berkas yang bukan hasil unduhan aplikasi ditolak, dan pemulihan mencabut semua sesi yang sedang berjalan.
-- **Nyaman di ponsel, terang maupun gelap.** Navigasi bawah untuk tujuan utama, lembar menu untuk sisanya, dan tema yang mengikuti sistem atau pilihan Anda.
+**Kalkulator**
 
-## Halaman
+- **Cek Keuangan.** Skor 0–100 dari dana darurat, cicilan, tabungan, investasi, dan zakat, beserta rekomendasinya.
+- **Zakat** mal, profesi, dan fitrah. Nisab mal dihitung dari harga emas yang Anda isi.
+- **Waris faraid** untuk pasangan, anak, ayah, dan ibu, dengan rujukan ayat di tiap bagian. Biaya jenazah, utang, dan wasiat dikurangkan dulu.
+- **Cicilan murabahah** dengan margin tetap.
+- **Rencana masa depan**: dana pensiun, pendidikan, darurat, haji dan umrah, investasi bagi hasil, serta inflasi.
 
-| Kelompok | Isi |
-|---|---|
-| Menu Utama | Beranda, Cek Keuangan, Log Aktivitas *(admin)* |
-| Kalkulator Syariah | Hitung Zakat, Dana Pensiun, Simulasi Investasi, Cicilan Syariah, Bagi Waris, Tabungan Haji |
-| Finansial Keluarga | Arus Kas, Total Harta, Dana Darurat, Dana Pendidikan, Hitung Inflasi, Laporan |
-| Pengaturan | Profil Keluarga, Akun Saya, Keamanan, Manajemen User *(admin)*, Parameter Syariah, Cadangkan Data |
+**Catatan keluarga**
 
-## Menjalankan
+- **Arus Kas dan Total Harta** mencatat pemasukan, pengeluaran, aset, dan utang.
+- **Admin mengubah, anggota melihat.** Semua akun membuka data keluarga yang sama.
+- **Simpan otomatis.** Bila perangkat lain menyimpan lebih dulu, data terbaru dimuat ulang supaya tidak tertimpa.
+- **Laporan** menyimpan salinan angka saat dibuat, jadi isinya tetap walau data berubah. Bisa dicetak atau disimpan sebagai PDF dari browser.
 
-Butuh Node.js 22 atau lebih baru, karena database memakai modul bawaan `node:sqlite`.
+**Pengelolaan**
+
+- **Log aktivitas** mencatat siapa mengubah apa.
+- **Cadangan SQL dan JSON** diunduh dan dipulihkan dari menu **Cadangkan Data**.
+- **Tema terang dan gelap**, dengan navigasi bawah di ponsel.
+
+| Cek Keuangan | Bagi Waris | Di ponsel |
+|---|---|---|
+| ![Cek Keuangan: skor 94 dari 100 dan nilai lima bagiannya](docs/tampilan-cek-keuangan.webp) | ![Kalkulator waris: harta bersih dan bagian tiap ahli waris dengan rujukan ayat](docs/tampilan-waris.webp) | <img src="docs/tampilan-ponsel.webp" alt="Beranda SaumaMizan di layar ponsel" width="180"> |
+
+Semua nama dan angka di gambar adalah data contoh.
+
+## Coba di komputer sendiri
+
+Butuh [Node.js](https://nodejs.org) 22, minimal 22.18. Database tidak perlu dipasang terpisah.
 
 ```bash
-npm install
+git clone https://github.com/ZhangNX221/SaumaMizan.git
+cd SaumaMizan
+npm ci
 npm run dev
 ```
 
-Buka `http://localhost:3000`. Database dan data contoh satu keluarga dibuat sendiri saat pertama kali dijalankan, di `frontend/data/saumamizan.db`.
+Buka http://localhost:3000, lalu masuk sebagai `admin` dengan kata sandi `mizan2026`. Database berisi data contoh satu keluarga dibuat otomatis di `frontend/data/saumamizan.db`.
 
-Akun pertama: nama pengguna `admin`, kata sandi `mizan2026`. **Ganti lewat Pengaturan → Keamanan sebelum dipakai bersama.** Untuk menentukan sandi awal sendiri, hapus dulu folder `frontend/data/`, lalu jalankan dengan `SAUMAMIZAN_ADMIN_PASSWORD` terisi.
-
-## Perintah
-
-```bash
-npm test            # kedua workspace: mesin hitung di frontend, lapisan data di backend
-npm run typecheck   # tsc --noEmit untuk backend dan frontend
-npm run lint
-npm run build && npm start
-```
-
-## Konfigurasi
-
-| Variabel | Fungsi |
-|---|---|
-| `SAUMAMIZAN_DB` | Lokasi berkas SQLite (default `frontend/data/saumamizan.db`) |
-| `SAUMAMIZAN_ADMIN_PASSWORD` | Sandi admin pertama. Hanya dibaca saat database dibuat |
-
-## Keamanan
-
-- Kata sandi disimpan sebagai hash **scrypt** bergaram acak, tidak pernah sebagai teks biasa.
-- Sesi memakai cookie `httpOnly`, `sameSite=lax`, dan `secure` di produksi, berumur 14 hari. Yang tersimpan di database hanya sidik jari SHA-256 token, bukan tokennya.
-- Halaman masuk dibatasi 8 percobaan per 5 menit per nama pengguna, dan membalas dengan pesan serta lama proses yang sama untuk nama pengguna salah, sandi salah, maupun akun nonaktif.
-- Setiap data yang masuk divalidasi ulang di server: daftar nilai yang diizinkan, batas nominal, panjang teks, dan id ganda.
-- Pemulihan cadangan hanya menerima pernyataan `INSERT` dan `DELETE` pada tabel data. `ATTACH`, `PRAGMA`, `DROP` dan kerabatnya ditolak sebelum dijalankan.
-- Mengganti sandi atau menonaktifkan akun langsung mencabut sesi akun itu di semua perangkat.
-- Berkas cadangan tidak memuat tabel sesi, jadi token tidak ikut keluar.
+Sebelum mengisi data asli, ganti kata sandi di **Pengaturan → Keamanan** dan kosongkan data contoh di **Pengaturan → Cadangkan Data**.
 
 ## Memasang di server
 
-Satu proses `npm start` per keluarga. Pasang HTTPS di depannya (Nginx atau Caddy) supaya cookie `secure` bekerja. Cadangkan `frontend/data/saumamizan.db`; database berjalan dalam mode WAL, jadi gunakan `sqlite3 .backup` atau salin juga berkas `-wal` dan `-shm`. Menu **Cadangkan Data** juga menyediakan unduhan SQL yang bisa dijadwalkan sendiri.
+Tentukan kata sandi admin dan letak database **sebelum** aplikasi pertama kali dijalankan:
+
+| Variabel | Guna |
+|---|---|
+| `SAUMAMIZAN_ADMIN_PASSWORD` | Kata sandi admin pertama. Hanya dibaca saat database dibuat; bila kosong, dipakai `mizan2026` |
+| `SAUMAMIZAN_DB` | Letak database (bawaan `frontend/data/saumamizan.db`). Isi path lengkap di luar folder kode |
+| `PORT` | Port aplikasi (bawaan `3000`) |
+
+```bash
+npm ci
+npm run build
+npm start
+```
+
+Yang perlu disiapkan:
+
+- **HTTPS** lewat Caddy atau Nginx. Tanpa HTTPS, login di server akan kembali ke halaman masuk.
+- **Disk permanen dan satu proses saja** per keluarga. Hosting serverless tidak cocok.
+- **Salinan cadangan** di luar server. Jangan hanya menyalin `saumamizan.db` saat aplikasi berjalan, karena data terbaru bisa masih ada di berkas `-wal`. Pakai unduhan SQL dari aplikasi atau `sqlite3 .backup`.
+
+Contoh systemd dan Nginx, cara memperbarui, pemulihan, dan pemecahan masalah ada di [DEPLOYMENT.md](DEPLOYMENT.md).
+
+## Keamanan dan privasi
+
+- Data keuangan disimpan di server Anda, tidak di layanan pihak ketiga.
+- Kata sandi di-hash dengan scrypt. Token sesi disimpan sebagai hash SHA-256 dan berlaku 14 hari.
+- Percobaan masuk dibatasi 8 kali per 5 menit untuk tiap nama pengguna.
+- Hak akses dan isian diperiksa ulang di server. Anggota tidak bisa mengubah data keluarga.
+- Mengganti kata sandi atau menonaktifkan akun mencabut sesi akun itu di semua perangkat.
+- Pemulihan SQL hanya menerima berkas cadangan SaumaMizan, dan semua orang perlu masuk ulang sesudahnya.
+- Cadangan SQL **tidak dienkripsi** dan berisi data keuangan serta hash kata sandi. Simpan di tempat yang aman.
+
+## Perintah
+
+| Perintah | Guna |
+|---|---|
+| `npm run dev` | Mode pengembangan di port 3000 |
+| `npm test` | 23 tes: lapisan data, mesin hitung, dan simpan otomatis |
+| `npm run typecheck` | Periksa tipe TypeScript di backend dan frontend |
+| `npm run lint` | Periksa kode frontend dengan ESLint |
+| `npm run build` lalu `npm start` | Mode produksi |
 
 ## Susunan kode
 
-Dua workspace npm dalam satu repositori, dijalankan sebagai satu proses: Next.js yang melayani halaman sekaligus `/api`, dengan lapisan data berdiri di foldernya sendiri.
+Dua workspace npm yang berjalan sebagai satu proses. Frontend memanggil backend, tidak sebaliknya.
 
-```
-backend/              paket @saumamizan/backend — tanpa Next.js, tanpa React
-  src/
-    types.ts          model data, dipakai bersama frontend
-    db.ts             koneksi SQLite, skema, hash sandi, transaksi
-    sessions.ts       sesi sebagai data; cookie bukan urusannya
-    family.ts         validasi dokumen keluarga + penjaga versi
-    users.ts          akun, peran, reset sandi
-    activity.ts       log aktivitas
-    reports.ts        laporan yang dibekukan
-    backup.ts         dump dan pulih SQL
-    errors.ts         HttpError dan pembungkus respons
-  test/               uji lapisan server (node --test)
-
-frontend/src/
-  app/                halaman dan route handler (/api/...)
-  components/         tata letak, kartu, komponen bersama
-  lib/
-    sesi.ts           satu-satunya jembatan cookie Next.js ke backend
-    engines/          mesin hitung murni: faraid, kesehatan, murabahah
-    store/            zustand + penyelaras simpan otomatis
-```
-
-Arah ketergantungannya satu arah: frontend memanggil backend, tidak sebaliknya. Backend tidak mengimpor apa pun dari Next.js maupun React, jadi kalau nanti ia perlu berdiri sebagai service sendiri, yang berubah hanya lapisan route-nya.
-
-Mesin hitung tidak menyentuh database dan tidak menyentuh React, jadi bisa diuji sendiri. Karena itu skor kesehatan pada laporan dihitung pemanggil lalu diserahkan ke backend untuk disimpan, bukan dihitung di dalam backend. Semua halaman kalkulator membaca satu store yang sama, dan store itu punya satu lapis penjaga yang menolak perubahan dari akun anggota.
+| Folder | Isi |
+|---|---|
+| [`backend/src/`](backend/src) | Database, akun, sesi, validasi, log, laporan, dan cadangan. Tidak memakai Next.js atau React |
+| [`backend/test/`](backend/test) | Tes lapisan data |
+| [`frontend/src/app/`](frontend/src/app) | Halaman dan `api/` |
+| [`frontend/src/components/`](frontend/src/components) | Tata letak, menu, dan komponen bersama |
+| [`frontend/src/lib/engines/`](frontend/src/lib/engines) | Mesin hitung: zakat, waris, murabahah, skor kesehatan, dan lainnya |
+| [`frontend/src/lib/store/`](frontend/src/lib/store) | Data di browser dan simpan otomatis |
 
 ## Dokumentasi
 
-[PRD_SaumaMizan.md](PRD_SaumaMizan.md) · [docs/01_product_brief.md](docs/01_product_brief.md) · [docs/04_technical_architecture.md](docs/04_technical_architecture.md) · [docs/05_data_schema.md](docs/05_data_schema.md) · [docs/Web-DESIGN.md](docs/Web-DESIGN.md) · [docs/Mobile-DESIGN.md](docs/Mobile-DESIGN.md)
+[PRD.md](PRD.md) (spesifikasi) · [DESIGN.md](DESIGN.md) (sistem desain) · [CONTEXT.md](CONTEXT.md) (konteks teknis) · [DEPLOYMENT.md](DEPLOYMENT.md) (pemasangan) · [PROGRESS.md](PROGRESS.md) (status) · [TASK.md](TASK.md) (daftar tugas) · [AGENT.MD](AGENT.MD) (aturan untuk agent) · [PRD_SaumaMizan.md](PRD_SaumaMizan.md) (rancangan awal)
 
-## Catatan Rilis
+## Catatan rilis
 
 ### v0.2.2
 
-- Lapisan data dipindah ke workspace `backend/` sebagai paket `@saumamizan/backend`, terpisah dari aplikasi Next.js namun tetap satu proses saat dijalankan.
-- Backend tidak lagi menyentuh Next.js: pembacaan cookie sesi pindah ke `frontend/src/lib/sesi.ts`, dan perhitungan skor kesehatan untuk laporan diserahkan ke pemanggil.
-- Uji dipecah mengikuti batas yang sama: 11 uji lapisan data di `backend/test/`, 10 uji mesin hitung dan store di `frontend/`.
+- Lapisan data dipisah ke workspace `backend/`. Aplikasi tetap berjalan sebagai satu proses.
 
 ### v0.2.1
 
-- Data keluarga pindah dari localStorage ke SQLite; login menjadi wajib dan klaim "data tidak dikirim ke server" di halaman depan diganti dengan yang sebenarnya.
-- Manajemen user dengan peran admin dan anggota, log aktivitas, daftar laporan tersimpan, serta cadangan SQL yang bisa diunduh dan dipulihkan.
-- Kartu di Pengaturan dipecah jadi menu sendiri: Keamanan, Parameter Syariah, dan Cadangkan Data.
-- Halaman masuk dua panel dengan jalinan bintang delapan dan lengkung mihrab yang mengikuti bentuk logo.
-- Perbaikan: halaman Log Aktivitas gagal dimuat karena konstanta diekspor lintas batas komponen klien; perubahan akun anggota tampil lalu hilang tanpa pemberitahuan; override tema gelap ikut mengenai kelas bervarian sehingga gaya `hover:` menjadi permanen dan seluruh halaman tersiram hijau; garis pembatas pertama pada setiap daftar tidak ikut digelapkan.
+- Data pindah dari browser ke SQLite di server, dan login menjadi wajib.
+- Peran admin dan anggota, log aktivitas, laporan tersimpan, serta cadangan SQL.
+- Halaman masuk baru, dan Pengaturan dipecah menjadi beberapa menu.
+
+### v0.1.1
+
+- Desain baru, mode gelap, dan navigasi yang lebih rapi.
 
 ### v0.1.0
 
-Dua belas kalkulator syariah, audit kesehatan finansial lima dimensi, mode gelap, dan penyimpanan di localStorage peramban.
+- Rilis awal: 12 kalkulator dan skor kesehatan finansial.
 
-## Batasan v0.2.2
+## Batasan
 
-Backend masih dijalankan oleh Next.js, belum berdiri sebagai service HTTP sendiri. Satu instalasi melayani satu keluarga; tidak ada multi-tenant. Anggota tidak bisa mereset sandinya sendiri, harus lewat admin. Laporan dicetak lewat dialog cetak peramban, belum ada ekspor PDF tersendiri. Modul `node:sqlite` masih ditandai eksperimental oleh Node, jadi akan muncul `ExperimentalWarning` di log. Belum diuji di Safari dan iOS.
+- Hasil hitungan adalah simulasi. Untuk zakat dan pembagian waris yang sebenarnya, periksa lagi dengan ahlinya.
+- Waris belum mencakup saudara, kakek, nenek, cucu, istri lebih dari satu, dan radd.
+- Zakat, pensiun, pendidikan, dan haji dibuka dengan angka contoh, bukan data keluarga Anda.
+- Harga emas diisi manual, target finansial belum bisa diubah dari layar, dan pengingat belum berfungsi.
+- Mesin zakat, pensiun, pendidikan, darurat, haji, dan investasi belum punya tes otomatis.
+- Struktur database belum dimigrasikan otomatis. Cadangkan sebelum memperbarui.
+- Contoh systemd dan Nginx belum diuji di server sungguhan, dan tampilan belum diuji di Safari dan iOS.
+- Node.js menampilkan `ExperimentalWarning` untuk SQLite. Aplikasi tetap berjalan.
+
+Repositori privat milik Sauma Dev.
