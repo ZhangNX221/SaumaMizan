@@ -28,6 +28,14 @@
     "react",
     "typescript"
   ],
-  "author": "SaumaTech Team",
-  "license": "MIT"
+  "author": "ZhangNX221",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ZhangNX221/SaumaMizan.git"
+  },
+  "homepage": "https://github.com/ZhangNX221/SaumaMizan#readme",
+  "bugs": {
+    "url": "https://github.com/ZhangNX221/SaumaMizan/issues"
+  }
 }

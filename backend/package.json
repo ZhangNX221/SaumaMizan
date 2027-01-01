@@ -2,6 +2,7 @@
   "name": "@saumamizan/backend",
   "version": "0.2.2",
   "private": true,
+  "license": "MIT",
   "description": "Lapisan data SaumaMizan: SQLite, sesi, validasi, log aktivitas, laporan, dan cadangan. Tidak bergantung pada Next.js maupun React.",
   "type": "module",
   "exports": {

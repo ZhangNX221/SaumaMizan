@@ -6,14 +6,14 @@
 
 <p align="center">Harta, arus kas, zakat, dan waris satu keluarga Muslim dalam satu aplikasi.<br>Dipasang di server sendiri, dan hanya bisa dibuka oleh akun keluarga Anda.</p>
 
-<p align="center"><b>v0.2.2</b> · Next.js 16 · React 19 · SQLite · satu instalasi per keluarga</p>
+<p align="center"><b>v0.2.2</b> · Next.js 16 · React 19 · SQLite · <a href="LICENSE">Lisensi MIT</a> · satu instalasi per keluarga</p>
 
 <p align="center">
   <img src="docs/tampilan-beranda.webp" alt="Beranda SaumaMizan: skor kesehatan finansial, kekayaan bersih, arus kas bulan berjalan, dan target keluarga" width="860">
 </p>
 
 <p align="center">
-  <a href="#fitur">Fitur</a> · <a href="#coba-di-komputer-sendiri">Coba</a> · <a href="#memasang-di-server">Pasang di server</a> · <a href="#keamanan-dan-privasi">Keamanan</a> · <a href="#batasan">Batasan</a>
+  <a href="#fitur">Fitur</a> · <a href="#coba-di-komputer-sendiri">Coba</a> · <a href="#memasang-di-server">Pasang di server</a> · <a href="#keamanan-dan-privasi">Keamanan</a> · <a href="#batasan">Batasan</a> · <a href="#lisensi">Lisensi</a>
 </p>
 
 ## Fitur
@@ -150,4 +150,6 @@ Dua workspace npm yang berjalan sebagai satu proses. Frontend memanggil backend,
 - Contoh systemd dan Nginx belum diuji di server sungguhan, dan tampilan/cetak belum diuji di Safari dan iOS.
 - Node.js menampilkan `ExperimentalWarning` untuk SQLite. Aplikasi tetap berjalan.
 
-Repositori privat milik Sauma Dev.
+## Lisensi
+
+Proyek ini dirilis di bawah lisensi [MIT](LICENSE). Bebas digunakan, dipelajari, dan dikembangkan untuk penggunaan pribadi maupun komunitas.
