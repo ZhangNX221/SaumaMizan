@@ -4,13 +4,11 @@ import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import {
   HeartPulse,
-  ArrowLeft,
   ShieldCheck,
   Scale,
   Wallet,
   TrendingUp,
   Coins,
-  Save,
   RotateCcw,
 } from 'lucide-react';
 import {
@@ -21,6 +19,7 @@ import {
   Radar,
 } from 'recharts';
 import { AppShell } from '@/components/layout/AppShell';
+import { CalculatorHeader, SaveCalculationButton, inputClass, secondaryButtonClass } from '@/components/ui/CalculatorShell';
 import { useFamilyStore } from '@/lib/store/useFamilyStore';
 import { calculateHealthScore } from '@/lib/engines/healthEngine';
 
@@ -85,35 +84,17 @@ export default function HealthCheckPage() {
     <AppShell>
       <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 space-y-8">
         
-        {/* Header */}
-        <div>
-          <Link
-            href="/dashboard"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:underline mb-3"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Kembali ke Dashboard</span>
-          </Link>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl flex items-center gap-2">
-                <HeartPulse className="h-7 w-7 text-emerald-600" />
-                Cek Kesehatan Keuangan Syariah
-              </h1>
-              <p className="mt-1 text-xs text-gray-500">
-                Audit 5 area pilar finansial keluarga: Dana Darurat, Beban Hutang, Tabungan, Investasi, & Kepatuhan Zakat.
-              </p>
-            </div>
-
-            <button
-              onClick={handleResetToStore}
-              className="flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-50 self-start sm:self-auto"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
+        <CalculatorHeader
+          icon={<HeartPulse className="h-7 w-7 text-emerald-600" aria-hidden="true" />}
+          title="Cek Kesehatan Keuangan Syariah"
+          description="Audit 5 area pilar finansial keluarga: Dana Darurat, Beban Hutang, Tabungan, Investasi, & Kepatuhan Zakat."
+          action={
+            <button type="button" onClick={handleResetToStore} className={secondaryButtonClass}>
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Sinkronkan Ulang Data</span>
             </button>
-          </div>
-        </div>
+          }
+        />
 
         {/* Score Hero Overview */}
         <div className="rounded-xl border border-emerald-100 bg-white p-6 sm:p-8 shadow-sm">
@@ -142,13 +123,7 @@ export default function HealthCheckPage() {
               </p>
 
               <div className="pt-2 flex flex-wrap gap-2 justify-center lg:justify-start">
-                <button
-                  onClick={handleSave}
-                  className="flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 text-xs font-bold text-white shadow hover:bg-emerald-800 transition"
-                >
-                  <Save className="h-3.5 w-3.5" />
-                  <span>{saveSuccess ? 'Tersimpan!' : 'Simpan Hasil Audit'}</span>
-                </button>
+                <SaveCalculationButton onClick={handleSave} saved={saveSuccess} label="Simpan Hasil Audit" />
               </div>
             </div>
 
@@ -226,7 +201,7 @@ export default function HealthCheckPage() {
                 type="number"
                 value={income}
                 onChange={(e) => setIncome(parseFloat(e.target.value) || 0)}
-                className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
+                className={inputClass}
               />
             </div>
 
@@ -236,7 +211,7 @@ export default function HealthCheckPage() {
                 type="number"
                 value={expense}
                 onChange={(e) => setExpense(parseFloat(e.target.value) || 0)}
-                className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
+                className={inputClass}
               />
             </div>
 
@@ -246,7 +221,7 @@ export default function HealthCheckPage() {
                 type="number"
                 value={emergency}
                 onChange={(e) => setEmergency(parseFloat(e.target.value) || 0)}
-                className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
+                className={inputClass}
               />
               <span className="text-xs text-gray-400 mt-0.5 block">
                 Mencukupi {(expense > 0 ? emergency / expense : 0).toFixed(1)}x pengeluaran bulanan
@@ -259,7 +234,7 @@ export default function HealthCheckPage() {
                 type="number"
                 value={debtPayment}
                 onChange={(e) => setDebtPayment(parseFloat(e.target.value) || 0)}
-                className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
+                className={inputClass}
               />
               <span className="text-xs text-gray-400 mt-0.5 block">
                 Rasio hutang: {(income > 0 ? (debtPayment / income) * 100 : debtPayment > 0 ? 100 : 0).toFixed(1)}% (Maks. ideal: 30%)
@@ -272,7 +247,7 @@ export default function HealthCheckPage() {
                 type="number"
                 value={savingsMonthly}
                 onChange={(e) => setSavingsMonthly(parseFloat(e.target.value) || 0)}
-                className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
+                className={inputClass}
               />
             </div>
 
@@ -282,7 +257,7 @@ export default function HealthCheckPage() {
                 type="number"
                 value={totalInvestments}
                 onChange={(e) => setTotalInvestments(parseFloat(e.target.value) || 0)}
-                className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
+                className={inputClass}
               />
             </div>
 

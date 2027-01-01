@@ -1,12 +1,7 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import Link from 'next/link';
-import {
-  TrendingUp,
-  ArrowLeft,
-  Save,
-} from 'lucide-react';
+import { TrendingUp } from 'lucide-react';
 import {
   ResponsiveContainer,
   LineChart,
@@ -17,6 +12,7 @@ import {
   CartesianGrid,
 } from 'recharts';
 import { AppShell } from '@/components/layout/AppShell';
+import { CalculatorHeader, MetricCard, SaveCalculationButton, inputClass } from '@/components/ui/CalculatorShell';
 import { useFamilyStore } from '@/lib/store/useFamilyStore';
 import {
   calculateCompoundGrowth,
@@ -111,75 +107,59 @@ export default function InvestmentPage() {
     <AppShell>
       <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 space-y-8">
         
-        {/* Header */}
-        <div>
-          <Link
-            href="/dashboard"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:underline mb-3"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Kembali ke Dashboard</span>
-          </Link>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl flex items-center gap-2">
-                <TrendingUp className="h-7 w-7 text-emerald-600" />
-                Investasi Syariah & Profil Risiko
-              </h1>
-              <p className="mt-1 text-xs text-gray-500">
-                Simulasikan compound return (bagi hasil) dan temukan profil risiko investasi syariah yang paling sesuai dengan keluarga Anda.
-              </p>
+        <CalculatorHeader
+          icon={<TrendingUp className="h-7 w-7 text-emerald-600" aria-hidden="true" />}
+          title="Investasi Syariah & Profil Risiko"
+          description="Simulasikan compound return (bagi hasil) dan temukan profil risiko investasi syariah yang paling sesuai dengan keluarga Anda."
+          action={
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="flex rounded-xl border border-gray-200 bg-white p-1 shadow-sm">
+                <button
+                  type="button"
+                  onClick={() => setActiveView('SIMULATOR')}
+                  className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition ${
+                    activeView === 'SIMULATOR' ? 'bg-emerald-700 text-white shadow-sm' : 'text-gray-600'
+                  }`}
+                >
+                  Kalkulator Compound
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveView('PROFILER')}
+                  className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition ${
+                    activeView === 'PROFILER' ? 'bg-emerald-700 text-white shadow-sm' : 'text-gray-600'
+                  }`}
+                >
+                  Kuesioner Profil Risiko
+                </button>
+              </div>
+              {activeView === 'SIMULATOR' && (
+                <SaveCalculationButton onClick={handleSave} saved={saveSuccess} label="Simpan Simulasi" />
+              )}
             </div>
-
-            <div className="flex rounded-2xl border border-gray-200 bg-white p-1.5 shadow-sm">
-              <button
-                onClick={() => setActiveView('SIMULATOR')}
-                className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
-                  activeView === 'SIMULATOR' ? 'bg-emerald-700 text-white shadow-sm' : 'text-gray-600'
-                }`}
-              >
-                Kalkulator Compound
-              </button>
-              <button
-                onClick={() => setActiveView('PROFILER')}
-                className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
-                  activeView === 'PROFILER' ? 'bg-emerald-700 text-white shadow-sm' : 'text-gray-600'
-                }`}
-              >
-                Kuesioner Profil Risiko
-              </button>
-            </div>
-          </div>
-        </div>
+          }
+        />
 
         {/* VIEW 1: COMPOUND SIMULATOR */}
         {activeView === 'SIMULATOR' && (
           <div className="space-y-8">
-            {/* Top Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-                <span className="text-[11px] font-semibold text-gray-500">Total Modal Disetor (Principal)</span>
-                <p className="mt-1 text-2xl font-black text-gray-900">{formatRupiah(growthResult.totalInvestedCapital)}</p>
-                <span className="text-xs text-gray-400 mt-1 block">
-                  Modal awal + setoran {tenorYears} tahun
-                </span>
-              </div>
-
-              <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-                <span className="text-[11px] font-semibold text-gray-500">Potensi Nilai Akumulasi (FV)</span>
-                <p className="mt-1 text-2xl font-black text-emerald-700">{formatRupiah(growthResult.futureValue)}</p>
-                <span className="text-xs text-emerald-600 mt-1 block font-semibold">
-                  Pertumbuhan nilai masa depan
-                </span>
-              </div>
-
-              <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm">
-                <span className="text-[11px] font-bold text-emerald-800">Total Imbal Hasil Bagi Hasil</span>
-                <p className="mt-1 text-2xl font-black text-emerald-800">+{formatRupiah(growthResult.totalEarnings)}</p>
-                <span className="text-xs text-emerald-700 mt-1 block font-medium">
-                  {((growthResult.totalEarnings / (growthResult.totalInvestedCapital || 1)) * 100).toFixed(1)}% keuntungan
-                </span>
-              </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <MetricCard
+                label="Total Modal Disetor (Principal)"
+                value={formatRupiah(growthResult.totalInvestedCapital)}
+                subtext={`Modal awal + setoran ${tenorYears} tahun`}
+              />
+              <MetricCard
+                label="Potensi Nilai Akumulasi (FV)"
+                value={formatRupiah(growthResult.futureValue)}
+                subtext="Pertumbuhan nilai masa depan"
+              />
+              <MetricCard
+                tone="emerald"
+                label="Total Imbal Hasil Bagi Hasil"
+                value={`+${formatRupiah(growthResult.totalEarnings)}`}
+                subtext={`${((growthResult.totalEarnings / (growthResult.totalInvestedCapital || 1)) * 100).toFixed(1)}% keuntungan`}
+              />
             </div>
 
             {/* Main Form & Chart */}
@@ -197,7 +177,7 @@ export default function InvestmentPage() {
                       step="1000000"
                       value={initialLumpSum}
                       onChange={(e) => setInitialLumpSum(parseFloat(e.target.value) || 0)}
-                      className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
+                      className={inputClass}
                     />
                   </div>
 
@@ -208,7 +188,7 @@ export default function InvestmentPage() {
                       step="500000"
                       value={monthlyDeposit}
                       onChange={(e) => setMonthlyDeposit(parseFloat(e.target.value) || 0)}
-                      className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
+                      className={inputClass}
                     />
                   </div>
 
@@ -245,14 +225,6 @@ export default function InvestmentPage() {
                       Catatan: Nisbah bagi hasil bersifat indikatif sesuai kinerja portofolio syariah nyata.
                     </span>
                   </div>
-
-                  <button
-                    onClick={handleSave}
-                    className="w-full flex items-center justify-center gap-2 rounded-xl bg-emerald-700 py-2.5 text-xs font-bold text-white shadow hover:bg-emerald-800 transition pt-3"
-                  >
-                    <Save className="h-3.5 w-3.5" />
-                    <span>{saveSuccess ? 'Tersimpan ke Riwayat!' : 'Simpan Simulasi Ini'}</span>
-                  </button>
                 </div>
               </div>
 

@@ -1,14 +1,9 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import Link from 'next/link';
-import {
-  Network,
-  ArrowLeft,
-  Save,
-  BookOpen,
-} from 'lucide-react';
+import { Network, BookOpen } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
+import { CalculatorHeader, MetricCard, SaveCalculationButton, inputClass } from '@/components/ui/CalculatorShell';
 import { useFamilyStore } from '@/lib/store/useFamilyStore';
 import { calculateFaraid } from '@/lib/engines/faraidEngine';
 import { formatRupiah } from '@/lib/utils/formatters';
@@ -70,52 +65,17 @@ export default function FaraidCalculatorPage() {
     <AppShell>
       <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 space-y-8">
         
-        {/* Header */}
-        <div>
-          <Link
-            href="/dashboard"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:underline mb-3"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Kembali ke Dashboard</span>
-          </Link>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl flex items-center gap-2">
-                <Network className="h-7 w-7 text-emerald-700" />
-                Kalkulator Waris Islam (Faraid)
-              </h1>
-              <p className="mt-1 text-xs text-gray-500">
-                Simulasi pembagian porsi waris syariah Dzawil Furudh dan Ashabah sesuai hukum fiqih mawaris Islam.
-              </p>
-            </div>
+        <CalculatorHeader
+          icon={<Network className="h-7 w-7 text-emerald-700" aria-hidden="true" />}
+          title="Kalkulator Waris Islam (Faraid)"
+          description="Simulasi pembagian porsi waris syariah Dzawil Furudh dan Ashabah sesuai hukum fiqih mawaris Islam."
+          action={<SaveCalculationButton onClick={handleSave} saved={saveSuccess} label="Simpan Pembagian" />}
+        />
 
-            <button
-              onClick={handleSave}
-              className="flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white shadow hover:bg-emerald-800 transition self-start sm:self-auto"
-            >
-              <Save className="h-3.5 w-3.5" />
-              <span>{saveSuccess ? 'Tersimpan!' : 'Simpan Pembagian'}</span>
-            </button>
-          </div>
-        </div>
-
-        {/* 3 Summary Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-gray-500">Total Harta Warisan Kotor</span>
-            <p className="mt-1 text-2xl font-black text-gray-900">{formatRupiah(result.grossEstate)}</p>
-          </div>
-
-          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-gray-500">Biaya Jenazah, Hutang & Wasiat</span>
-            <p className="mt-1 text-2xl font-black text-rose-600">-{formatRupiah(result.totalDeductions)}</p>
-          </div>
-
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm">
-            <span className="text-[11px] font-bold text-emerald-800">Harta Bersih Siap Dibagi (Tirkah)</span>
-            <p className="mt-1 text-2xl font-black text-emerald-700">{formatRupiah(result.netEstateForDistribution)}</p>
-          </div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <MetricCard label="Total Harta Warisan Kotor" value={formatRupiah(result.grossEstate)} />
+          <MetricCard tone="rose" label="Biaya Jenazah, Hutang & Wasiat" value={`-${formatRupiah(result.totalDeductions)}`} />
+          <MetricCard tone="emerald" label="Harta Bersih Siap Dibagi (Tirkah)" value={formatRupiah(result.netEstateForDistribution)} />
         </div>
 
         {/* Inputs & Ahli Waris Selector */}
@@ -134,7 +94,7 @@ export default function FaraidCalculatorPage() {
                   step="50000000"
                   value={totalEstate}
                   onChange={(e) => setTotalEstate(parseFloat(e.target.value) || 0)}
-                  className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
+                  className={inputClass}
                 />
               </div>
 
@@ -146,7 +106,7 @@ export default function FaraidCalculatorPage() {
                     step="1000000"
                     value={funeralCost}
                     onChange={(e) => setFuneralCost(parseFloat(e.target.value) || 0)}
-                    className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
+                    className={inputClass}
                   />
                 </div>
                 <div>
@@ -156,7 +116,7 @@ export default function FaraidCalculatorPage() {
                     step="1000000"
                     value={debts}
                     onChange={(e) => setDebts(parseFloat(e.target.value) || 0)}
-                    className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
+                    className={inputClass}
                   />
                 </div>
               </div>
@@ -169,7 +129,7 @@ export default function FaraidCalculatorPage() {
                   step="1000000"
                   value={wills}
                   onChange={(e) => setWills(parseFloat(e.target.value) || 0)}
-                  className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
+                  className={inputClass}
                 />
               </div>
 

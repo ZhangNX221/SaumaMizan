@@ -1,17 +1,17 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 import {
   Coins,
-  ArrowLeft,
   CheckCircle2,
   AlertCircle,
-  Save,
   Info,
 } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
-import { useFamilyStore } from '@/lib/store/useFamilyStore';
+import { CalculatorHeader, DataSourceNotice, SaveCalculationButton, inputClass } from '@/components/ui/CalculatorShell';
+import { ZakatPaymentLog } from '@/components/ZakatPaymentLog';
+import { toDocument, useFamilyStore } from '@/lib/store/useFamilyStore';
+import { deriveZakatDefaults } from '@/lib/utils/calculatorDefaults';
 import {
   calculateZakatMal,
   calculateZakatProfesi,
@@ -20,26 +20,28 @@ import {
 import { formatRupiah } from '@/lib/utils/formatters';
 
 export default function ZakatCalculatorPage() {
-  const { settings, members, saveCalculation } = useFamilyStore();
+  const store = useFamilyStore();
+  const { settings, saveCalculation } = store;
+  const defaults = deriveZakatDefaults(toDocument(store));
   const [activeTab, setActiveTab] = useState<'MAL' | 'PROFESI' | 'FITRAH'>('MAL');
   const [saveSuccess, setSaveSuccess] = useState(false);
 
-  // Form Zakat Mal
-  const [goldGrams, setGoldGrams] = useState<number>(60);
-  const [cashAndSavings, setCashAndSavings] = useState<number>(45_000_000);
-  const [deposits, setDeposits] = useState<number>(65_000_000);
-  const [stocksAndFunds, setStocksAndFunds] = useState<number>(55_000_000);
-  const [receivables, setReceivables] = useState<number>(0);
-  const [dueDebts, setDueDebts] = useState<number>(10_000_000);
+  // Form Zakat Mal (diisi awal dari aset keluarga bila tersedia)
+  const [goldGrams, setGoldGrams] = useState<number>(defaults.goldGrams);
+  const [cashAndSavings, setCashAndSavings] = useState<number>(defaults.cashAndSavings);
+  const [deposits, setDeposits] = useState<number>(defaults.deposits);
+  const [stocksAndFunds, setStocksAndFunds] = useState<number>(defaults.stocksAndFunds);
+  const [receivables, setReceivables] = useState<number>(defaults.receivables);
+  const [dueDebts, setDueDebts] = useState<number>(defaults.dueDebts);
 
   // Form Zakat Profesi
-  const [monthlySalary, setMonthlySalary] = useState<number>(18_000_000);
-  const [otherMonthlyIncome, setOtherMonthlyIncome] = useState<number>(6_000_000);
-  const [monthlyNeeds, setMonthlyNeeds] = useState<number>(8_000_000);
+  const [monthlySalary, setMonthlySalary] = useState<number>(defaults.monthlySalary);
+  const [otherMonthlyIncome, setOtherMonthlyIncome] = useState<number>(defaults.otherMonthlyIncome);
+  const [monthlyNeeds, setMonthlyNeeds] = useState<number>(defaults.monthlyNeeds);
   const [approach, setApproach] = useState<'GROSS' | 'NETT'>('GROSS');
 
   // Form Zakat Fitrah
-  const [fitrahPersons, setFitrahPersons] = useState<number>(members.length || 4);
+  const [fitrahPersons, setFitrahPersons] = useState<number>(defaults.fitrahPersons);
   const [ricePricePerKg, setRicePricePerKg] = useState<number>(18_000);
 
   // Perhitungan Zakat Mal
@@ -86,40 +88,24 @@ export default function ZakatCalculatorPage() {
     <AppShell>
       <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 space-y-8">
         
-        {/* Navigation & Header */}
-        <div>
-          <Link
-            href="/dashboard"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:underline mb-3"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Kembali ke Dashboard</span>
-          </Link>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl flex items-center gap-2">
-                <Coins className="h-7 w-7 text-amber-500" />
-                Kalkulator Zakat Syariah
-              </h1>
-              <p className="mt-1 text-xs text-gray-500">
-                Hitung kewajiban zakat mal, zakat profesi, dan zakat fitrah sesuai ketentuan syariat Islam.
-              </p>
-            </div>
-
-            {/* Nisab Info Badge */}
+        <CalculatorHeader
+          icon={<Coins className="h-7 w-7 text-amber-500" aria-hidden="true" />}
+          title="Kalkulator Zakat Syariah"
+          description="Hitung kewajiban zakat mal, zakat profesi, dan zakat fitrah sesuai ketentuan syariat Islam."
+          action={
             <div className="rounded-2xl border border-amber-200 bg-amber-50/80 px-4 py-2.5 text-xs">
-              <span className="text-xs font-bold text-amber-900 block">
-                Acuan Nisab Hari Ini (85gr Emas)
-              </span>
-              <span className="text-sm font-extrabold text-amber-950">
-                {formatRupiah(malResult.nisabAmount)}
-              </span>
-              <span className="text-xs text-amber-800/80 block">
-                Emas: {formatRupiah(settings.goldPricePerGram)} / gram
-              </span>
+              <span className="block text-xs font-bold text-amber-900">Acuan Nisab Hari Ini (85gr Emas)</span>
+              <span className="text-sm font-extrabold text-amber-950">{formatRupiah(malResult.nisabAmount)}</span>
+              <span className="block text-xs text-amber-800/80">Emas: {formatRupiah(settings.goldPricePerGram)} / gram</span>
             </div>
-          </div>
-        </div>
+          }
+        />
+
+        <DataSourceNotice
+          fromFamily={defaults.fromFamily}
+          familyMessage="Nilai awal zakat mal, profesi, dan fitrah diisi otomatis dari data aset, pemasukan, dan anggota keluarga Anda."
+          exampleMessage="Data aset dan penghasilan keluarga masih kosong. Nilai awal di bawah adalah angka contoh simulasi."
+        />
 
         {/* Tab Selection */}
         <div className="flex rounded-2xl border border-gray-200 bg-white p-1.5 shadow-sm max-w-md">
@@ -177,7 +163,7 @@ export default function ZakatCalculatorPage() {
                     min="0"
                     value={goldGrams}
                     onChange={(e) => setGoldGrams(parseFloat(e.target.value) || 0)}
-                    className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
+                    className={inputClass}
                   />
                 </div>
 
@@ -189,7 +175,7 @@ export default function ZakatCalculatorPage() {
                     step="1000000"
                     value={cashAndSavings}
                     onChange={(e) => setCashAndSavings(parseFloat(e.target.value) || 0)}
-                    className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
+                    className={inputClass}
                   />
                 </div>
 
@@ -201,7 +187,7 @@ export default function ZakatCalculatorPage() {
                     step="1000000"
                     value={deposits}
                     onChange={(e) => setDeposits(parseFloat(e.target.value) || 0)}
-                    className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
+                    className={inputClass}
                   />
                 </div>
 
@@ -213,7 +199,7 @@ export default function ZakatCalculatorPage() {
                     step="1000000"
                     value={stocksAndFunds}
                     onChange={(e) => setStocksAndFunds(parseFloat(e.target.value) || 0)}
-                    className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
+                    className={inputClass}
                   />
                 </div>
 
@@ -225,7 +211,7 @@ export default function ZakatCalculatorPage() {
                     step="1000000"
                     value={receivables}
                     onChange={(e) => setReceivables(parseFloat(e.target.value) || 0)}
-                    className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
+                    className={inputClass}
                   />
                 </div>
 
@@ -296,14 +282,8 @@ export default function ZakatCalculatorPage() {
                   )}
                 </div>
 
-                <div className="flex gap-2 pt-2">
-                  <button
-                    onClick={handleSaveMal}
-                    className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-emerald-700 py-2.5 text-xs font-bold text-white shadow hover:bg-emerald-800 transition"
-                  >
-                    <Save className="h-3.5 w-3.5" />
-                    <span>{saveSuccess ? 'Tersimpan!' : 'Simpan Perhitungan'}</span>
-                  </button>
+                <div className="flex justify-center pt-2">
+                  <SaveCalculationButton onClick={handleSaveMal} saved={saveSuccess} label="Simpan Perhitungan" />
                 </div>
               </div>
 
@@ -340,7 +320,7 @@ export default function ZakatCalculatorPage() {
                     step="500000"
                     value={monthlySalary}
                     onChange={(e) => setMonthlySalary(parseFloat(e.target.value) || 0)}
-                    className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
+                    className={inputClass}
                   />
                 </div>
 
@@ -352,7 +332,7 @@ export default function ZakatCalculatorPage() {
                     step="500000"
                     value={otherMonthlyIncome}
                     onChange={(e) => setOtherMonthlyIncome(parseFloat(e.target.value) || 0)}
-                    className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
+                    className={inputClass}
                   />
                 </div>
 
@@ -396,7 +376,7 @@ export default function ZakatCalculatorPage() {
                       step="500000"
                       value={monthlyNeeds}
                       onChange={(e) => setMonthlyNeeds(parseFloat(e.target.value) || 0)}
-                      className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
+                      className={inputClass}
                     />
                   </div>
                 )}
@@ -457,7 +437,7 @@ export default function ZakatCalculatorPage() {
                     min="1"
                     value={fitrahPersons}
                     onChange={(e) => setFitrahPersons(parseInt(e.target.value, 10) || 1)}
-                    className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
+                    className={inputClass}
                   />
                 </div>
 
@@ -469,7 +449,7 @@ export default function ZakatCalculatorPage() {
                     step="1000"
                     value={ricePricePerKg}
                     onChange={(e) => setRicePricePerKg(parseFloat(e.target.value) || 18000)}
-                    className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
+                    className={inputClass}
                   />
                   <p className="mt-1 text-[11px] text-gray-400">Standar BAZNAS: 2.5 kg atau 3.5 liter beras per jiwa.</p>
                 </div>
@@ -503,6 +483,17 @@ export default function ZakatCalculatorPage() {
             </div>
           </div>
         )}
+
+        <ZakatPaymentLog
+          suggestedType={activeTab}
+          suggestedAmount={
+            activeTab === 'MAL'
+              ? malResult.zakatAmount
+              : activeTab === 'PROFESI'
+              ? profesiResult.zakatAmount
+              : fitrahResult.totalCashEquivalent
+          }
+        />
 
       </div>
     </AppShell>

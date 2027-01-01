@@ -1,55 +1,24 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import Link from 'next/link';
-import {
-  GraduationCap,
-  ArrowLeft,
-  Plus,
-  Trash2,
-  Save,
-} from 'lucide-react';
+import { GraduationCap, Plus, Trash2 } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
-import { useFamilyStore } from '@/lib/store/useFamilyStore';
+import { CalculatorHeader, DataSourceNotice, MetricCard, SaveCalculationButton, inputClass } from '@/components/ui/CalculatorShell';
+import { toDocument, useFamilyStore } from '@/lib/store/useFamilyStore';
+import { deriveEducationDefaults } from '@/lib/utils/calculatorDefaults';
 import { calculateEducationPlan, ChildEducationPlan } from '@/lib/engines/educationEngine';
 import { formatRupiah, formatCompactRupiah, formatPercent } from '@/lib/utils/formatters';
 
 export default function EducationFundPage() {
-  const { saveCalculation } = useFamilyStore();
+  const store = useFamilyStore();
+  const { saveCalculation } = store;
+  const defaults = deriveEducationDefaults(toDocument(store));
 
   const educationInflation = 0.10; // 10% inflasi pendidikan
   const expectedReturn = 0.08; // 8% return syariah
   const [saveSuccess, setSaveSuccess] = useState<boolean>(false);
 
-  const [plans, setPlans] = useState<ChildEducationPlan[]>([
-    {
-      id: 'edu-1',
-      childName: 'Ibrahim',
-      currentAge: 5,
-      targetLevel: 'SD',
-      targetAge: 7,
-      costToday: 25_000_000,
-      currentSavings: 10_000_000,
-    },
-    {
-      id: 'edu-2',
-      childName: 'Ibrahim (Kuliah S1)',
-      currentAge: 5,
-      targetLevel: 'S1',
-      targetAge: 18,
-      costToday: 120_000_000,
-      currentSavings: 15_000_000,
-    },
-    {
-      id: 'edu-3',
-      childName: 'Aisyah',
-      currentAge: 2,
-      targetLevel: 'TK',
-      targetAge: 4,
-      costToday: 15_000_000,
-      currentSavings: 5_000_000,
-    },
-  ]);
+  const [plans, setPlans] = useState<ChildEducationPlan[]>(defaults.plans);
 
   const result = useMemo(() => {
     return calculateEducationPlan(plans, educationInflation, expectedReturn);
@@ -92,57 +61,31 @@ export default function EducationFundPage() {
     <AppShell>
       <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 space-y-8">
         
-        {/* Header */}
-        <div>
-          <Link
-            href="/dashboard"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:underline mb-3"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Kembali ke Dashboard</span>
-          </Link>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl flex items-center gap-2">
-                <GraduationCap className="h-7 w-7 text-rose-600" />
-                Dana Pendidikan Anak Multi-Jenjang
-              </h1>
-              <p className="mt-1 text-xs text-gray-500">
-                Hitung proyeksi biaya uang pangkal & SPP sekolah dengan faktor inflasi pendidikan tinggi (8-12%).
-              </p>
-            </div>
+        <CalculatorHeader
+          icon={<GraduationCap className="h-7 w-7 text-rose-600" aria-hidden="true" />}
+          title="Dana Pendidikan Anak Multi-Jenjang"
+          description="Hitung proyeksi biaya uang pangkal & SPP sekolah dengan faktor inflasi pendidikan tinggi (8-12%)."
+          action={<SaveCalculationButton onClick={handleSave} saved={saveSuccess} label="Simpan Rencana" />}
+        />
 
-            <button
-              onClick={handleSave}
-              className="flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white shadow hover:bg-emerald-800 transition self-start sm:self-auto"
-            >
-              <Save className="h-3.5 w-3.5" />
-              <span>{saveSuccess ? 'Tersimpan!' : 'Simpan Rencana'}</span>
-            </button>
-          </div>
-        </div>
+        <DataSourceNotice
+          fromFamily={defaults.fromFamily}
+          familyMessage="Daftar anak, usia, dan tabungan pendidikan diisi otomatis dari Profil Keluarga dan Target Finansial Anda."
+          exampleMessage="Belum ada anggota berstatus Anak di Profil Keluarga. Daftar di bawah menggunakan angka contoh simulasi."
+        />
 
-        {/* 2 Big Overview Highlights */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-gray-500">Total Biaya Masa Depan Seluruh Anak</span>
-            <p className="mt-1 text-2xl sm:text-3xl font-black text-gray-900">
-              {formatCompactRupiah(result.totalFutureCostAllChildren)}
-            </p>
-            <span className="text-xs text-rose-600 mt-1 block font-semibold">
-              Dengan laju inflasi pendidikan {formatPercent(educationInflation, 0)}/tahun
-            </span>
-          </div>
-
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm">
-            <span className="text-[11px] font-bold text-emerald-800">Total Setoran Bulanan Rutin Dibutuhkan</span>
-            <p className="mt-1 text-2xl sm:text-3xl font-black text-emerald-700">
-              {formatRupiah(result.totalMonthlySavingNeeded)}
-            </p>
-            <span className="text-xs text-emerald-700 mt-1 block">
-              Untuk mengcover seluruh target jenjang pendidikan
-            </span>
-          </div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <MetricCard
+            label="Total Biaya Masa Depan Seluruh Anak"
+            value={formatCompactRupiah(result.totalFutureCostAllChildren)}
+            subtext={`Dengan laju inflasi pendidikan ${formatPercent(educationInflation, 0)}/tahun`}
+          />
+          <MetricCard
+            tone="emerald"
+            label="Total Setoran Bulanan Rutin Dibutuhkan"
+            value={formatRupiah(result.totalMonthlySavingNeeded)}
+            subtext="Untuk mencakup seluruh target jenjang pendidikan"
+          />
         </div>
 
         {/* Child Plan Cards */}
@@ -191,7 +134,7 @@ export default function EducationFundPage() {
                       <select
                         value={p.targetLevel}
                         onChange={(e) => handleUpdatePlan(p.id, 'targetLevel', e.target.value)}
-                        className="w-full rounded-xl border border-gray-300 px-3 py-1.5 text-xs text-gray-900 focus:border-emerald-600"
+                        className={inputClass}
                       >
                         <option value="TK">TK (Taman Kanak-kanak)</option>
                         <option value="SD">SD (Sekolah Dasar)</option>
@@ -209,7 +152,7 @@ export default function EducationFundPage() {
                         max="20"
                         value={p.currentAge}
                         onChange={(e) => handleUpdatePlan(p.id, 'currentAge', parseInt(e.target.value) || 0)}
-                        className="w-full rounded-xl border border-gray-300 px-3 py-1.5 text-xs text-gray-900 focus:border-emerald-600"
+                        className={inputClass}
                       />
                     </div>
 
@@ -221,7 +164,7 @@ export default function EducationFundPage() {
                         max="25"
                         value={p.targetAge}
                         onChange={(e) => handleUpdatePlan(p.id, 'targetAge', parseInt(e.target.value) || 0)}
-                        className="w-full rounded-xl border border-gray-300 px-3 py-1.5 text-xs text-gray-900 focus:border-emerald-600"
+                        className={inputClass}
                       />
                     </div>
 
@@ -232,7 +175,7 @@ export default function EducationFundPage() {
                         step="1000000"
                         value={p.currentSavings}
                         onChange={(e) => handleUpdatePlan(p.id, 'currentSavings', parseFloat(e.target.value) || 0)}
-                        className="w-full rounded-xl border border-gray-300 px-3 py-1.5 text-xs text-gray-900 focus:border-emerald-600"
+                        className={inputClass}
                       />
                     </div>
 
@@ -243,7 +186,7 @@ export default function EducationFundPage() {
                         step="1000000"
                         value={p.costToday}
                         onChange={(e) => handleUpdatePlan(p.id, 'costToday', parseFloat(e.target.value) || 0)}
-                        className="w-full rounded-xl border border-gray-300 px-3 py-1.5 text-xs text-gray-900 focus:border-emerald-600"
+                        className={inputClass}
                       />
                     </div>
                   </div>

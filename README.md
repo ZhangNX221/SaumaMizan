@@ -58,7 +58,7 @@ npm run dev
 
 Buka http://localhost:3000, lalu masuk sebagai `admin` dengan kata sandi `mizan2026`. Database berisi data contoh satu keluarga dibuat otomatis di `frontend/data/saumamizan.db`.
 
-Sebelum mengisi data asli, ganti kata sandi di **Pengaturan → Keamanan** dan kosongkan data contoh di **Pengaturan → Cadangkan Data**.
+Pada saat pertama kali masuk dengan kata sandi bawaan, aplikasi akan meminta Anda mengganti kata sandi terlebih dahulu sebelum membuka data keluarga. Setelah itu, data contoh bisa dikosongkan di **Pengaturan → Cadangkan Data**.
 
 ## Memasang di server
 
@@ -88,7 +88,8 @@ Contoh systemd dan Nginx, cara memperbarui, pemulihan, dan pemecahan masalah ada
 
 - Data keuangan disimpan di server Anda, tidak di layanan pihak ketiga.
 - Kata sandi di-hash dengan scrypt. Token sesi disimpan sebagai hash SHA-256 dan berlaku 14 hari.
-- Percobaan masuk dibatasi 8 kali per 5 menit untuk tiap nama pengguna.
+- Percobaan masuk dibatasi per IP (20 kali per 5 menit) dan per pasangan IP + nama pengguna (8 kali per 5 menit).
+- Sesi kedaluwarsa dibersihkan secara berkala dari database.
 - Hak akses dan isian diperiksa ulang di server. Anggota tidak bisa mengubah data keluarga.
 - Mengganti kata sandi atau menonaktifkan akun mencabut sesi akun itu di semua perangkat.
 - Pemulihan SQL hanya menerima berkas cadangan SaumaMizan, dan semua orang perlu masuk ulang sesudahnya.
@@ -99,7 +100,7 @@ Contoh systemd dan Nginx, cara memperbarui, pemulihan, dan pemecahan masalah ada
 | Perintah | Guna |
 |---|---|
 | `npm run dev` | Mode pengembangan di port 3000 |
-| `npm test` | 23 tes: lapisan data, mesin hitung, dan simpan otomatis |
+| `npm test` | 55 tes: lapisan data & migrasi, hak akses & rate limit API, semua mesin hitung, dan simpan otomatis |
 | `npm run typecheck` | Periksa tipe TypeScript di backend dan frontend |
 | `npm run lint` | Periksa kode frontend dengan ESLint |
 | `npm run build` lalu `npm start` | Mode produksi |
@@ -145,11 +146,8 @@ Dua workspace npm yang berjalan sebagai satu proses. Frontend memanggil backend,
 
 - Hasil hitungan adalah simulasi. Untuk zakat dan pembagian waris yang sebenarnya, periksa lagi dengan ahlinya.
 - Waris belum mencakup saudara, kakek, nenek, cucu, istri lebih dari satu, dan radd.
-- Zakat, pensiun, pendidikan, dan haji dibuka dengan angka contoh, bukan data keluarga Anda.
-- Harga emas diisi manual, target finansial belum bisa diubah dari layar, dan pengingat belum berfungsi.
-- Mesin zakat, pensiun, pendidikan, darurat, haji, dan investasi belum punya tes otomatis.
-- Struktur database belum dimigrasikan otomatis. Cadangkan sebelum memperbarui.
-- Contoh systemd dan Nginx belum diuji di server sungguhan, dan tampilan belum diuji di Safari dan iOS.
+- Harga emas dan laju inflasi diisi manual.
+- Contoh systemd dan Nginx belum diuji di server sungguhan, dan tampilan/cetak belum diuji di Safari dan iOS.
 - Node.js menampilkan `ExperimentalWarning` untuk SQLite. Aplikasi tetap berjalan.
 
 Repositori privat milik Sauma Dev.

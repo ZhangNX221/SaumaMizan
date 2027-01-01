@@ -1,63 +1,50 @@
 # PROGRESS: Status Pengembangan SaumaMizan
 
-Diperbarui 23 Desember 2026. Versi saat ini: **v0.2.2**. Tugas berikutnya ada di [TASK.md](TASK.md).
+Diperbarui 30 Desember 2026. Versi saat ini: **v0.2.2**. Tugas berikutnya ada di [TASK.md](TASK.md).
 
 ## Status
 
-| Pemeriksaan (23 Desember 2026) | Hasil |
+| Pemeriksaan (30 Desember 2026) | Hasil |
 |---|---|
-| `npm test` | 23/23 lulus (11 backend, 12 frontend) |
+| `npm test` | 55/55 lulus (19 backend, 36 frontend) |
 | `npm run typecheck` | Bersih |
 | `npm run lint` | Bersih |
-| `npm run build` | Berhasil |
-| `npm start` dengan database sementara | Halaman publik terbuka, login berhasil, `/api/keluarga` tanpa sesi ditolak 401 |
+| `npm run build` | Berhasil (41/41 route, termasuk `/api/health` dan `/ganti-sandi`) |
+| `npm start` + browser dengan database sementara | `/api/health` 200 (skema v3); wajib ganti sandi admin bawaan di `/ganti-sandi`; pengingat Beranda aktif; CRUD target, ubah arus kas/aset/liabilitas/anggota, catatan zakat, simpan inflasi ke `/laporan`, onboarding langkah 1–5; mode terang & gelap, desktop (1280×800) & ponsel (390×844), peran admin & anggota terverifikasi dengan 0 galat konsol |
 
 ## Fitur selesai
 
-- 12 halaman kalkulator dan pencatatan; 9 di antaranya dapat menyimpan hasil ke riwayat.
-- Skor kesehatan finansial beserta rekomendasi.
-- Login, peran admin dan anggota, manajemen user, serta ganti dan reset sandi.
-- Penyimpanan SQLite, simpan otomatis, dan penjaga versi.
-- Log aktivitas, laporan tersimpan, cetak lewat browser, cadangan SQL dan JSON.
-- Tema terang, gelap, dan sistem; navigasi desktop dan ponsel.
-- Pemisahan workspace `backend` dan `frontend`.
+- 12 halaman kalkulator dan pencatatan; seluruh 10 kalkulator (termasuk Inflasi) dapat menyimpan hasil ke riwayat, dengan nilai awal zakat, pensiun, pendidikan, dan haji terhubung ke data keluarga.
+- Skor kesehatan finansial beserta rekomendasi dan pencatatan pembayaran zakat eksplisit (`zakat_payments`).
+- Tambah, ubah, dan hapus untuk target finansial, anggota keluarga, arus kas, aset, liabilitas, dan catatan pembayaran zakat; panduan awal (onboarding) 5 langkah interaktif.
+- Pengingat aktif di Beranda untuk haul zakat, defisit arus kas, tabungan haji, serta hadits harian sesuai preferensi tiap akun.
+- Login, peran admin dan anggota, wajib ganti sandi bawaan saat admin pertama masuk (`/ganti-sandi`), manajemen user, ganti & reset sandi, pembatas login per IP dan per IP+username, serta pembersihan sesi kedaluwarsa berkala.
+- Penyimpanan SQLite dengan migrasi skema berversi (`schema_migrations` v1–v3), simpan otomatis, penjaga versi 409, pita status navbar penuh di ponsel, dan endpoint `/api/health`.
+- Log aktivitas, laporan tersimpan, cetak lewat browser, cadangan SQL dan JSON bertanggal lokal.
+- Tema terang, gelap, dan sistem; komponen kalkulator bersama (`CalculatorShell`); navigasi desktop dan ponsel.
+- Pemisahan workspace `backend` dan `frontend`, CI GitHub Actions, `Dockerfile` bervolume `/data`, `.nvmrc`, `.env.example`, dan `LICENSE` (MIT).
 
 ## Dalam proses
 
-Tidak ada pekerjaan kode yang tertunda. Bagian yang sudah ada tetapi belum lengkap:
-
-- **Target finansial:** data dan aksi store tersedia, tetapi belum ada UI untuk menambah, mengubah, atau menghapus.
-- **Onboarding:** hanya langkah identitas yang menerima input; empat langkah lain hanya menampilkan data.
-- **Notifikasi:** haul zakat, defisit, dan tabungan haji masih berupa pilihan nonaktif.
-- **Kalkulator inflasi:** hasil belum bisa disimpan walaupun tipe `INFLATION` sudah ada.
+Tidak ada pekerjaan kode yang tertunda.
 
 ## Bug dan isu yang diketahui
 
-| Isu | Dampak | Dasar temuan |
-|---|---|---|
-| Pesan status di navbar dipotong pada 140px di ponsel dan 260px di layar lebih lebar | Pesan panjang, termasuk pesan konflik, tidak terbaca utuh | Pembacaan kode (`Navbar.tsx`) |
-| Nama berkas cadangan yang diunduh dari UI masih memakai tanggal UTC (`pengaturan/data/page.tsx`) | Tanggal mundur sehari antara pukul 00.00 dan 07.00 WIB. Perbaikan sebelumnya hanya mengenai nama dari server | Pembacaan kode |
-| Zakat, pensiun, pendidikan, dan haji berisi nilai awal contoh, bukan data keluarga | Hasil awal bisa disangka milik keluarga | Pembacaan kode |
-| Skor zakat menganggap adanya pos `ZAKAT_INFAQ` sebagai bukti zakat sudah dibayar | Skor bisa terlalu tinggi | Pembacaan kode; ditandai `shortcut` di `healthInput.ts` |
-| Sesi kedaluwarsa tidak pernah dihapus dari database | Tabel `sessions` terus bertambah; sesi lama tetap ditolak | Pembacaan kode |
-| Pembatas login hanya berdasarkan nama pengguna | Orang lain bisa mengunci login sebuah akun selama 5 menit; tidak ada batas per IP | Pembacaan kode |
-| Teks onboarding menyebut "15+ kalkulator" | Tidak sesuai dengan 12 yang tersedia | Pembacaan kode |
-| `docs/Web-DESIGN.md` berisi desain SaumaWedding, dan `docs/04` serta `docs/05` memuat arsitektur yang tidak dibangun | Menyesatkan pengembang dan agent | Pembacaan dokumen |
+Seluruh isu kode dan dokumentasi yang dicatat pada 23 Desember 2026 telah diperbaiki (pesan status navbar penuh, tanggal lokal nama cadangan UI, nilai awal kalkulator dari data keluarga, catatan pembayaran zakat eksplisit, pembersihan sesi kedaluwarsa berkala, batas login per IP, jumlah kalkulator di onboarding, pembersihan dependensi tidak terpakai, serta perbaikan `docs/Web-DESIGN.md`, `docs/04`, `docs/05`, dan `frontend/README.md`).
 
 ## Keterbatasan
 
 - Satu instalasi untuk satu keluarga, dijalankan sebagai satu proses.
-- Belum ada migrasi skema, Docker, CI/CD, atau endpoint *health check*.
-- Enam mesin hitung belum punya tes khusus: zakat, pensiun, pendidikan, darurat, haji, dan investasi. Route API juga belum diuji otomatis.
 - Anggota yang lupa sandi harus meminta reset kepada admin.
-- Belum ada ekspor PDF tersendiri.
+- Belum ada ekspor PDF tersendiri (menggunakan cetak/simpan PDF browser).
 - `node:sqlite` masih ditandai eksperimental di Node 22.
-- Belum diuji di Safari dan iOS.
+- Tampilan dan cetak laporan belum diuji di perangkat Safari dan iOS sungguhan.
 
 ## Perubahan terakhir
 
 | Tanggal | Perubahan |
 |---|---|
+| 30 Des 2026 | Seluruh tugas High, Low, dan 10/11 tugas Medium diselesaikan: migrasi skema SQLite v1–v3 (`schema_migrations`, `must_change_password`, `zakat_payments`); wajib ganti sandi bawaan admin (`/ganti-sandi`); catatan pembayaran zakat eksplisit untuk skor; UI CRUD target finansial; fitur ubah arus kas, aset, liabilitas, dan anggota; input onboarding langkah 2–4 & koreksi jumlah 12 kalkulator; nilai awal zakat/pensiun/pendidikan/haji dari data keluarga; simpan kalkulator inflasi ke riwayat; pengingat aktif haul zakat, defisit, dan tabungan haji di Beranda; pita status navbar penuh; tanggal lokal cadangan UI; pembersihan sesi kedaluwarsa berkala; batas login per IP; `/api/health`; CI GitHub Actions; `Dockerfile` + `.dockerignore`; `.nvmrc`, `engines`, `.env.example`, `LICENSE`; komponen bersama `CalculatorShell`; penghapusan 5 dependensi tak terpakai; perbaikan `docs/` & `frontend/README.md`; total 55 tes lulus (19 backend, 36 frontend) |
 | 23 Des 2026 | Simpan otomatis tidak lagi terpicu saat data dimuat; pesan konflik 409 tetap tampil setelah data dimuat ulang; 2 tes ditambahkan |
 | 23 Des 2026 | Dokumentasi proyek disusun ulang dan `logo.svg` ditambahkan |
 | 22 Des 2026 | `PROGRESS.md` ditambahkan (`52524f8`) |

@@ -8,9 +8,9 @@ import { ROLE_LABEL } from '@/lib/types';
 
 const NOTIFICATIONS = [
   { key: 'dailyHadith', title: 'Mutiara hadits harian', desc: 'Kutipan hadits tentang rezeki di halaman beranda.', isAvailable: true },
-  { key: 'zakatHaul', title: 'Pengingat haul zakat', desc: 'Notifikasi saat harta genap tersimpan satu tahun.', isAvailable: false },
-  { key: 'deficitWarning', title: 'Peringatan defisit', desc: 'Peringatan saat pengeluaran melewati pemasukan.', isAvailable: false },
-  { key: 'hajjReminder', title: 'Pengingat tabungan haji', desc: 'Pengingat setoran bulanan porsi haji dan qurban.', isAvailable: false },
+  { key: 'zakatHaul', title: 'Pengingat haul zakat', desc: 'Pengingat di beranda saat aset wajib zakat mencapai nisab dan belum ada catatan bayar setahun terakhir.', isAvailable: true },
+  { key: 'deficitWarning', title: 'Peringatan defisit', desc: 'Peringatan di beranda saat total pengeluaran bulanan melewati pemasukan.', isAvailable: true },
+  { key: 'hajjReminder', title: 'Pengingat tabungan haji', desc: 'Pengingat progres dan setoran bulanan target haji atau umrah di beranda.', isAvailable: true },
 ] as const;
 
 export default function AkunPage() {

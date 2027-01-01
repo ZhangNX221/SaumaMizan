@@ -17,6 +17,7 @@ const ASSET_CATEGORIES = [
 const LIABILITY_TYPES = ['MURABAHAH', 'MMQ', 'IJARAH', 'QARDH_HASAN', 'LAINNYA'];
 const GOAL_TYPES = ['HOUSE', 'HAJJ', 'UMRAH', 'EDUCATION', 'RETIREMENT', 'EMERGENCY_FUND', 'VEHICLE', 'OTHER'];
 const PRIORITIES = ['HIGH', 'MEDIUM', 'LOW'];
+const ZAKAT_PAYMENT_TYPES = ['MAL', 'PROFESI', 'FITRAH'];
 const CALCULATOR_TYPES = [
   'HEALTH_CHECK', 'ZAKAT', 'RETIREMENT', 'EMERGENCY', 'INVESTMENT',
   'MURABAHAH', 'FARAID', 'EDUCATION', 'INFLATION', 'HAJJ_UMRAH',
@@ -137,6 +138,16 @@ export function parseFamily(input: unknown): FamilyDocument {
       priority: pick(row.priority, PRIORITIES, 'Prioritas') as never,
       monthlyAllocation: money(row.monthlyAllocation, 'Alokasi bulanan'),
     })),
+    zakatPayments: doc.zakatPayments === undefined
+      ? []
+      : listOf(doc.zakatPayments, 'zakatPayments', 200, (row) => ({
+          id: text(row.id, 'id', 64),
+          type: pick(row.type, ZAKAT_PAYMENT_TYPES, 'Jenis zakat') as never,
+          amount: money(row.amount, 'Nominal zakat'),
+          paidAt: text(row.paidAt, 'Tanggal bayar zakat', 32),
+          recipient: optionalText(row.recipient, 'Lembaga atau penerima') ?? undefined,
+          notes: optionalText(row.notes, 'Catatan zakat', 400) ?? undefined,
+        })),
     history: listOf(doc.history, 'history', 500, (row) => {
       const inputData = JSON.stringify(row.inputData ?? {});
       const resultData = JSON.stringify(row.resultData ?? {});
@@ -220,6 +231,14 @@ export function readFamily(db: DatabaseSync = getDb()): { doc: FamilyDocument; v
         priority: g.priority as never,
         monthlyAllocation: g.monthly_allocation as number,
       })),
+      zakatPayments: rows<Raw>('SELECT * FROM zakat_payments ORDER BY pos').map((z) => ({
+        id: z.id as string,
+        type: z.type as never,
+        amount: z.amount as number,
+        paidAt: z.paid_at as string,
+        recipient: (z.recipient as string) || undefined,
+        notes: (z.notes as string) ?? undefined,
+      })),
       history: rows<Raw>('SELECT * FROM calculations ORDER BY pos').map((c) => ({
         id: c.id as string,
         calculatorType: c.calculator_type as never,
@@ -263,6 +282,11 @@ function describeChanges(before: FamilyDocument, after: FamilyDocument): string[
   compare('aset', before.assets, after.assets);
   compare('liabilitas', before.liabilities, after.liabilities);
   compare('target', before.goals, after.goals);
+  compare(
+    'pembayaran zakat',
+    before.zakatPayments.map((z) => ({ ...z, name: `Zakat ${z.type} (${z.paidAt})` })),
+    after.zakatPayments.map((z) => ({ ...z, name: `Zakat ${z.type} (${z.paidAt})` }))
+  );
   compare('rekaman kalkulasi', before.history, after.history);
   return changes;
 }
@@ -283,7 +307,7 @@ export function writeFamily(
     }
     const before = readFamily(db).doc;
 
-    for (const table of ['members', 'cash_flow', 'assets', 'liabilities', 'goals', 'calculations']) {
+    for (const table of ['members', 'cash_flow', 'assets', 'liabilities', 'goals', 'zakat_payments', 'calculations']) {
       db.prepare(`DELETE FROM ${table}`).run();
     }
     db.prepare('UPDATE family SET name = ?, city = ?, province = ?, has_completed_onboarding = ?, version = version + 1 WHERE id = 1')
@@ -303,6 +327,9 @@ export function writeFamily(
 
     const insertGoal = db.prepare('INSERT INTO goals (id, pos, name, type, target_amount, current_amount, target_date, priority, monthly_allocation) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
     doc.goals.forEach((g, i) => insertGoal.run(g.id, i, g.name, g.type, g.targetAmount, g.currentAmount, g.targetDate, g.priority, g.monthlyAllocation));
+
+    const insertZakat = db.prepare('INSERT INTO zakat_payments (id, pos, type, amount, paid_at, recipient, notes) VALUES (?, ?, ?, ?, ?, ?, ?)');
+    doc.zakatPayments.forEach((z, i) => insertZakat.run(z.id, i, z.type, z.amount, z.paidAt, z.recipient ?? '', z.notes ?? null));
 
     const insertCalculation = db.prepare('INSERT INTO calculations (id, pos, calculator_type, title, summary, input_data, result_data, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
     doc.history.forEach((h, i) => insertCalculation.run(h.id, i, h.calculatorType, h.title, h.summary, JSON.stringify(h.inputData), JSON.stringify(h.resultData), h.createdAt));

@@ -7,11 +7,13 @@ import { useFamilyStore } from '@/lib/store/useFamilyStore';
 import { LogoMark } from '@/components/ui/Logo';
 
 const PUBLIC_PATHS = ['/', '/masuk'];
+const PASSWORD_CHANGE_PATH = '/ganti-sandi';
 
 /**
  * Data keluarga ada di server, jadi tidak ada yang bisa digambar sebelum
- * dokumennya tiba. Gerbang ini menahan isi halaman sampai data siap, dan
- * mengantar ke halaman masuk kalau sesinya habis.
+ * dokumennya tiba. Gerbang ini menahan isi halaman sampai data siap,
+ * mengantar ke halaman masuk kalau sesinya habis, dan menahan akses aplikasi
+ * bila admin masih memakai kata sandi bawaan.
  */
 export function FamilyDataGate({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -19,6 +21,7 @@ export function FamilyDataGate({ children }: { children: React.ReactNode }) {
   const status = useFamilyStore((state) => state.status);
   const message = useFamilyStore((state) => state.message);
   const isPublic = PUBLIC_PATHS.includes(pathname);
+  const isPasswordChangePage = pathname === PASSWORD_CHANGE_PATH;
 
   useEffect(() => {
     void loadFamily();
@@ -26,12 +29,30 @@ export function FamilyDataGate({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (status === 'belum-masuk' && !isPublic) router.replace('/masuk');
-  }, [status, isPublic, router]);
+    if (status === 'belum-masuk' && !isPublic) {
+      router.replace('/masuk');
+    } else if (status === 'wajib-ganti-sandi' && !isPublic && !isPasswordChangePage) {
+      router.replace(PASSWORD_CHANGE_PATH);
+    } else if (status === 'siap' && isPasswordChangePage) {
+      router.replace('/dashboard');
+    }
+  }, [status, isPublic, isPasswordChangePage, router]);
 
   if (isPublic) return children;
 
-  if (status === 'memuat' || status === 'belum-masuk') {
+  if (status === 'wajib-ganti-sandi') {
+    if (isPasswordChangePage) return children;
+    return (
+      <div className="flex min-h-screen items-center justify-center p-6">
+        <p className="flex items-center gap-3 text-sm text-gray-500">
+          <LogoMark className="h-10" />
+          Mengarahkan ke penggantian kata sandi...
+        </p>
+      </div>
+    );
+  }
+
+  if (status === 'memuat' || status === 'belum-masuk' || (status === 'siap' && isPasswordChangePage)) {
     return (
       <div className="flex min-h-screen items-center justify-center p-6">
         <p className="flex items-center gap-3 text-sm text-gray-500">

@@ -46,3 +46,11 @@ export function parseFormattedNumber(val: string): number {
   const cleaned = val.replace(/[^0-9]/g, '');
   return cleaned ? parseInt(cleaned, 10) : 0;
 }
+
+/** Format YYYY-MM-DD berdasarkan zona waktu setempat (bukan UTC). */
+export function localDateStamp(date: Date = new Date()): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}

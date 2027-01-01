@@ -1,6 +1,6 @@
 # DESIGN: Sistem Desain SaumaMizan
 
-Diambil dari kode antarmuka v0.2.2. Sumber utama: [globals.css](frontend/src/app/globals.css), [PageShell.tsx](frontend/src/components/ui/PageShell.tsx), dan [Logo.tsx](frontend/src/components/ui/Logo.tsx). `docs/Web-DESIGN.md` memuat desain SaumaWedding, jadi jangan dijadikan acuan.
+Diambil dari kode antarmuka SaumaMizan. Sumber utama: [globals.css](frontend/src/app/globals.css), [PageShell.tsx](frontend/src/components/ui/PageShell.tsx), [CalculatorShell.tsx](frontend/src/components/ui/CalculatorShell.tsx), dan [Logo.tsx](frontend/src/components/ui/Logo.tsx).
 
 ## Karakter
 
@@ -84,10 +84,11 @@ Font: **Plus Jakarta Sans**. Angka memakai `tabular-nums`.
 | `Notice` | Pesan berhasil atau galat dengan `role` yang sesuai |
 | `ReadOnlyNotice` | Pemberitahuan untuk akun anggota |
 | `Modal` | `<dialog>` native, `max-w-sm`, latar gelap dengan blur ringan |
+| `CalculatorShell` | Header kalkulator, `MetricCard`, `CalculatorCard`, `SaveCalculationButton`, dan `DataSourceNotice` bersama untuk 12 kalkulator |
 | `ThemeToggle` | Versi ringkas di navbar dan segmented di pengaturan serta menu ponsel |
 | Grafik Recharts | Garis utama `#1f9774`; teks dan grid mengikuti tema |
 
-Halaman kalkulator masih memakai kelas tombol, input, dan kartu yang ditulis langsung. Gunakan komponen bersama untuk pekerjaan baru.
+Seluruh 12 halaman kalkulator dan pencatatan sudah memakai komponen bersama dari `CalculatorShell.tsx` dan `PageShell.tsx`.
 
 ## Ikonografi dan logo
 

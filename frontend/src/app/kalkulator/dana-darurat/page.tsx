@@ -1,14 +1,9 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import Link from 'next/link';
-import {
-  ShieldCheck,
-  ArrowLeft,
-  AlertCircle,
-  Save,
-} from 'lucide-react';
+import { ShieldCheck, AlertCircle } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
+import { CalculatorHeader, MetricCard, SaveCalculationButton, inputClass } from '@/components/ui/CalculatorShell';
 import { useFamilyStore } from '@/lib/store/useFamilyStore';
 import { calculateEmergencyFund } from '@/lib/engines/emergencyEngine';
 import { formatRupiah, formatCompactRupiah } from '@/lib/utils/formatters';
@@ -49,60 +44,30 @@ export default function EmergencyFundPage() {
     <AppShell>
       <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 space-y-8">
         
-        <div>
-          <Link
-            href="/dashboard"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:underline mb-3"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Kembali ke Dashboard</span>
-          </Link>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl flex items-center gap-2">
-                <ShieldCheck className="h-7 w-7 text-emerald-700" />
-                Kalkulator Dana Darurat Keluarga
-              </h1>
-              <p className="mt-1 text-xs text-gray-500">
-                Hitung batas aman cadangan likuiditas keluarga sebelum memulai investasi berisiko tinggi.
-              </p>
-            </div>
+        <CalculatorHeader
+          icon={<ShieldCheck className="h-7 w-7 text-emerald-700" aria-hidden="true" />}
+          title="Kalkulator Dana Darurat Keluarga"
+          description="Hitung batas aman cadangan likuiditas keluarga sebelum memulai investasi berisiko tinggi."
+          action={<SaveCalculationButton onClick={handleSave} saved={saveSuccess} label="Simpan Target" />}
+        />
 
-            <button
-              onClick={handleSave}
-              className="flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white shadow hover:bg-emerald-800 transition self-start sm:self-auto"
-            >
-              <Save className="h-3.5 w-3.5" />
-              <span>{saveSuccess ? 'Tersimpan!' : 'Simpan Target'}</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Highlight Stats */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-gray-500">Kebutuhan Cadangan Ideal</span>
-            <p className="mt-1 text-3xl font-black text-gray-900">{result.recommendedMonths} Bulan</p>
-            <span className="text-xs text-gray-400 mt-1 block">
-              Berdasarkan status keluarga & tanggungan
-            </span>
-          </div>
-
-          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-gray-500">Nominal Target Ideal</span>
-            <p className="mt-1 text-3xl font-black text-emerald-700">{formatRupiah(result.idealFundNeeded)}</p>
-            <span className="text-xs text-gray-400 mt-1 block">
-              {result.recommendedMonths} x {formatRupiah(monthlyExpense)}/bln
-            </span>
-          </div>
-
-          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-gray-500">Kesiapan Saat Ini</span>
-            <p className="mt-1 text-3xl font-black text-emerald-700">{result.fundedPercentage}%</p>
-            <span className="text-xs text-gray-400 mt-1 block">
-              Status: {result.statusLabel}
-            </span>
-          </div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <MetricCard
+            label="Kebutuhan Cadangan Ideal"
+            value={`${result.recommendedMonths} Bulan`}
+            subtext="Berdasarkan status keluarga & tanggungan"
+          />
+          <MetricCard
+            tone="emerald"
+            label="Nominal Target Ideal"
+            value={formatRupiah(result.idealFundNeeded)}
+            subtext={`${result.recommendedMonths} × ${formatRupiah(monthlyExpense)}/bln`}
+          />
+          <MetricCard
+            label="Kesiapan Saat Ini"
+            value={`${result.fundedPercentage}%`}
+            subtext={`Status: ${result.statusLabel}`}
+          />
         </div>
 
         {/* Input & Form */}
@@ -120,7 +85,7 @@ export default function EmergencyFundPage() {
                   step="500000"
                   value={monthlyExpense}
                   onChange={(e) => setMonthlyExpense(parseFloat(e.target.value) || 0)}
-                  className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
+                  className={inputClass}
                 />
               </div>
 
@@ -204,7 +169,7 @@ export default function EmergencyFundPage() {
                   step="1000000"
                   value={currentFund}
                   onChange={(e) => setCurrentFund(parseFloat(e.target.value) || 0)}
-                  className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
+                  className={inputClass}
                 />
               </div>
             </div>

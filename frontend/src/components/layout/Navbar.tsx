@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Building2, ChevronDown, Coins, LogOut, Settings, ShieldCheck, Wallet } from 'lucide-react';
+import { AlertCircle, Building2, ChevronDown, Coins, LogOut, Settings, ShieldCheck, Wallet, X } from 'lucide-react';
 import { useFamilyStore } from '@/lib/store/useFamilyStore';
 import { logout } from '@/lib/store/sync';
 import { formatRupiah } from '@/lib/utils/formatters';
@@ -11,20 +11,40 @@ import { Logo } from '@/components/ui/Logo';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { ROLE_LABEL } from '@/lib/types';
 
-/** Menandai kapan perubahan sudah sampai ke server, karena penyimpanan berjalan otomatis. */
+/** Menandai kapan perubahan sedang dikirim ke server; pesan galat penuh tampil di pita bawah navbar. */
 function SaveIndicator() {
   const saving = useFamilyStore((state) => state.saving);
-  const message = useFamilyStore((state) => state.message);
-
-  if (message) {
-    return (
-      <span role="alert" className="max-w-[140px] truncate text-xs font-semibold text-rose-700 sm:max-w-[260px]">
-        {message}
-      </span>
-    );
-  }
-  if (saving) return <span className="hidden text-xs text-gray-500 sm:inline">Menyimpan...</span>;
+  if (saving) return <span className="text-xs text-gray-500">Menyimpan...</span>;
   return null;
+}
+
+/** Pita pesan status/galat penuh di bawah navbar agar pesan konflik panjang tetap terbaca utuh di ponsel. */
+function StatusBanner() {
+  const message = useFamilyStore((state) => state.message);
+  const clearMessage = useFamilyStore((state) => state.clearMessage);
+  if (!message) return null;
+
+  return (
+    <div
+      role="alert"
+      className="border-b border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-medium text-rose-800 sm:px-6"
+    >
+      <div className="mx-auto flex max-w-6xl items-start justify-between gap-3">
+        <p className="flex items-start gap-2 leading-relaxed">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" aria-hidden="true" />
+          <span>{message}</span>
+        </p>
+        <button
+          type="button"
+          onClick={clearMessage}
+          aria-label="Tutup pemberitahuan"
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-rose-700 transition-colors hover:bg-rose-100"
+        >
+          <X className="h-3.5 w-3.5" aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  );
 }
 
 export function Navbar() {
@@ -61,7 +81,8 @@ export function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 w-full items-center justify-between border-b border-gray-200 bg-white px-4 sm:px-6">
+    <>
+      <header className="sticky top-0 z-30 flex h-14 w-full items-center justify-between border-b border-gray-200 bg-white px-4 sm:px-6">
       <Link href="/dashboard">
         <Logo />
       </Link>
@@ -158,5 +179,7 @@ export function Navbar() {
         </div>
       </div>
     </header>
+    <StatusBanner />
+    </>
   );
 }

@@ -3,6 +3,9 @@
   "version": "0.2.2",
   "private": true,
   "description": "SaumaMizan — Kalkulator Keuangan Keluarga Islam",
+  "engines": {
+    "node": ">=22.18.0 <23"
+  },
   "scripts": {
     "dev": "npm run dev --workspace=frontend",
     "build": "npm run build --workspace=frontend",

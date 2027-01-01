@@ -1,6 +1,6 @@
 # DEPLOYMENT: Panduan Deployment SaumaMizan
 
-Panduan untuk v0.2.2. Repo **belum memiliki** Dockerfile, Docker Compose, konfigurasi Coolify, atau CI/CD. Jalur yang didukung kode saat ini adalah satu proses Node.js dengan penyimpanan lokal.
+Panduan untuk v0.2.2+. Repo sudah dilengkapi `Dockerfile`, `.dockerignore`, CI GitHub Actions (`.github/workflows/ci.yml`), `.env.example`, `.nvmrc`, dan endpoint *health check* `/api/health`. Jalur utama tetap satu proses Node.js dengan penyimpanan SQLite lokal.
 
 Build dan `npm start` sudah diuji secara lokal pada 23 Desember 2026. Contoh systemd, Nginx, dan cron di bawah adalah templat yang **belum diuji di server**.
 
@@ -22,7 +22,7 @@ Jalankan **satu proses per keluarga**. Pembatas percobaan masuk ada di memori pr
 | `SAUMAMIZAN_ADMIN_PASSWORD` | `<sandi-kuat>` | Hanya berlaku saat database pertama dibuat |
 | `PORT` | `3000` | Opsional |
 
-Jika sandi awal tidak diatur, akun `admin` memakai sandi bawaan yang tercantum di README. Atur variabelnya sebelum proses pertama kali dijalankan, atau segera ganti sandi lewat **Pengaturan → Keamanan**.
+Jika sandi awal tidak diatur, akun `admin` memakai sandi bawaan yang tercantum di README dan **wajib menggantinya** pada layar `/ganti-sandi` saat pertama kali masuk sebelum data keluarga dapat diakses. Atur variabelnya sebelum proses pertama kali dijalankan jika ingin langsung memakai sandi kuat sejak awal.
 
 ## Pemasangan di VPS
 
@@ -98,25 +98,30 @@ Batas 40 MB mengikuti batas pemulihan cadangan SQL di aplikasi.
 
 ### 5. Periksa hasil
 
+- `GET /api/health` membalas `200` dengan `{"status":"ok","database":"ok","schemaVersion":3}`.
 - `/masuk` terbuka lewat HTTPS dan akun admin bisa masuk.
 - `GET /api/saya` tanpa login membalas `{"user":null}`.
 - Perubahan data tetap ada setelah service dimulai ulang.
 
-Belum ada endpoint *health check* khusus.
-
 ## Database dan migrasi
 
-Tidak ada perintah migrasi. Tabel, akun admin, dan data contoh dibuat otomatis saat database pertama kali diakses. Data contoh bisa dikosongkan lewat **Pengaturan → Cadangkan Data**.
+Skema database dikelola lewat migrasi berversi di `backend/src/migrations.ts` dan dicatat di tabel `schema_migrations`. Migrasi yang belum terpasang dijalankan otomatis dalam transaksi saat database pertama kali dibuka, termasuk saat memperbarui dari database versi sebelumnya. Tetap buat cadangan sebelum memperbarui versi.
 
-Skema memakai `CREATE TABLE IF NOT EXISTS`, sehingga perubahan kolom pada versi mendatang **tidak diterapkan otomatis** ke database lama. Baca catatan rilis dan buat cadangan sebelum memperbarui.
+Jika database masih kosong, akun admin dan data contoh dibuat otomatis. Data contoh bisa dikosongkan lewat **Pengaturan → Cadangkan Data**.
 
 ## Docker dan Coolify
 
-Belum didukung langsung oleh repo. Jika dibuat nanti, konfigurasi minimalnya:
+Tersedia `Dockerfile` multi-stage (Node 22 slim, pengguna non-root `node`, `VOLUME ["/data"]`, `SAUMAMIZAN_DB=/data/saumamizan.db`, serta `HEALTHCHECK` ke `/api/health`).
 
-- Node 22, build dari root, dan perintah mulai `npm start`.
-- Volume persisten untuk folder tempat `SAUMAMIZAN_DB` berada. Tanpa volume, data hilang saat container diganti.
-- Satu replika dan HTTPS di proxy.
+```bash
+docker build -t saumamizan .
+docker run -d --name saumamizan -p 3000:3000 \
+  -v saumamizan-data:/data \
+  -e SAUMAMIZAN_ADMIN_PASSWORD="<sandi-kuat>" \
+  saumamizan
+```
+
+Pastikan memasang volume persisten pada `/data`, satu replika saja, dan terminasi HTTPS di reverse proxy/Coolify.
 
 ## Pembaruan
 

@@ -10,13 +10,31 @@ import { randomBytes } from 'node:crypto';
 // agar waktu balasan tidak membocorkan nama pengguna mana yang terdaftar.
 const DUMMY_HASH = hashPassword(randomBytes(32).toString('hex'));
 
+const WINDOW_MS = 5 * 60_000;
+const MAX_PER_IP = 20;
+const MAX_PER_IP_USER = 8;
+
+function clientIp(request: Request): string {
+  const forwarded = request.headers.get('x-forwarded-for');
+  if (forwarded) {
+    const first = forwarded.split(',')[0]?.trim();
+    if (first) return first;
+  }
+  const realIp = request.headers.get('x-real-ip')?.trim();
+  return realIp || 'local';
+}
+
 export async function POST(request: Request) {
   return handle(async () => {
     const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
     const username = typeof body.username === 'string' ? body.username.trim().toLowerCase() : '';
     const password = typeof body.password === 'string' ? body.password : '';
+    const ip = clientIp(request);
 
-    rateLimit(`masuk:${username}`, 8, 5 * 60_000);
+    // Batas per IP mencegah penyemprotan sandi ke banyak akun; pasangan IP+username
+    // mencegah orang dari IP lain mengunci akun anggota keluarga.
+    rateLimit(`masuk:ip:${ip}`, MAX_PER_IP, WINDOW_MS);
+    rateLimit(`masuk:ip-user:${ip}:${username}`, MAX_PER_IP_USER, WINDOW_MS);
 
     const row = getDb().prepare('SELECT * FROM users WHERE username = ?').get(username) as
       | { id: string; password_hash: string; is_active: number; name: string }
@@ -30,7 +48,7 @@ export async function POST(request: Request) {
       throw new HttpError(401, 'MASUK_GAGAL', 'Nama pengguna atau kata sandi salah.');
     }
 
-    clearRateLimit(`masuk:${username}`);
+    clearRateLimit(`masuk:ip-user:${ip}:${username}`);
     await startSession(row!.id);
     logActivity({ id: row!.id, name: row!.name }, 'Masuk ke aplikasi');
 

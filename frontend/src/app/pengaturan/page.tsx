@@ -1,13 +1,14 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Plus, Trash2 } from 'lucide-react';
+import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { Card, Field, Notice, PageShell, ReadOnlyNotice, inputClass, primaryButtonClass, useFlash } from '@/components/ui/PageShell';
 import { Modal } from '@/components/ui/Modal';
 import { canEdit, useFamilyStore } from '@/lib/store/useFamilyStore';
 import { formatRupiah } from '@/lib/utils/formatters';
+import type { FamilyMember } from '@/lib/types';
 
-const RELATIONSHIP_LABEL: Record<string, string> = {
+const RELATIONSHIP_LABEL: Record<FamilyMember['relationship'], string> = {
   HEAD: 'Kepala Keluarga',
   SPOUSE: 'Pasangan',
   CHILD: 'Anak',
@@ -17,8 +18,19 @@ const RELATIONSHIP_LABEL: Record<string, string> = {
 const ZAKAT_FITRAH_PER_PERSON = 45_000;
 
 export default function ProfilKeluargaPage() {
-  const { familyName, city, province, members, settings, user, updateFamilyProfile, addMember, removeMember, getZakatableAssetsTotal } =
-    useFamilyStore();
+  const {
+    familyName,
+    city,
+    province,
+    members,
+    settings,
+    user,
+    updateFamilyProfile,
+    addMember,
+    updateMember,
+    removeMember,
+    getZakatableAssetsTotal,
+  } = useFamilyStore();
   const editable = canEdit(user);
   const { message, flash } = useFlash();
 
@@ -26,9 +38,11 @@ export default function ProfilKeluargaPage() {
   const [town, setTown] = useState(city);
   const [region, setRegion] = useState(province);
 
-  const [isAdding, setIsAdding] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editingMemberId, setEditingMemberId] = useState<string | null>(null);
   const [memberName, setMemberName] = useState('');
-  const [memberRelationship, setMemberRelationship] = useState<'HEAD' | 'SPOUSE' | 'CHILD' | 'DEPENDENT'>('CHILD');
+  const [memberRelationship, setMemberRelationship] = useState<FamilyMember['relationship']>('CHILD');
+  const [memberBirthDate, setMemberBirthDate] = useState('');
   const [memberJob, setMemberJob] = useState('');
   const [memberIncome, setMemberIncome] = useState('');
 
@@ -41,19 +55,46 @@ export default function ProfilKeluargaPage() {
     flash('Identitas keluarga tersimpan.');
   };
 
-  const handleAddMember = (event: React.FormEvent) => {
-    event.preventDefault();
-    if (!memberName.trim()) return;
-    addMember({
-      name: memberName.trim(),
-      relationship: memberRelationship,
-      occupation: memberJob.trim() || undefined,
-      monthlyIncome: Number(memberIncome) || 0,
-    });
+  const openAddMember = () => {
+    setEditingMemberId(null);
     setMemberName('');
+    setMemberRelationship('CHILD');
+    setMemberBirthDate('');
     setMemberJob('');
     setMemberIncome('');
-    setIsAdding(false);
+    setIsModalOpen(true);
+  };
+
+  const openEditMember = (member: FamilyMember) => {
+    setEditingMemberId(member.id);
+    setMemberName(member.name);
+    setMemberRelationship(member.relationship);
+    setMemberBirthDate(member.birthDate ?? '');
+    setMemberJob(member.occupation ?? '');
+    setMemberIncome(String(member.monthlyIncome || 0));
+    setIsModalOpen(true);
+  };
+
+  const handleSaveMember = (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!memberName.trim()) return;
+    const payload: Omit<FamilyMember, 'id'> = {
+      name: memberName.trim(),
+      relationship: memberRelationship,
+      birthDate: memberBirthDate || undefined,
+      occupation: memberJob.trim() || undefined,
+      monthlyIncome: Math.max(0, Number(memberIncome) || 0),
+    };
+
+    if (editingMemberId) {
+      updateMember(editingMemberId, payload);
+      flash('Data anggota keluarga diperbarui.');
+    } else {
+      addMember(payload);
+      flash('Anggota keluarga ditambahkan.');
+    }
+    setIsModalOpen(false);
+    setEditingMemberId(null);
   };
 
   return (
@@ -99,12 +140,23 @@ export default function ProfilKeluargaPage() {
                   <p className="text-xs text-gray-500">
                     {RELATIONSHIP_LABEL[member.relationship]}
                     {member.occupation ? ` · ${member.occupation}` : ''}
+                    {member.birthDate ? ` · lahir ${member.birthDate}` : ''}
                   </p>
                 </div>
-                <div className="flex shrink-0 items-center gap-3">
-                  <span className="text-[13px] font-semibold text-gray-900">
+                <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+                  <span className="mr-1 text-[13px] font-semibold text-gray-900">
                     {member.monthlyIncome > 0 ? `${formatRupiah(member.monthlyIncome)}/bln` : 'Tanpa penghasilan'}
                   </span>
+                  {editable && (
+                    <button
+                      type="button"
+                      onClick={() => openEditMember(member)}
+                      aria-label={`Ubah ${member.name}`}
+                      className="flex h-9 w-9 items-center justify-center rounded-lg text-gray-400 transition-colors hover:bg-gray-100 hover:text-emerald-700"
+                    >
+                      <Pencil className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  )}
                   {editable && members.length > 1 && (
                     <button
                       type="button"
@@ -124,7 +176,7 @@ export default function ProfilKeluargaPage() {
         {editable && (
           <button
             type="button"
-            onClick={() => setIsAdding(true)}
+            onClick={openAddMember}
             className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-gray-300 px-4 py-2 text-[13px] font-semibold text-gray-700 transition-colors hover:bg-gray-50"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
@@ -156,27 +208,32 @@ export default function ProfilKeluargaPage() {
       </Card>
 
       <Modal
-        isOpen={isAdding}
-        onClose={() => setIsAdding(false)}
-        title="Tambah Anggota Keluarga"
-        description="Data ini memperbarui hitungan zakat fitrah dan proyeksi biaya hidup."
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        title={editingMemberId ? 'Ubah Anggota Keluarga' : 'Tambah Anggota Keluarga'}
+        description="Data ini memperbarui hitungan zakat fitrah, usia pensiun, dan pendidikan anak."
       >
-        <form onSubmit={handleAddMember} className="space-y-4">
+        <form onSubmit={handleSaveMember} className="space-y-4">
           <Field label="Nama lengkap">
             <input className={inputClass} required value={memberName} onChange={(e) => setMemberName(e.target.value)} placeholder="Contoh: Maryam" />
           </Field>
-          <Field label="Hubungan keluarga">
-            <select
-              className={inputClass}
-              value={memberRelationship}
-              onChange={(e) => setMemberRelationship(e.target.value as typeof memberRelationship)}
-            >
-              <option value="HEAD">Kepala keluarga</option>
-              <option value="SPOUSE">Pasangan</option>
-              <option value="CHILD">Anak kandung</option>
-              <option value="DEPENDENT">Orang tua atau tanggungan lain</option>
-            </select>
-          </Field>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <Field label="Hubungan keluarga">
+              <select
+                className={inputClass}
+                value={memberRelationship}
+                onChange={(e) => setMemberRelationship(e.target.value as FamilyMember['relationship'])}
+              >
+                <option value="HEAD">Kepala keluarga</option>
+                <option value="SPOUSE">Pasangan</option>
+                <option value="CHILD">Anak kandung</option>
+                <option value="DEPENDENT">Orang tua atau tanggungan lain</option>
+              </select>
+            </Field>
+            <Field label="Tanggal lahir (opsional)">
+              <input className={inputClass} type="date" value={memberBirthDate} onChange={(e) => setMemberBirthDate(e.target.value)} />
+            </Field>
+          </div>
           <Field label="Pekerjaan atau aktivitas">
             <input className={inputClass} value={memberJob} onChange={(e) => setMemberJob(e.target.value)} placeholder="Contoh: Pelajar" />
           </Field>
@@ -184,10 +241,12 @@ export default function ProfilKeluargaPage() {
             <input className={inputClass} type="number" min="0" value={memberIncome} onChange={(e) => setMemberIncome(e.target.value)} placeholder="0 jika masih tanggungan" />
           </Field>
           <div className="flex justify-end gap-2 border-t border-gray-100 pt-4">
-            <button type="button" onClick={() => setIsAdding(false)} className="rounded-lg px-4 py-2.5 text-[13px] font-medium text-gray-600 hover:bg-gray-100">
+            <button type="button" onClick={() => setIsModalOpen(false)} className="rounded-lg px-4 py-2.5 text-[13px] font-medium text-gray-600 hover:bg-gray-100">
               Batal
             </button>
-            <button type="submit" className={primaryButtonClass}>Simpan anggota</button>
+            <button type="submit" className={primaryButtonClass}>
+              {editingMemberId ? 'Simpan perubahan' : 'Simpan anggota'}
+            </button>
           </div>
         </form>
       </Modal>

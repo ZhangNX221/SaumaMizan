@@ -20,7 +20,8 @@ halaman → useFamilyStore (Zustand) → sync.ts (jeda 500 ms) → PUT /api/kelu
 | Kebutuhan | Tempat |
 |---|---|
 | Model data bersama | `backend/src/types.ts` (`frontend/src/lib/types.ts` hanya meneruskan) |
-| Skema, seed, hash sandi, transaksi | `backend/src/db.ts` |
+| Skema dan migrasi SQLite | `backend/src/migrations.ts` (`schema_migrations`, `runMigrations`) |
+| Koneksi, seed, dan transaksi | `backend/src/db.ts` (hash sandi di `backend/src/password.ts`) |
 | Validasi dan simpan dokumen | `backend/src/family.ts` |
 | Route API | `frontend/src/app/api/**/route.ts` |
 | Cookie sesi | `frontend/src/lib/sesi.ts`, satu-satunya jembatan cookie |
@@ -51,13 +52,13 @@ halaman → useFamilyStore (Zustand) → sync.ts (jeda 500 ms) → PUT /api/kelu
 6. Jangan melonggarkan daftar izin `restoreSql()`, yang hanya menerima `INSERT` dan `DELETE` pada tabel data.
 7. Tabel `sessions` tidak boleh ikut cadangan. Token asli tidak boleh disimpan atau dicatat.
 8. Rumus zakat dan faraid menyangkut hukum agama. Perubahannya perlu dasar yang jelas dan tes.
-9. `docs/` dan `PRD_SaumaMizan.md` berisi rancangan awal (NestJS, PostgreSQL, Redis) yang berbeda dari implementasi. `docs/Web-DESIGN.md` milik produk lain, SaumaWedding. Jika berbeda, **kode yang berlaku**.
+9. `PRD_SaumaMizan.md` dan `docs/01`–`03` memuat rancangan awal; `docs/Web-DESIGN.md`, `docs/04_technical_architecture.md`, dan `docs/05_data_schema.md` telah diselaraskan dengan implementasi. Jika tetap ada perbedaan, **kode yang berlaku**.
 
 ### Menambah field pada dokumen keluarga
 
-Ubah semuanya sekaligus: `types.ts` → skema dan seed di `db.ts` → `parseFamily`, `readFamily`, `writeFamily` di `family.ts` → `sampleData.ts` → `BACKUP_SHAPE` di `useFamilyStore.ts` jika wajib ada di cadangan JSON. Field tingkat atas juga perlu masuk ke `DOCUMENT_KEYS`.
+Ubah semuanya sekaligus: `types.ts` → migrasi baru di `migrations.ts` dan seed di `db.ts` → `parseFamily`, `readFamily`, `writeFamily` di `family.ts` → `sampleData.ts` → `BACKUP_SHAPE` di `useFamilyStore.ts` jika wajib ada di cadangan JSON. Field tingkat atas juga perlu masuk ke `DOCUMENT_KEYS`.
 
-Belum ada sistem migrasi. `CREATE TABLE IF NOT EXISTS` tidak menambah kolom ke tabel lama, jadi perubahan skema perlu langkah `ALTER TABLE` tersendiri.
+Perubahan struktur tabel SQLite wajib ditambahkan sebagai entri baru bernomor urut menaik di `MIGRATIONS` (`backend/src/migrations.ts`), bukan dengan mengubah migrasi lama yang sudah terpasang. Tabel `schema_migrations` tidak masuk `DATA_TABLES` agar tidak tertimpa saat pemulihan cadangan SQL.
 
 ## Alur eksekusi
 

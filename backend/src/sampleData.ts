@@ -1,5 +1,7 @@
 import type { FamilyDocument } from './types';
 
+const SAMPLE_ZAKAT_DATE = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
 // Dipakai dua kali: menyemai database baru, dan sebagai isi tombol "Reset ke data contoh".
 export const SAMPLE_FAMILY: FamilyDocument = {
   familyName: 'Keluarga Ahmad & Fatimah',
@@ -48,6 +50,9 @@ export const SAMPLE_FAMILY: FamilyDocument = {
     { id: 'goal-2', name: 'Dana Pendidikan Kuliah Ibrahim', type: 'EDUCATION', targetAmount: 180_000_000, currentAmount: 40_000_000, targetDate: '2039-06-01', priority: 'HIGH', monthlyAllocation: 1_500_000 },
     { id: 'goal-3', name: 'Dana Pensiun Mandiri Syariah', type: 'RETIREMENT', targetAmount: 3_500_000_000, currentAmount: 175_000_000, targetDate: '2051-05-14', priority: 'MEDIUM', monthlyAllocation: 2_000_000 },
   ],
+  zakatPayments: [
+    { id: 'zkt-1', type: 'MAL', amount: 9_300_000, paidAt: SAMPLE_ZAKAT_DATE, recipient: 'BAZNAS', notes: 'Zakat mal tahunan atas kas, deposito, emas, dan sukuk' },
+  ],
   history: [],
 };
 
@@ -63,5 +68,6 @@ export const EMPTY_FAMILY: FamilyDocument = {
   assets: [],
   liabilities: [],
   goals: [],
+  zakatPayments: [],
   history: [],
 };

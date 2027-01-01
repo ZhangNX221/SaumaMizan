@@ -1,42 +1,18 @@
 # TASK: Daftar Tugas SaumaMizan
 
-Disusun dari kondisi kode v0.2.2 per 23 Desember 2026. Tugas terbuka adalah usulan dari hasil analisis; urutannya bisa disesuaikan. Rincian isu ada di [PROGRESS.md](PROGRESS.md).
+Disusun dari kondisi kode v0.2.2 dan diperbarui per 30 Desember 2026. Rincian perubahan dan verifikasi ada di [PROGRESS.md](PROGRESS.md).
 
 ## High
 
-- [ ] Buat mekanisme migrasi skema SQLite sebelum mengubah struktur tabel.
-- [ ] Tambahkan tes mesin zakat: mal, profesi, fitrah, dan batas nisab.
-- [ ] Tambahkan tes hak akses route API untuk tamu, anggota, dan admin.
-- [ ] Wajibkan penggantian sandi bawaan saat admin pertama kali masuk.
+Tidak ada tugas terbuka pada prioritas ini.
 
 ## Medium
 
-- [ ] Buat UI tambah, ubah, dan hapus target finansial.
-- [ ] Lengkapi input pada langkah 2–4 onboarding.
-- [ ] Isi nilai awal zakat, pensiun, pendidikan, dan haji dari data keluarga, atau beri tanda sebagai contoh.
-- [ ] Catat pembayaran zakat secara eksplisit untuk perhitungan skor.
-- [ ] Tambahkan fitur ubah untuk arus kas, aset, liabilitas, dan anggota; saat ini hanya tambah dan hapus.
-- [ ] Tambahkan tes mesin pensiun, pendidikan, darurat, haji, dan investasi.
-- [ ] Hapus sesi kedaluwarsa secara berkala.
-- [ ] Tambahkan batas percobaan masuk per IP.
-- [ ] Siapkan CI untuk tes, typecheck, lint, dan build.
-- [ ] Siapkan Dockerfile dengan volume data jika Docker atau Coolify akan dipakai.
-- [ ] Uji tampilan dan cetak laporan di Safari dan iOS.
+- [ ] Uji tampilan dan cetak laporan di Safari dan iOS *(membutuhkan perangkat/browser Safari & iOS sungguhan)*.
 
 ## Low
 
-- [ ] Tampilkan pesan status navbar secara utuh, terutama di ponsel.
-- [ ] Pakai tanggal lokal untuk nama berkas cadangan di UI.
-- [ ] Simpan hasil kalkulator inflasi ke riwayat.
-- [ ] Hapus dependensi yang tidak dipakai: `canvas-confetti`, `clsx`, `framer-motion`, `tailwind-merge`.
-- [ ] Ganti teks "15+ kalkulator" di onboarding dengan jumlah sebenarnya.
-- [ ] Kunci versi Node lewat `engines` atau `.nvmrc`, dan tambahkan `.env.example`.
-- [ ] Tambahkan endpoint *health check*.
-- [ ] Seragamkan tombol, input, dan kartu kalkulator dengan komponen bersama.
-- [ ] Arsipkan atau perbaiki `docs/Web-DESIGN.md`, `docs/04_technical_architecture.md`, dan `docs/05_data_schema.md`.
-- [ ] Ganti `frontend/README.md` yang masih berisi templat bawaan Next.js.
-- [ ] Tambahkan berkas `LICENSE`; `package.json` sudah mencantumkan MIT.
-- [ ] Implementasikan notifikasi haul, defisit, dan tabungan haji, atau hapus pilihannya.
+Tidak ada tugas terbuka pada prioritas ini.
 
 ## Selesai
 
@@ -51,3 +27,29 @@ Disusun dari kondisi kode v0.2.2 per 23 Desember 2026. Tugas terbuka adalah usul
 - [x] Cegah simpan otomatis saat data baru dimuat, dengan tes untuk `sync.ts`.
 - [x] Pertahankan pesan konflik 409 setelah data dimuat ulang.
 - [x] Lengkapi dokumentasi proyek dan `logo.svg`.
+- [x] Buat mekanisme migrasi skema SQLite (`schema_migrations`, runner transaksional di `backend/src/migrations.ts`).
+- [x] Tambahkan tes mesin zakat: mal, profesi, fitrah, dan batas nisab.
+- [x] Tambahkan tes hak akses route API untuk tamu, anggota, admin, dan status wajib ganti sandi.
+- [x] Wajibkan penggantian sandi bawaan saat admin pertama kali masuk (`/ganti-sandi` + penjaga server `WAJIB_GANTI_SANDI`).
+- [x] Buat UI tambah, ubah, dan hapus target finansial (`GoalsSection` di Beranda).
+- [x] Lengkapi input pada langkah 2–4 onboarding (`onboarding/page.tsx`).
+- [x] Isi nilai awal zakat, pensiun, pendidikan, dan haji dari data keluarga dengan penanda sumber data (`calculatorDefaults.ts` & `DataSourceNotice`).
+- [x] Catat pembayaran zakat secara eksplisit untuk perhitungan skor (migrasi v3 `zakat_payments`, `ZakatPaymentLog`, `healthInput.ts`).
+- [x] Tambahkan fitur ubah untuk arus kas, aset, liabilitas, dan anggota.
+- [x] Tambahkan tes mesin pensiun, pendidikan, darurat, haji, dan investasi (`engines.test.mjs`).
+- [x] Hapus sesi kedaluwarsa secara berkala (`pruneExpiredSessions` & `maybePruneExpiredSessions`).
+- [x] Tambahkan batas percobaan masuk per IP dan per IP+username (`api/masuk/route.ts`).
+- [x] Siapkan CI untuk tes, typecheck, lint, dan build (`.github/workflows/ci.yml`).
+- [x] Siapkan Dockerfile dengan volume data `/data` dan healthcheck (`Dockerfile` & `.dockerignore`).
+- [x] Tampilkan pesan status navbar secara utuh di desktop dan ponsel (`StatusBanner` di `Navbar.tsx`).
+- [x] Pakai tanggal lokal untuk nama berkas cadangan di UI (`localDateStamp`).
+- [x] Simpan hasil kalkulator inflasi ke riwayat (`INFLATION`).
+- [x] Hapus dependensi yang tidak dipakai (`canvas-confetti`, `clsx`, `framer-motion`, `tailwind-merge`, `@types/canvas-confetti`).
+- [x] Ganti teks "15+ kalkulator" di onboarding dengan jumlah sebenarnya (12).
+- [x] Kunci versi Node lewat `engines` dan `.nvmrc`, serta tambahkan `.env.example`.
+- [x] Tambahkan endpoint *health check* (`/api/health`).
+- [x] Seragamkan tombol, input, dan kartu kalkulator dengan komponen bersama (`CalculatorShell.tsx`).
+- [x] Perbaiki `docs/Web-DESIGN.md`, `docs/04_technical_architecture.md`, dan `docs/05_data_schema.md`.
+- [x] Ganti `frontend/README.md` dari templat bawaan Next.js.
+- [x] Tambahkan berkas `LICENSE` (MIT).
+- [x] Implementasikan notifikasi haul zakat, defisit, dan tabungan haji di Beranda (`alerts.ts` & `pengaturan/akun`).

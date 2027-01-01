@@ -1,6 +1,6 @@
 # CONTEXT: Konteks Teknis SaumaMizan
 
-Kondisi v0.2.2, diperiksa 23 Desember 2026.
+Kondisi v0.2.2+, diperiksa 30 Desember 2026.
 
 ## Tech stack
 
@@ -18,9 +18,9 @@ Kondisi v0.2.2, diperiksa 23 Desember 2026.
 | Lint | ESLint | 9.39.5 |
 | Tes | `node:test` | Bawaan Node |
 
-`canvas-confetti`, `clsx`, `framer-motion`, dan `tailwind-merge` terdaftar sebagai dependensi, tetapi tidak diimpor di kode mana pun.
+Tidak ada dependensi tidak terpakai yang tersisa di `frontend/package.json`.
 
-Versi Node belum dikunci lewat `engines` atau `.nvmrc`. Gunakan Node 22.18 atau lebih baru di jalur 22: `node:sqlite` tersedia tanpa flag sejak 22.13, dan tes memakai *type stripping* yang aktif bawaan sejak 22.18.
+Versi Node dikunci melalui `engines` (`>=22.18.0 <23`) dan `.nvmrc` (`22`): `node:sqlite` tersedia tanpa flag sejak 22.13, dan tes memakai *type stripping* yang aktif bawaan sejak 22.18.
 
 ## Struktur direktori
 
@@ -29,7 +29,9 @@ SaumaMizan/
 ├── package.json              workspaces dan perintah root
 ├── backend/                  @saumamizan/backend
 │   ├── src/
-│   │   ├── db.ts             koneksi, skema, seed, hash sandi, transaksi
+│   │   ├── db.ts             koneksi, seed, transaksi
+│   │   ├── migrations.ts     migrasi skema SQLite (schema_migrations)
+│   │   ├── password.ts       hash/verifikasi scrypt & sandi bawaan
 │   │   ├── types.ts          model data bersama
 │   │   ├── family.ts         validasi, baca, simpan, dan selisih dokumen
 │   │   ├── users.ts          akun dan peran
@@ -40,19 +42,19 @@ SaumaMizan/
 │   │   ├── rateLimit.ts      pembatas percobaan di memori
 │   │   ├── errors.ts         HttpError dan handle()
 │   │   └── sampleData.ts     data contoh dan data kosong
-│   └── test/                 11 tes
+│   └── test/                 19 tes (lapisan data, migrasi, sesi, pembayaran zakat)
 ├── frontend/
 │   ├── data/                 database lokal, tidak masuk Git
-│   ├── test/                 pemuat TypeScript untuk node:test
+│   ├── test/                 pemuat TypeScript & stub next/headers untuk node:test
 │   └── src/
-│       ├── app/              halaman dan route API
-│       ├── components/       layout, UI, dan dokumen laporan
+│       ├── app/              halaman, route API (/api/health, dll.), dan tes hak akses (7 tes)
+│       ├── components/       layout, UI bersama (PageShell, CalculatorShell), target, log zakat
 │       └── lib/
-│           ├── engines/      9 mesin hitung + healthInput
-│           ├── store/        Zustand, sinkronisasi (2 tes), dan tema
-│           ├── utils/        format rupiah, angka, dan tanggal
+│           ├── engines/      9 mesin hitung + healthInput (12 tes: zakat + 5 mesin lain)
+│           ├── store/        Zustand, sinkronisasi (3 tes), dan tema
+│           ├── utils/        format rupiah, angka, tanggal lokal, pengingat, nilai awal kalkulator
 │           ├── sesi.ts       jembatan cookie dan sesi
-│           └── lib.test.mjs  10 tes
+│           └── lib.test.mjs  14 tes
 ├── docs/                     rancangan awal dan gambar
 └── .agents/rules/            aturan alur Git
 ```
@@ -60,7 +62,7 @@ SaumaMizan/
 ## Pola arsitektur
 
 - **Kompilasi backend:** paket backend berisi TypeScript mentah dan dikompilasi Next.js lewat `transpilePackages`.
-- **Gerbang data:** `FamilyDataGate` memuat `/api/saya` dan `/api/keluarga` sebelum menampilkan halaman. Hanya `/` dan `/masuk` yang publik.
+- **Gerbang data:** `FamilyDataGate` memuat `/api/saya` dan `/api/keluarga` sebelum menampilkan halaman. Hanya `/` dan `/masuk` yang publik; akun dengan `mustChangePassword` ditahan di `/ganti-sandi` (dan ditolak 403 `WAJIB_GANTI_SANDI` di route API) sampai sandi bawaan diganti.
 - **Perlindungan akses:** pengalihan halaman terjadi di klien; perlindungan datanya ada di route API dan Server Component. Tidak ada middleware.
 - **Simpan otomatis:** `sync.ts` mengirim seluruh dokumen 500 ms setelah perubahan terakhir. Versi yang tidak cocok dibalas 409, lalu klien memuat ulang data.
 - **Penulisan:** `writeFamily` menghapus dan mengisi ulang baris data dalam satu transaksi `BEGIN IMMEDIATE`.
@@ -70,9 +72,9 @@ SaumaMizan/
 
 ## Database
 
-SQLite memakai mode WAL dan foreign key aktif. Skema 12 tabel dibuat otomatis saat koneksi pertama. Database baru diisi satu akun `admin` dan data contoh.
+SQLite memakai mode WAL dan foreign key aktif. Skema dikelola lewat migrasi berversi di `backend/src/migrations.ts` (tercatat di tabel `schema_migrations`) dan dijalankan otomatis saat koneksi pertama dibuka. Database baru diisi satu akun `admin` (ditandai `must_change_password = 1` jika memakai sandi bawaan) dan data contoh.
 
-Belum ada tabel versi skema atau migrasi. Tabel anak tidak punya `family_id` karena database hanya memuat satu keluarga.
+Tabel anak tidak punya `family_id` karena database hanya memuat satu keluarga. Tabel `schema_migrations` dan `sessions` tidak termasuk dalam cadangan SQL.
 
 ## Integrasi eksternal
 
@@ -87,7 +89,7 @@ Tidak ada API pihak ketiga saat aplikasi berjalan. Harga emas dan inflasi diisi 
 | `NODE_ENV` | Otomatis | Diatur Next.js. Nilai `production` mengaktifkan cookie `secure` |
 | `PORT` | Tidak | Port `next start`, default 3000 |
 
-Belum ada `.env.example`. Jangan menulis nilai rahasia di dokumen atau repo.
+Templat variabel lingkungan tersedia di `.env.example`. Jangan menulis nilai rahasia di dokumen atau repo.
 
 Tema tersimpan di localStorage dengan kunci `saumamizan_tema`. Nama cookie sesi adalah `saumamizan_sesi`.
 

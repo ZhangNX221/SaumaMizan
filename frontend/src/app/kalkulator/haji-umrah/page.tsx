@@ -1,25 +1,23 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import Link from 'next/link';
-import {
-  Plane,
-  ArrowLeft,
-  Save,
-  Clock,
-} from 'lucide-react';
+import { Plane, Clock } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
-import { useFamilyStore } from '@/lib/store/useFamilyStore';
+import { CalculatorCard, CalculatorHeader, DataSourceNotice, MetricCard, SaveCalculationButton, inputClass } from '@/components/ui/CalculatorShell';
+import { toDocument, useFamilyStore } from '@/lib/store/useFamilyStore';
+import { deriveHajjDefaults } from '@/lib/utils/calculatorDefaults';
 import { calculateHajjUmrah } from '@/lib/engines/hajjEngine';
 import { formatRupiah, formatCompactRupiah, formatPercent } from '@/lib/utils/formatters';
 
 export default function HajjUmrahPage() {
-  const { saveCalculation } = useFamilyStore();
+  const store = useFamilyStore();
+  const { saveCalculation } = store;
+  const defaults = deriveHajjDefaults(toDocument(store));
 
-  const [type, setType] = useState<'HAJJ_REGULAR' | 'HAJJ_PLUS' | 'UMRAH'>('HAJJ_REGULAR');
-  const [pilgrimCount, setPilgrimCount] = useState<number>(2);
-  const [targetYears, setTargetYears] = useState<number>(7);
-  const [currentSavings, setCurrentSavings] = useState<number>(35_000_000);
+  const [type, setType] = useState<'HAJJ_REGULAR' | 'HAJJ_PLUS' | 'UMRAH'>(defaults.type);
+  const [pilgrimCount, setPilgrimCount] = useState<number>(defaults.pilgrimCount);
+  const [targetYears, setTargetYears] = useState<number>(defaults.targetYears);
+  const [currentSavings, setCurrentSavings] = useState<number>(defaults.currentSavings);
   const [expectedReturn, setExpectedReturn] = useState<number>(0.065); // 6.5% return tabungan haji syariah
   const [saveSuccess, setSaveSuccess] = useState<boolean>(false);
 
@@ -49,69 +47,45 @@ export default function HajjUmrahPage() {
     <AppShell>
       <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 space-y-8">
         
-        {/* Header */}
-        <div>
-          <Link
-            href="/dashboard"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:underline mb-3"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Kembali ke Dashboard</span>
-          </Link>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl flex items-center gap-2">
-                <Plane className="h-7 w-7 text-emerald-600" />
-                Perencanaan Tabungan Haji & Umrah
-              </h1>
-              <p className="mt-1 text-xs text-gray-500">
-                Hitung target setoran bulanan untuk memenuhi panggilan ke Baitullah bersama keluarga tercinta.
-              </p>
-            </div>
+        <CalculatorHeader
+          icon={<Plane className="h-7 w-7 text-emerald-600" aria-hidden="true" />}
+          title="Perencanaan Tabungan Haji & Umrah"
+          description="Hitung target setoran bulanan untuk memenuhi panggilan ke Baitullah bersama keluarga tercinta."
+          action={<SaveCalculationButton onClick={handleSave} saved={saveSuccess} label="Simpan Target" />}
+        />
 
-            <button
-              onClick={handleSave}
-              className="flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white shadow hover:bg-emerald-800 transition self-start sm:self-auto"
-            >
-              <Save className="h-3.5 w-3.5" />
-              <span>{saveSuccess ? 'Tersimpan!' : 'Simpan Target'}</span>
-            </button>
-          </div>
+        <DataSourceNotice
+          fromFamily={defaults.fromFamily}
+          familyMessage="Program, tabungan saat ini, dan perkiraan waktu diisi otomatis dari target Haji/Umrah keluarga Anda."
+          exampleMessage="Belum ada target Haji atau Umrah tercatat. Nilai awal di bawah adalah angka contoh simulasi."
+        />
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <MetricCard
+            label="Estimasi Biaya Masa Depan"
+            value={formatCompactRupiah(result.futureTotalCost)}
+            subtext={`Untuk ${pilgrimCount} orang jamaah dalam ${targetYears} tahun`}
+          />
+          <MetricCard
+            tone="amber"
+            label="Estimasi Antrean Porsi"
+            value={
+              <span className="inline-flex items-center gap-1.5">
+                <Clock className="h-5 w-5" aria-hidden="true" />
+                <span>{result.estimatedWaitingQueueYears > 0 ? `~${result.estimatedWaitingQueueYears} Tahun` : 'Langsung Berangkat'}</span>
+              </span>
+            }
+            subtext="Setelah pendaftaran setoran awal"
+          />
+          <MetricCard
+            tone="emerald"
+            label="Setoran Bulanan yang Dibutuhkan"
+            value={formatRupiah(result.monthlySavingNeeded)}
+            subtext={`Rutin selama ${targetYears * 12} bulan`}
+          />
         </div>
 
-        {/* 3 Summary Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-gray-500">Estimasi Biaya Masa Depan</span>
-            <p className="mt-1 text-2xl font-black text-gray-900">{formatCompactRupiah(result.futureTotalCost)}</p>
-            <span className="text-xs text-gray-400 mt-1 block">
-              Untuk {pilgrimCount} orang jamaah dalam {targetYears} tahun
-            </span>
-          </div>
-
-          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-gray-500">Estimasi Antrean Porsi</span>
-            <p className="mt-1 text-2xl font-black text-amber-600 flex items-center gap-1.5">
-              <Clock className="h-5 w-5" />
-              <span>{result.estimatedWaitingQueueYears > 0 ? `~${result.estimatedWaitingQueueYears} Tahun` : 'Langsung Berangkat'}</span>
-            </p>
-            <span className="text-xs text-gray-400 mt-1 block">Setelah pendaftaran setoran awal</span>
-          </div>
-
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm">
-            <span className="text-[11px] font-bold text-emerald-800">Setoran Bulanan yang Dibutuhkan</span>
-            <p className="mt-1 text-2xl font-black text-emerald-700">{formatRupiah(result.monthlySavingNeeded)}</p>
-            <span className="text-xs text-emerald-800/80 mt-1 block font-semibold">
-              Rutin selama {targetYears * 12} bulan
-            </span>
-          </div>
-        </div>
-
-        {/* Controls Form */}
-        <div className="rounded-xl border border-gray-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
-          <h3 className="text-sm font-bold text-gray-900 border-b border-gray-100 pb-3">
-            Pilihan Program & Kemampuan Finansial
-          </h3>
+        <CalculatorCard title="Pilihan Program & Kemampuan Finansial" className="space-y-6">
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <button
@@ -163,7 +137,7 @@ export default function HajjUmrahPage() {
                 max="10"
                 value={pilgrimCount}
                 onChange={(e) => setPilgrimCount(parseInt(e.target.value) || 1)}
-                className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
+                className={inputClass}
               />
             </div>
 
@@ -189,7 +163,7 @@ export default function HajjUmrahPage() {
                 step="5000000"
                 value={currentSavings}
                 onChange={(e) => setCurrentSavings(parseFloat(e.target.value) || 0)}
-                className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
+                className={inputClass}
               />
             </div>
 
@@ -209,7 +183,7 @@ export default function HajjUmrahPage() {
               />
             </div>
           </div>
-        </div>
+        </CalculatorCard>
 
       </div>
     </AppShell>

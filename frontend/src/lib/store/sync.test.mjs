@@ -70,3 +70,24 @@ test('konflik versi memuat data terbaru dan tetap menjelaskan bahwa perubahan ti
   assert.equal(server.doc.familyName, 'Dicoba lagi');
   assert.equal(useFamilyStore.getState().message, null);
 });
+
+test('admin yang wajib ganti sandi tidak memuat dokumen keluarga dan tidak memicu simpan otomatis', async () => {
+  let keluargaDipanggil = 0;
+  globalThis.fetch = async (url) => {
+    if (url === '/api/saya') {
+      return Response.json({ user: { ...ADMIN, mustChangePassword: true } });
+    }
+    keluargaDipanggil++;
+    return Response.json({ error: { code: 'WAJIB_GANTI_SANDI', message: 'ganti dulu' } }, { status: 403 });
+  };
+
+  await loadFamily();
+  await tunggu(LEWAT_JEDA);
+
+  const state = useFamilyStore.getState();
+  assert.equal(state.status, 'wajib-ganti-sandi');
+  assert.equal(state.user?.mustChangePassword, true);
+  assert.deepEqual(state.assets, []);
+  assert.equal(keluargaDipanggil, 0);
+  assert.equal(server.puts.length, 0);
+});

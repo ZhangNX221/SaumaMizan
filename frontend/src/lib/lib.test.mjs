@@ -4,6 +4,9 @@ import { calculateFaraid } from './engines/faraidEngine.ts';
 import { calculateHealthScore } from './engines/healthEngine.ts';
 import { calculateMurabahah } from './engines/murabahahEngine.ts';
 import { deriveHealthInput } from './engines/healthInput.ts';
+import { deriveDashboardAlerts } from './utils/alerts.ts';
+import { deriveEducationDefaults, deriveHajjDefaults, derivePensionDefaults, deriveZakatDefaults } from './utils/calculatorDefaults.ts';
+import { localDateStamp } from './utils/formatters.ts';
 import { SAMPLE_FAMILY, EMPTY_FAMILY } from '@saumamizan/backend/sampleData';
 import { useFamilyStore, toDocument } from './store/useFamilyStore.ts';
 
@@ -81,6 +84,93 @@ test('alokasi tabungan yang ditutup defisit tidak dihitung sebagai tabungan', ()
   assert.equal(deriveHealthInput(defisit).monthlySavingsAndInvestments, 0);
 });
 
+test('skor zakat memakai catatan pembayaran zakat eksplisit, bukan sekadar pos pengeluaran ZAKAT_INFAQ', () => {
+  const refDate = new Date('2026-12-30T00:00:00Z');
+  const tanpaCatatan = { ...SAMPLE_FAMILY, zakatPayments: [] };
+  assert.equal(deriveHealthInput(tanpaCatatan, refDate).hasPaidZakat, false);
+  assert.equal(calculateHealthScore(deriveHealthInput(tanpaCatatan, refDate)).zakatScore, 0);
+
+  const hanyaFitrah = {
+    ...SAMPLE_FAMILY,
+    zakatPayments: [{ id: 'z1', type: 'FITRAH', amount: 180_000, paidAt: '2026-04-01' }],
+  };
+  assert.equal(deriveHealthInput(hanyaFitrah, refDate).hasPaidZakat, false);
+
+  const sudahLewatHaul = {
+    ...SAMPLE_FAMILY,
+    zakatPayments: [{ id: 'z2', type: 'MAL', amount: 9_000_000, paidAt: '2025-01-01' }],
+  };
+  assert.equal(deriveHealthInput(sudahLewatHaul, refDate).hasPaidZakat, false);
+
+  const sudahBayar = {
+    ...SAMPLE_FAMILY,
+    zakatPayments: [{ id: 'z3', type: 'MAL', amount: 9_300_000, paidAt: '2026-06-15' }],
+  };
+  assert.equal(deriveHealthInput(sudahBayar, refDate).hasPaidZakat, true);
+  assert.equal(calculateHealthScore(deriveHealthInput(sudahBayar, refDate)).zakatScore, 100);
+});
+
+test('pengingat beranda menampilkan defisit, haul zakat, dan tabungan haji sesuai preferensi akun', () => {
+  const refDate = new Date('2026-12-30T00:00:00Z');
+  const doc = {
+    ...SAMPLE_FAMILY,
+    incomes: [{ ...SAMPLE_FAMILY.incomes[0], amount: 5_000_000 }],
+    zakatPayments: [],
+  };
+
+  const semuaAktif = deriveDashboardAlerts(
+    doc,
+    { zakatHaul: true, deficitWarning: true, dailyHadith: true, hajjReminder: true },
+    refDate
+  );
+  assert.deepEqual(
+    semuaAktif.map((a) => a.id),
+    ['deficit', 'zakat-haul', 'hajj-reminder']
+  );
+
+  const semuaMati = deriveDashboardAlerts(
+    doc,
+    { zakatHaul: false, deficitWarning: false, dailyHadith: true, hajjReminder: false },
+    refDate
+  );
+  assert.deepEqual(semuaMati, []);
+});
+
+test('localDateStamp menggunakan tanggal lokal YYYY-MM-DD', () => {
+  const d = new Date(2026, 0, 5, 1, 30, 0); // 5 Jan 2026 01:30 waktu lokal
+  assert.equal(localDateStamp(d), '2026-01-05');
+});
+
+test('nilai awal kalkulator zakat, pensiun, pendidikan, dan haji diambil dari data keluarga dan menandai contoh bila kosong', () => {
+  const refDate = new Date('2026-12-30T00:00:00Z');
+
+  const zFamily = deriveZakatDefaults(SAMPLE_FAMILY);
+  assert.equal(zFamily.fromFamily, true);
+  assert.equal(zFamily.cashAndSavings, 45_000_000);
+  assert.equal(zFamily.deposits, 65_000_000);
+  assert.equal(zFamily.fitrahPersons, 4);
+  assert.equal(deriveZakatDefaults(EMPTY_FAMILY).fromFamily, false);
+
+  const pFamily = derivePensionDefaults(SAMPLE_FAMILY, refDate);
+  assert.equal(pFamily.fromFamily, true);
+  assert.equal(pFamily.currentAge, 30);
+  assert.equal(pFamily.currentSavings, 175_000_000);
+  assert.equal(derivePensionDefaults(EMPTY_FAMILY, refDate).fromFamily, false);
+
+  const eFamily = deriveEducationDefaults(SAMPLE_FAMILY, refDate);
+  assert.equal(eFamily.fromFamily, true);
+  assert.equal(eFamily.plans.length, 2);
+  assert.equal(eFamily.plans[0].childName, 'Ibrahim (Anak Pertama)');
+  assert.equal(deriveEducationDefaults(EMPTY_FAMILY, refDate).fromFamily, false);
+
+  const hFamily = deriveHajjDefaults(SAMPLE_FAMILY, refDate);
+  assert.equal(hFamily.fromFamily, true);
+  assert.equal(hFamily.type, 'HAJJ_PLUS');
+  assert.equal(hFamily.currentSavings, 120_000_000);
+  assert.equal(hFamily.pilgrimCount, 2);
+  assert.equal(deriveHajjDefaults(EMPTY_FAMILY, refDate).fromFamily, false);
+});
+
 const ADMIN = { id: 'usr-admin', username: 'admin', name: 'Admin Keluarga', role: 'ADMIN' };
 const ANGGOTA = { id: 'usr-anggota', username: 'fatimah', name: 'Fatimah', role: 'ANGGOTA' };
 
@@ -129,6 +219,25 @@ test('akun anggota tidak bisa mengubah dokumen keluarga, dan diberi tahu alasann
   useFamilyStore.setState({ user: ADMIN });
   useFamilyStore.getState().addAsset({ name: 'Aset admin', category: 'KAS', value: 1_000_000, isZakatable: true });
   assert.equal(useFamilyStore.getState().assets.length, SAMPLE_FAMILY.assets.length + 1);
+
+  // Aksi ubah (member, arus kas, aset, liabilitas, target, pembayaran zakat) bekerja untuk admin.
+  const s = useFamilyStore.getState();
+  s.updateMember(SAMPLE_FAMILY.members[0].id, { ...SAMPLE_FAMILY.members[0], name: 'Ahmad Diubah' });
+  s.updateIncome(SAMPLE_FAMILY.incomes[0].id, { title: 'Gaji Baru', category: 'GAJI', amount: 20_000_000, isRecurring: true });
+  s.updateExpense(SAMPLE_FAMILY.expenses[0].id, { title: 'Makan Baru', category: 'MAKANAN', amount: 4_000_000, isRecurring: true });
+  s.updateAsset(SAMPLE_FAMILY.assets[0].id, { name: 'Tabungan Baru', category: 'TABUNGAN', value: 50_000_000, isZakatable: true });
+  s.updateLiability(SAMPLE_FAMILY.liabilities[0].id, { ...SAMPLE_FAMILY.liabilities[0], remainingAmount: 350_000_000 });
+  s.updateGoal(SAMPLE_FAMILY.goals[0].id, { ...SAMPLE_FAMILY.goals[0], currentAmount: 150_000_000 });
+  s.addZakatPayment({ type: 'MAL', amount: 5_000_000, paidAt: '2026-12-20', recipient: 'LAZ' });
+
+  const after = useFamilyStore.getState();
+  assert.equal(after.members[0].name, 'Ahmad Diubah');
+  assert.equal(after.incomes[0].title, 'Gaji Baru');
+  assert.equal(after.expenses[0].amount, 4_000_000);
+  assert.equal(after.assets[0].value, 50_000_000);
+  assert.equal(after.liabilities[0].remainingAmount, 350_000_000);
+  assert.equal(after.goals[0].currentAmount, 150_000_000);
+  assert.equal(after.zakatPayments.length, SAMPLE_FAMILY.zakatPayments.length + 1);
 });
 
 test('keluar akun mengosongkan data keluarga dari memori browser', () => {

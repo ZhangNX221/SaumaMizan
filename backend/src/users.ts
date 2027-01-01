@@ -3,8 +3,8 @@ import { badRequest, HttpError } from './errors';
 
 export type UserRow = {
   id: string; username: string; name: string; email: string; phone: string;
-  role: UserRole; is_active: number; created_at: string; last_seen_at: string | null;
-  notifications: string;
+  role: UserRole; is_active: number; must_change_password: number;
+  created_at: string; last_seen_at: string | null; notifications: string;
 };
 
 export function toUser(row: UserRow): AppUser {
@@ -16,6 +16,7 @@ export function toUser(row: UserRow): AppUser {
     phone: row.phone,
     role: row.role,
     isActive: row.is_active === 1,
+    mustChangePassword: row.must_change_password === 1,
     createdAt: row.created_at,
     lastSeenAt: row.last_seen_at,
   };
@@ -128,7 +129,10 @@ export function updateUser(
     );
 
   if (input.password !== undefined) {
-    db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(hashPassword(checkPassword(input.password)), id);
+    db.prepare('UPDATE users SET password_hash = ?, must_change_password = 0 WHERE id = ?').run(
+      hashPassword(checkPassword(input.password)),
+      id
+    );
     // Sesi lama dibuang supaya reset sandi benar-benar memutus akses yang sedang berjalan.
     db.prepare('DELETE FROM sessions WHERE user_id = ?').run(id);
     changes.push('kata sandi direset');

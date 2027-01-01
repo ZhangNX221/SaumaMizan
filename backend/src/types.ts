@@ -76,6 +76,15 @@ export interface HealthCheckResult {
   calculatedAt: string;
 }
 
+export interface ZakatPaymentRecord {
+  id: string;
+  type: 'MAL' | 'PROFESI' | 'FITRAH';
+  amount: number;
+  paidAt: string; // YYYY-MM-DD
+  recipient?: string;
+  notes?: string;
+}
+
 export interface CalculationRecord {
   id: string;
   calculatorType: 
@@ -137,6 +146,7 @@ export interface FamilyDocument {
   assets: AssetItem[];
   liabilities: LiabilityItem[];
   goals: FinancialGoal[];
+  zakatPayments: ZakatPaymentRecord[];
   history: CalculationRecord[];
 }
 
@@ -148,6 +158,7 @@ export interface AppUser {
   phone: string;
   role: UserRole;
   isActive: boolean;
+  mustChangePassword: boolean;
   createdAt: string;
   lastSeenAt: string | null;
 }

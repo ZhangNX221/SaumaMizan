@@ -1,5 +1,6 @@
 'use client';
 
+import { EMPTY_FAMILY } from '@saumamizan/backend/sampleData';
 import type { AccountInfo, AppUser, FamilyDocument } from '../types';
 import { canEdit, toDocument, useFamilyStore } from './useFamilyStore';
 
@@ -23,6 +24,23 @@ export async function loadFamily(notice: string | null = null): Promise<void> {
     const me = ((await meResponse.json()) as { user: Me | null }).user;
     if (!me) {
       useFamilyStore.setState({ status: 'belum-masuk', user: null });
+      return;
+    }
+    if (me.mustChangePassword) {
+      useFamilyStore.setState({
+        ...EMPTY_FAMILY,
+        version: 0,
+        user: me,
+        account: {
+          name: me.name,
+          email: me.email,
+          phone: me.phone,
+          role: me.role,
+          notifications: me.notifications,
+        },
+        status: 'wajib-ganti-sandi',
+        message: notice,
+      });
       return;
     }
 

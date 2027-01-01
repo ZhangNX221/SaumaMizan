@@ -15,17 +15,20 @@ import {
   Building2,
   BookOpen,
   Compass,
+  AlertTriangle,
 } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
-import { useFamilyStore } from '@/lib/store/useFamilyStore';
+import { GoalsSection } from '@/components/GoalsSection';
+import { toDocument, useFamilyStore } from '@/lib/store/useFamilyStore';
 import { calculateHealthScore } from '@/lib/engines/healthEngine';
+import { deriveDashboardAlerts } from '@/lib/utils/alerts';
 import { formatRupiah, formatCompactRupiah, formatPercent } from '@/lib/utils/formatters';
 
 export default function DashboardPage() {
+  const store = useFamilyStore();
   const {
     familyName,
     members,
-    goals,
     account,
     hasCompletedOnboarding,
     getTotalMonthlyIncome,
@@ -35,7 +38,7 @@ export default function DashboardPage() {
     getTotalLiabilities,
     getNetWorth,
     getHealthCheckInput,
-  } = useFamilyStore();
+  } = store;
 
   const totalIncome = getTotalMonthlyIncome();
   const totalExpense = getTotalMonthlyExpense();
@@ -44,6 +47,7 @@ export default function DashboardPage() {
   const totalLiabilities = getTotalLiabilities();
   const netWorth = getNetWorth();
   const healthResult = calculateHealthScore(getHealthCheckInput());
+  const alerts = deriveDashboardAlerts(toDocument(store), account.notifications);
 
   const quickCalculators = [
     { title: 'Kalkulator Zakat', href: '/kalkulator/zakat', icon: Coins },
@@ -101,6 +105,44 @@ export default function DashboardPage() {
             </Link>
           </div>
         </div>
+
+        {/* ── Pengingat Aktif (Defisit, Haul Zakat, Tabungan Haji) ── */}
+        {alerts.length > 0 && (
+          <div className="space-y-2.5">
+            {alerts.map((alert) => {
+              const toneStyle =
+                alert.tone === 'danger'
+                  ? 'border-rose-200 bg-rose-50 text-rose-900'
+                  : alert.tone === 'warning'
+                  ? 'border-amber-200 bg-amber-50 text-amber-900'
+                  : 'border-emerald-200 bg-emerald-50/70 text-emerald-900';
+              const Icon =
+                alert.id === 'deficit' ? AlertTriangle : alert.id === 'zakat-haul' ? Coins : Plane;
+
+              return (
+                <div
+                  key={alert.id}
+                  role={alert.tone === 'danger' ? 'alert' : 'status'}
+                  className={`flex flex-col justify-between gap-3 rounded-xl border px-4 py-3.5 sm:flex-row sm:items-center ${toneStyle}`}
+                >
+                  <div className="flex items-start gap-3">
+                    <Icon className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                    <div>
+                      <p className="text-[13px] font-bold">{alert.title}</p>
+                      <p className="mt-0.5 text-xs leading-relaxed opacity-90">{alert.description}</p>
+                    </div>
+                  </div>
+                  <Link
+                    href={alert.href}
+                    className="shrink-0 self-start rounded-lg border border-current/25 bg-white/70 px-3 py-1.5 text-xs font-bold transition-colors hover:bg-white sm:self-auto"
+                  >
+                    {alert.actionLabel}
+                  </Link>
+                </div>
+              );
+            })}
+          </div>
+        )}
 
         {/* ── Panduan Awal Banner Card ── */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-xl border border-emerald-100 bg-emerald-50/40 p-4 sm:p-5 shadow-2xs">
@@ -274,38 +316,7 @@ export default function DashboardPage() {
           </div>
 
           {/* Goals */}
-          <div className="rounded-xl border border-gray-200 bg-white p-6 space-y-5">
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="text-[15px] font-bold text-gray-900">Target Finansial Keluarga</h3>
-                <p className="text-[13px] text-gray-400">Progres pencapaian tujuan</p>
-              </div>
-              <span className="text-[13px] font-semibold text-gray-900">{goals.length} target</span>
-            </div>
-
-            <div className="space-y-4">
-              {goals.map((g) => {
-                const percent = Math.min(100, Math.round((g.currentAmount / (g.targetAmount || 1)) * 100));
-                return (
-                  <div key={g.id} className="space-y-1.5">
-                    <div className="flex justify-between text-[13px]">
-                      <span className="font-medium text-gray-800">{g.name}</span>
-                      <span className="text-gray-500">
-                        <span className="font-semibold text-gray-900">{percent}%</span>
-                        <span className="ml-1.5 text-[12px]">({formatCompactRupiah(g.currentAmount)} / {formatCompactRupiah(g.targetAmount)})</span>
-                      </span>
-                    </div>
-                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-gray-100">
-                      <div
-                        className="bar-fill h-full rounded-full bg-emerald-600"
-                        style={{ width: `${percent}%` }}
-                      />
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+          <GoalsSection />
         </div>
 
         {/* ── Quick Calculators ── */}

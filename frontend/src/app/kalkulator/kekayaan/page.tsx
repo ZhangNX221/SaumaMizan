@@ -1,10 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 import {
   Building2,
-  ArrowLeft,
+  Pencil,
   Plus,
   Trash2,
   PieChart as PieIcon,
@@ -18,10 +17,11 @@ import {
 } from 'recharts';
 import { AppShell } from '@/components/layout/AppShell';
 import { canEdit, useFamilyStore } from '@/lib/store/useFamilyStore';
-import { ReadOnlyNotice } from '@/components/ui/PageShell';
+import { Field, ReadOnlyNotice } from '@/components/ui/PageShell';
+import { CalculatorCard, CalculatorHeader, MetricCard, inputClass, primaryButtonClass } from '@/components/ui/CalculatorShell';
 import { formatRupiah, formatCompactRupiah } from '@/lib/utils/formatters';
 import { Modal } from '@/components/ui/Modal';
-import { AssetItem, LiabilityItem } from '@/lib/types';
+import type { AssetItem, LiabilityItem } from '@/lib/types';
 
 const ASSET_COLORS = ['#1f9774', '#d1ab3f', '#3f6a9c', '#80cfb1', '#96612f', '#8fa9cc', '#5d6c82'];
 
@@ -45,8 +45,10 @@ export default function FamilyWealthPage() {
     assets,
     liabilities,
     addAsset,
+    updateAsset,
     removeAsset,
     addLiability,
+    updateLiability,
     removeLiability,
     getTotalAssets,
     getTotalLiabilities,
@@ -54,23 +56,27 @@ export default function FamilyWealthPage() {
   } = useFamilyStore();
   const bisaUbah = canEdit(user);
 
-  const [showAddAsset, setShowAddAsset] = useState(false);
+  const [showAssetModal, setShowAssetModal] = useState(false);
+  const [editingAssetId, setEditingAssetId] = useState<string | null>(null);
   const [assetName, setAssetName] = useState('');
   const [assetValue, setAssetValue] = useState('');
   const [assetCategory, setAssetCategory] = useState<AssetItem['category']>('TABUNGAN');
   const [isZakatable, setIsZakatable] = useState(true);
+  const [assetNotes, setAssetNotes] = useState('');
 
-  const [showAddLiability, setShowAddLiability] = useState(false);
+  const [showLiabilityModal, setShowLiabilityModal] = useState(false);
+  const [editingLiabilityId, setEditingLiabilityId] = useState<string | null>(null);
   const [liabilityName, setLiabilityName] = useState('');
+  const [liabilityCreditor, setLiabilityCreditor] = useState('');
   const [liabilityRemaining, setLiabilityRemaining] = useState('');
   const [monthlyInstallment, setMonthlyInstallment] = useState('');
+  const [remainingMonths, setRemainingMonths] = useState('');
   const [liabilityType, setLiabilityType] = useState<LiabilityItem['type']>('MURABAHAH');
 
   const totalAssets = getTotalAssets();
   const totalLiabilities = getTotalLiabilities();
   const netWorth = getNetWorth();
 
-  // Pie chart data by category
   const pieData = React.useMemo(() => {
     const categoryTotals: Record<string, number> = {};
     assets.forEach((a) => {
@@ -79,89 +85,99 @@ export default function FamilyWealthPage() {
     return Object.entries(categoryTotals).map(([name, value]) => ({ name, value }));
   }, [assets]);
 
-  const handleAddAsset = (e: React.FormEvent) => {
-    e.preventDefault();
-    const val = parseFloat(assetValue);
-    if (assetName && !isNaN(val) && val > 0) {
-      addAsset({
-        name: assetName,
-        category: assetCategory,
-        value: val,
-        isZakatable,
-      });
-      setAssetName('');
-      setAssetValue('');
-      setShowAddAsset(false);
-    }
+  const openAddAsset = () => {
+    setEditingAssetId(null);
+    setAssetName('');
+    setAssetValue('');
+    setAssetCategory('TABUNGAN');
+    setIsZakatable(true);
+    setAssetNotes('');
+    setShowAssetModal(true);
   };
 
-  const handleAddLiability = (e: React.FormEvent) => {
+  const openEditAsset = (asset: AssetItem) => {
+    setEditingAssetId(asset.id);
+    setAssetName(asset.name);
+    setAssetValue(String(asset.value));
+    setAssetCategory(asset.category);
+    setIsZakatable(asset.isZakatable);
+    setAssetNotes(asset.notes ?? '');
+    setShowAssetModal(true);
+  };
+
+  const handleSaveAsset = (e: React.FormEvent) => {
+    e.preventDefault();
+    const val = parseFloat(assetValue);
+    if (!assetName.trim() || Number.isNaN(val) || val < 0) return;
+    const payload: Omit<AssetItem, 'id'> = {
+      name: assetName.trim(),
+      category: assetCategory,
+      value: val,
+      isZakatable,
+      notes: assetNotes.trim() || undefined,
+    };
+    if (editingAssetId) updateAsset(editingAssetId, payload);
+    else addAsset(payload);
+    setShowAssetModal(false);
+  };
+
+  const openAddLiability = () => {
+    setEditingLiabilityId(null);
+    setLiabilityName('');
+    setLiabilityCreditor('Lembaga Syariah');
+    setLiabilityRemaining('');
+    setMonthlyInstallment('');
+    setRemainingMonths('');
+    setLiabilityType('MURABAHAH');
+    setShowLiabilityModal(true);
+  };
+
+  const openEditLiability = (item: LiabilityItem) => {
+    setEditingLiabilityId(item.id);
+    setLiabilityName(item.name);
+    setLiabilityCreditor(item.creditor);
+    setLiabilityRemaining(String(item.remainingAmount));
+    setMonthlyInstallment(String(item.monthlyInstallment));
+    setRemainingMonths(String(item.remainingMonths));
+    setLiabilityType(item.type);
+    setShowLiabilityModal(true);
+  };
+
+  const handleSaveLiability = (e: React.FormEvent) => {
     e.preventDefault();
     const rem = parseFloat(liabilityRemaining);
     const inst = parseFloat(monthlyInstallment) || 0;
-    if (liabilityName && !isNaN(rem) && rem > 0) {
-      addLiability({
-        name: liabilityName,
-        type: liabilityType,
-        creditor: 'Lembaga Syariah',
-        remainingAmount: rem,
-        monthlyInstallment: inst,
-        remainingMonths: Math.round(rem / (inst || 1)),
-      });
-      setLiabilityName('');
-      setLiabilityRemaining('');
-      setMonthlyInstallment('');
-      setShowAddLiability(false);
-    }
+    const months = parseInt(remainingMonths, 10);
+    if (!liabilityName.trim() || Number.isNaN(rem) || rem < 0) return;
+    const payload: Omit<LiabilityItem, 'id'> = {
+      name: liabilityName.trim(),
+      type: liabilityType,
+      creditor: liabilityCreditor.trim() || 'Lembaga Syariah',
+      remainingAmount: rem,
+      monthlyInstallment: Math.max(0, inst),
+      remainingMonths: Number.isFinite(months) && months >= 0 ? months : Math.round(rem / (inst || 1)),
+    };
+    if (editingLiabilityId) updateLiability(editingLiabilityId, payload);
+    else addLiability(payload);
+    setShowLiabilityModal(false);
   };
 
   return (
     <AppShell>
       <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 space-y-8">
         
-        {/* Header */}
-        <div>
-          <Link
-            href="/dashboard"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:underline mb-3"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Kembali ke Dashboard</span>
-          </Link>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl flex items-center gap-2">
-                <Building2 className="h-7 w-7 text-emerald-700" />
-                Kekayaan Bersih Keluarga (Net Worth)
-              </h1>
-              <p className="mt-1 text-xs text-gray-500">
-                Pencatatan portofolio aset riil & instrumen halal keluarga dikurangi kewajiban hutang syariah.
-              </p>
-            </div>
-          </div>
-        </div>
+        <CalculatorHeader
+          icon={<Building2 className="h-7 w-7 text-emerald-700" aria-hidden="true" />}
+          title="Kekayaan Bersih Keluarga (Net Worth)"
+          description="Pencatatan portofolio aset riil & instrumen halal keluarga dikurangi kewajiban hutang syariah."
+        />
 
         <ReadOnlyNotice canEdit={bisaUbah} />
 
-        {/* 3 Metric Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-gray-500">Total Akumulasi Aset</span>
-            <p className="mt-1 text-2xl font-black text-emerald-900">{formatRupiah(totalAssets)}</p>
-            <span className="text-xs text-gray-400 mt-1 block">{assets.length} Item Aset Tercatat</span>
-          </div>
-
-          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-gray-500">Total Liabilitas (Hutang)</span>
-            <p className="mt-1 text-2xl font-black text-rose-600">{formatRupiah(totalLiabilities)}</p>
-            <span className="text-xs text-gray-400 mt-1 block">{liabilities.length} Komitmen Cicilan</span>
-          </div>
-
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm">
-            <span className="text-[11px] font-bold text-emerald-800">Kekayaan Bersih (Net Worth)</span>
-            <p className="mt-1 text-2xl font-black text-emerald-700">{formatRupiah(netWorth)}</p>
-            <span className="text-xs text-emerald-600 mt-1 block font-medium">Aset Bebas Hutang</span>
-          </div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <MetricCard label="Total Akumulasi Aset" value={formatRupiah(totalAssets)} subtext={`${assets.length} Item Aset Tercatat`} />
+          <MetricCard tone="rose" label="Total Liabilitas (Hutang)" value={formatRupiah(totalLiabilities)} subtext={`${liabilities.length} Komitmen Cicilan`} />
+          <MetricCard tone="emerald" label="Kekayaan Bersih (Net Worth)" value={formatRupiah(netWorth)} subtext="Aset Bebas Hutang" />
         </div>
 
         {/* Pie Distribution & Visuals */}
@@ -292,155 +308,184 @@ export default function FamilyWealthPage() {
           </div>
         </div>
 
-        {/* Two Columns: Asset List & Liability List */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          
-          {/* Assets */}
-          <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm space-y-4">
-            <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-              <h3 className="text-sm font-bold text-gray-900">Daftar Aset</h3>
-              {bisaUbah && (
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          <CalculatorCard
+            title="Daftar Aset"
+            action={
+              bisaUbah && (
                 <button
-                  onClick={() => setShowAddAsset(true)}
-                  className="flex items-center gap-1 rounded-xl bg-emerald-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-800 transition"
+                  type="button"
+                  onClick={openAddAsset}
+                  className="inline-flex items-center gap-1 rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-emerald-800"
                 >
-                  <Plus className="h-3.5 w-3.5" />
+                  <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Tambah Aset</span>
                 </button>
-              )}
-            </div>
-
+              )
+            }
+          >
             <div className="space-y-2.5">
               {assets.map((a) => (
-                <div key={a.id} className="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50/70 p-3 text-xs dark:border-[#222E42] dark:bg-[#0E1420]">
-                  <div>
-                    <p className="font-bold text-gray-900 dark:text-white">{a.name}</p>
-                    <div className="flex gap-2 mt-0.5">
+                <div key={a.id} className="flex items-center justify-between gap-2 rounded-xl border border-gray-100 bg-gray-50/70 p-3 text-xs dark:border-[#222E42] dark:bg-[#0E1420]">
+                  <div className="min-w-0">
+                    <p className="truncate font-bold text-gray-900 dark:text-white">{a.name}</p>
+                    <div className="mt-0.5 flex flex-wrap gap-2">
                       <span className="text-xs text-gray-500 dark:text-slate-400">{CATEGORY_LABELS[a.category] || a.category}</span>
                       {a.isZakatable && (
-                        <span className="text-[11px] font-bold text-emerald-700 bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 px-1.5 py-0.2 rounded">
+                        <span className="rounded bg-emerald-100 px-1.5 py-0.2 text-[11px] font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
                           Wajib Zakat
                         </span>
                       )}
                     </div>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <span className="font-extrabold text-gray-900 dark:text-white">{formatRupiah(a.value)}</span>
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <span className="mr-1 font-bold text-gray-900 dark:text-white">{formatRupiah(a.value)}</span>
                     {bisaUbah && (
-                      <button
-                        onClick={() => removeAsset(a.id)}
-                        className="text-gray-400 hover:text-rose-600 transition"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </button>
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => openEditAsset(a)}
+                          aria-label={`Ubah aset ${a.name}`}
+                          className="flex h-8 w-8 items-center justify-center rounded-lg text-gray-400 transition-colors hover:bg-gray-100 hover:text-emerald-700"
+                        >
+                          <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => removeAsset(a.id)}
+                          aria-label={`Hapus aset ${a.name}`}
+                          className="flex h-8 w-8 items-center justify-center rounded-lg text-gray-400 transition-colors hover:bg-rose-50 hover:text-rose-600"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                      </>
                     )}
                   </div>
                 </div>
               ))}
             </div>
-          </div>
+          </CalculatorCard>
 
-          {/* Liabilities */}
-          <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm space-y-4">
-            <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-              <h3 className="text-sm font-bold text-gray-900">Daftar Liabilitas (Cicilan Syariah)</h3>
-              {bisaUbah && (
+          <CalculatorCard
+            title="Daftar Liabilitas (Cicilan Syariah)"
+            action={
+              bisaUbah && (
                 <button
-                  onClick={() => setShowAddLiability(true)}
-                  className="flex items-center gap-1 rounded-xl bg-slate-800 px-3 py-1.5 text-xs font-bold text-white hover:bg-slate-900 transition"
+                  type="button"
+                  onClick={openAddLiability}
+                  className="inline-flex items-center gap-1 rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-slate-900"
                 >
-                  <Plus className="h-3.5 w-3.5" />
+                  <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Tambah Liabilitas</span>
                 </button>
-              )}
-            </div>
-
+              )
+            }
+          >
             <div className="space-y-2.5">
               {liabilities.length === 0 ? (
-                <p className="text-xs text-gray-500 dark:text-slate-400 italic p-4 text-center">
+                <p className="p-4 text-center text-xs italic text-gray-500 dark:text-slate-400">
                   Alhamdulillah, tidak ada catatan liabilitas atau hutang saat ini.
                 </p>
               ) : (
                 liabilities.map((l) => (
-                  <div key={l.id} className="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50/70 p-3 text-xs dark:border-[#222E42] dark:bg-[#0E1420]">
-                    <div>
-                      <p className="font-bold text-gray-900 dark:text-white">{l.name}</p>
+                  <div key={l.id} className="flex items-center justify-between gap-2 rounded-xl border border-gray-100 bg-gray-50/70 p-3 text-xs dark:border-[#222E42] dark:bg-[#0E1420]">
+                    <div className="min-w-0">
+                      <p className="truncate font-bold text-gray-900 dark:text-white">{l.name}</p>
                       <p className="text-xs text-gray-500 dark:text-slate-400">
-                        {l.type} • Cicilan {formatRupiah(l.monthlyInstallment)}/bln
+                        {l.type} · Cicilan {formatRupiah(l.monthlyInstallment)}/bln
+                        {l.remainingMonths > 0 ? ` · ${l.remainingMonths} bln` : ''}
                       </p>
                     </div>
-                    <div className="flex items-center gap-3">
-                      <span className="font-extrabold text-rose-600 dark:text-rose-400">{formatRupiah(l.remainingAmount)}</span>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <span className="mr-1 font-bold text-rose-600 dark:text-rose-400">{formatRupiah(l.remainingAmount)}</span>
                       {bisaUbah && (
-                        <button
-                          onClick={() => removeLiability(l.id)}
-                          className="text-gray-400 hover:text-rose-600 transition"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                        </button>
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => openEditLiability(l)}
+                            aria-label={`Ubah liabilitas ${l.name}`}
+                            className="flex h-8 w-8 items-center justify-center rounded-lg text-gray-400 transition-colors hover:bg-gray-100 hover:text-emerald-700"
+                          >
+                            <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => removeLiability(l.id)}
+                            aria-label={`Hapus liabilitas ${l.name}`}
+                            className="flex h-8 w-8 items-center justify-center rounded-lg text-gray-400 transition-colors hover:bg-rose-50 hover:text-rose-600"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          </button>
+                        </>
                       )}
                     </div>
                   </div>
                 ))
               )}
             </div>
-          </div>
-
+          </CalculatorCard>
         </div>
 
-        {/* Modal Tambah Aset */}
         <Modal
-          isOpen={showAddAsset}
-          onClose={() => setShowAddAsset(false)}
-          title="Tambah Aset Baru"
+          isOpen={showAssetModal}
+          onClose={() => setShowAssetModal(false)}
+          title={editingAssetId ? 'Ubah Aset' : 'Tambah Aset Baru'}
           description="Catat aset fisik maupun keuangan syariah yang dimiliki keluarga."
         >
-          <form onSubmit={handleAddAsset} className="space-y-4 text-xs font-semibold text-gray-700">
-            <div>
-              <label className="block mb-1">Nama Aset</label>
+          <form onSubmit={handleSaveAsset} className="space-y-4">
+            <Field label="Nama Aset">
               <input
                 type="text"
                 required
                 placeholder="Contoh: Sukuk Negara ST011"
                 value={assetName}
                 onChange={(e) => setAssetName(e.target.value)}
-                className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none"
+                className={inputClass}
               />
-            </div>
-            <div>
-              <label className="block mb-1">Kategori</label>
+            </Field>
+            <Field label="Kategori">
               <select
                 value={assetCategory}
                 onChange={(e) => {
-                    const category = e.target.value as AssetItem['category'];
-                    setAssetCategory(category);
-                    setIsZakatable(category !== 'PROPERTI' && category !== 'KENDARAAN');
-                  }}
-                className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none"
+                  const category = e.target.value as AssetItem['category'];
+                  setAssetCategory(category);
+                  if (!editingAssetId) setIsZakatable(category !== 'PROPERTI' && category !== 'KENDARAAN');
+                }}
+                className={inputClass}
               >
+                <option value="KAS">Kas Tunai</option>
                 <option value="TABUNGAN">Tabungan Rekening Syariah</option>
                 <option value="DEPOSITO_SYARIAH">Deposito Syariah</option>
                 <option value="EMAS">Emas Logam Mulia</option>
                 <option value="SUKUK">Sukuk Negara / Ritel</option>
                 <option value="REKSADANA_SYARIAH">Reksadana Syariah</option>
                 <option value="SAHAM_SYARIAH">Saham Syariah (JII)</option>
+                <option value="PIUTANG">Piutang Lancar</option>
                 <option value="PROPERTI">Properti / Tanah</option>
                 <option value="KENDARAAN">Kendaraan</option>
                 <option value="USAHA">Aset Usaha / Dagang</option>
               </select>
-            </div>
-            <div>
-              <label className="block mb-1">Estimasi Nilai Pasar (Rp)</label>
+            </Field>
+            <Field label="Estimasi Nilai Pasar (Rp)">
               <input
                 type="number"
                 required
-                min="100000"
+                min="0"
                 placeholder="0"
                 value={assetValue}
                 onChange={(e) => setAssetValue(e.target.value)}
-                className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none"
+                className={inputClass}
               />
-            </div>
+            </Field>
+            <Field label="Catatan (opsional)">
+              <input
+                type="text"
+                placeholder="Misal: 50 gram Antam atau rekening BSI"
+                value={assetNotes}
+                onChange={(e) => setAssetNotes(e.target.value)}
+                className={inputClass}
+              />
+            </Field>
             <div className="flex items-center gap-2">
               <input
                 type="checkbox"
@@ -449,99 +494,103 @@ export default function FamilyWealthPage() {
                 onChange={(e) => setIsZakatable(e.target.checked)}
                 className="rounded text-emerald-600"
               />
-              <label htmlFor="isZakat" className="text-gray-600 cursor-pointer">
+              <label htmlFor="isZakat" className="text-xs font-medium text-gray-700">
                 Termasuk obyek Zakat Mal jika mencapai nisab
               </label>
             </div>
-
-            <div className="flex justify-end gap-2 pt-2 border-t border-gray-100">
-              <button
-                type="button"
-                onClick={() => setShowAddAsset(false)}
-                className="rounded-xl px-4 py-2 text-gray-600 hover:bg-gray-100 transition"
-              >
+            <div className="flex justify-end gap-2 border-t border-gray-100 pt-3">
+              <button type="button" onClick={() => setShowAssetModal(false)} className="rounded-lg px-4 py-2 text-[13px] font-medium text-gray-600 hover:bg-gray-100">
                 Batal
               </button>
-              <button
-                type="submit"
-                className="rounded-xl bg-emerald-700 px-4 py-2 font-bold text-white hover:bg-emerald-800 shadow-sm transition"
-              >
-                Simpan Aset
+              <button type="submit" className={primaryButtonClass}>
+                {editingAssetId ? 'Simpan perubahan' : 'Simpan Aset'}
               </button>
             </div>
           </form>
         </Modal>
 
-        {/* Modal Tambah Liabilitas */}
         <Modal
-          isOpen={showAddLiability}
-          onClose={() => setShowAddLiability(false)}
-          title="Tambah Liabilitas Syariah"
+          isOpen={showLiabilityModal}
+          onClose={() => setShowLiabilityModal(false)}
+          title={editingLiabilityId ? 'Ubah Liabilitas Syariah' : 'Tambah Liabilitas Syariah'}
           description="Catat kewajiban pembiayaan syariah atau hutang yang sedang berjalan."
         >
-          <form onSubmit={handleAddLiability} className="space-y-4 text-xs font-semibold text-gray-700">
-            <div>
-              <label className="block mb-1">Nama Pembiayaan</label>
+          <form onSubmit={handleSaveLiability} className="space-y-4">
+            <Field label="Nama Pembiayaan">
               <input
                 type="text"
                 required
                 placeholder="Contoh: KPR Murabahah Rumah"
                 value={liabilityName}
                 onChange={(e) => setLiabilityName(e.target.value)}
-                className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none"
+                className={inputClass}
               />
+            </Field>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <Field label="Akad Pembiayaan">
+                <select
+                  value={liabilityType}
+                  onChange={(e) => setLiabilityType(e.target.value as LiabilityItem['type'])}
+                  className={inputClass}
+                >
+                  <option value="MURABAHAH">Murabahah</option>
+                  <option value="MMQ">Musyarakah Mutanaqisah (MMQ)</option>
+                  <option value="IJARAH">Ijarah (IMBT)</option>
+                  <option value="QARDH_HASAN">Qardh Hasan</option>
+                  <option value="LAINNYA">Lainnya</option>
+                </select>
+              </Field>
+              <Field label="Lembaga / Pemberi">
+                <input
+                  type="text"
+                  placeholder="Contoh: Bank Syariah Indonesia"
+                  value={liabilityCreditor}
+                  onChange={(e) => setLiabilityCreditor(e.target.value)}
+                  className={inputClass}
+                />
+              </Field>
             </div>
-            <div>
-              <label className="block mb-1">Akad Pembiayaan</label>
-              <select
-                value={liabilityType}
-                onChange={(e) => setLiabilityType(e.target.value as LiabilityItem['type'])}
-                className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none"
-              >
-                <option value="MURABAHAH">Murabahah (Jual Beli Margin Tetap)</option>
-                <option value="MMQ">Musyarakah Mutanaqisah (Kepemilikan Berkurang)</option>
-                <option value="IJARAH">Ijarah Muntahiya Bittamlik (Sewa Beli)</option>
-                <option value="QARDH_HASAN">Qardh Hasan (Pinjaman Kebajikan Tanpa Margin)</option>
-              </select>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <Field label="Sisa Pokok Hutang (Rp)">
+                <input
+                  type="number"
+                  required
+                  min="0"
+                  placeholder="0"
+                  value={liabilityRemaining}
+                  onChange={(e) => setLiabilityRemaining(e.target.value)}
+                  className={inputClass}
+                />
+              </Field>
+              <Field label="Cicilan Bulanan (Rp)">
+                <input
+                  type="number"
+                  required
+                  min="0"
+                  placeholder="0"
+                  value={monthlyInstallment}
+                  onChange={(e) => setMonthlyInstallment(e.target.value)}
+                  className={inputClass}
+                />
+              </Field>
             </div>
-            <div>
-              <label className="block mb-1">Sisa Pokok Hutang (Rp)</label>
+            <Field label="Sisa Tenor (bulan, opsional)">
               <input
                 type="number"
-                required
-                min="100000"
-                placeholder="0"
-                value={liabilityRemaining}
-                onChange={(e) => setLiabilityRemaining(e.target.value)}
-                className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none"
+                min="0"
+                max="1200"
+                placeholder="Dihitung otomatis bila kosong"
+                value={remainingMonths}
+                onChange={(e) => setRemainingMonths(e.target.value)}
+                className={inputClass}
               />
-            </div>
-            <div>
-              <label className="block mb-1">Cicilan Bulanan (Rp)</label>
-              <input
-                type="number"
-                required
-                min="100000"
-                placeholder="0"
-                value={monthlyInstallment}
-                onChange={(e) => setMonthlyInstallment(e.target.value)}
-                className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none"
-              />
-            </div>
-
-            <div className="flex justify-end gap-2 pt-2 border-t border-gray-100">
-              <button
-                type="button"
-                onClick={() => setShowAddLiability(false)}
-                className="rounded-xl px-4 py-2 text-gray-600 hover:bg-gray-100 transition"
-              >
+            </Field>
+            <div className="flex justify-end gap-2 border-t border-gray-100 pt-3">
+              <button type="button" onClick={() => setShowLiabilityModal(false)} className="rounded-lg px-4 py-2 text-[13px] font-medium text-gray-600 hover:bg-gray-100">
                 Batal
               </button>
-              <button
-                type="submit"
-                className="rounded-xl bg-slate-800 px-4 py-2 font-bold text-white hover:bg-slate-900 shadow-sm transition"
-              >
-                Simpan Liabilitas
+              <button type="submit" className={primaryButtonClass}>
+                {editingLiabilityId ? 'Simpan perubahan' : 'Simpan Liabilitas'}
               </button>
             </div>
           </form>

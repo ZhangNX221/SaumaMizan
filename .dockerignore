@@ -1,0 +1,12 @@
+.git
+.github
+node_modules
+frontend/.next
+frontend/data
+*.db
+*.db-wal
+*.db-shm
+.DS_Store
+.env
+.env.*
+!.env.example

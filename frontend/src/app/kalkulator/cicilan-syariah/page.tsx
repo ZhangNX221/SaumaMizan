@@ -1,13 +1,9 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import Link from 'next/link';
-import {
-  Scale,
-  ArrowLeft,
-  Save,
-} from 'lucide-react';
+import { Scale } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
+import { CalculatorHeader, MetricCard, SaveCalculationButton, inputClass } from '@/components/ui/CalculatorShell';
 import { useFamilyStore } from '@/lib/store/useFamilyStore';
 import { calculateMurabahah } from '@/lib/engines/murabahahEngine';
 import { formatRupiah, formatCompactRupiah } from '@/lib/utils/formatters';
@@ -46,63 +42,35 @@ export default function ShariaInstallmentPage() {
     <AppShell>
       <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 space-y-8">
         
-        {/* Header */}
-        <div>
-          <Link
-            href="/dashboard"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:underline mb-3"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Kembali ke Dashboard</span>
-          </Link>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl flex items-center gap-2">
-                <Scale className="h-7 w-7 text-emerald-600" />
-                Simulasi Cicilan Syariah (Murabahah)
-              </h1>
-              <p className="mt-1 text-xs text-gray-500">
-                Skema jual beli syariah berkeadilan dengan kepastian angsuran tetap hingga lunas tanpa denda rente.
-              </p>
-            </div>
+        <CalculatorHeader
+          icon={<Scale className="h-7 w-7 text-emerald-600" aria-hidden="true" />}
+          title="Simulasi Cicilan Syariah (Murabahah)"
+          description="Skema jual beli syariah berkeadilan dengan kepastian angsuran tetap hingga lunas tanpa denda rente."
+          action={<SaveCalculationButton onClick={handleSave} saved={saveSuccess} label="Simpan Simulasi" />}
+        />
 
-            <button
-              onClick={handleSave}
-              className="flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white shadow hover:bg-emerald-800 transition self-start sm:self-auto"
-            >
-              <Save className="h-3.5 w-3.5" />
-              <span>{saveSuccess ? 'Tersimpan!' : 'Simpan Simulasi'}</span>
-            </button>
-          </div>
-        </div>
-
-        {/* 4 Result Highlight Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm">
-            <span className="text-[11px] font-bold text-emerald-800">Angsuran Bulanan Tetap</span>
-            <p className="mt-1 text-2xl font-black text-emerald-700">{formatRupiah(result.monthlyInstallment)}</p>
-            <span className="text-xs text-emerald-800/80 mt-1 block font-semibold">
-              Selama {result.totalMonths} Bulan ({tenorYears} Tahun)
-            </span>
-          </div>
-
-          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-gray-500">Uang Muka (DP)</span>
-            <p className="mt-1 text-2xl font-black text-gray-900">{formatRupiah(result.downPaymentAmount)}</p>
-            <span className="text-xs text-gray-400 mt-1 block">{downPaymentPercent}% dari harga objek</span>
-          </div>
-
-          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-gray-500">Pokok Pembiayaan</span>
-            <p className="mt-1 text-2xl font-black text-gray-900">{formatRupiah(result.principalFinancing)}</p>
-            <span className="text-xs text-gray-400 mt-1 block">Dana ditalangi bank syariah</span>
-          </div>
-
-          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-gray-500">Total Harga Jual Akad</span>
-            <p className="mt-1 text-2xl font-black text-emerald-800">{formatRupiah(result.totalSellingPrice)}</p>
-            <span className="text-xs text-gray-400 mt-1 block">Pokok + Margin Transparan</span>
-          </div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <MetricCard
+            tone="emerald"
+            label="Angsuran Bulanan Tetap"
+            value={formatRupiah(result.monthlyInstallment)}
+            subtext={`Selama ${result.totalMonths} Bulan (${tenorYears} Tahun)`}
+          />
+          <MetricCard
+            label="Uang Muka (DP)"
+            value={formatRupiah(result.downPaymentAmount)}
+            subtext={`${downPaymentPercent}% dari harga objek`}
+          />
+          <MetricCard
+            label="Pokok Pembiayaan"
+            value={formatRupiah(result.principalFinancing)}
+            subtext="Dana ditalangi bank syariah"
+          />
+          <MetricCard
+            label="Total Harga Jual Akad"
+            value={formatRupiah(result.totalSellingPrice)}
+            subtext="Pokok + Margin Transparan"
+          />
         </div>
 
         {/* Input Parameters & Fiqh Box */}
@@ -122,7 +90,7 @@ export default function ShariaInstallmentPage() {
                   step="10000000"
                   value={propertyPrice}
                   onChange={(e) => setPropertyPrice(parseFloat(e.target.value) || 0)}
-                  className="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm text-gray-900 focus:border-emerald-600"
+                  className={inputClass}
                 />
               </div>
 

@@ -34,9 +34,12 @@ export async function currentUser() {
   return userForToken((await cookies()).get(COOKIE_NAME)?.value);
 }
 
-export async function requireUser() {
+export async function requireUser(options?: { allowPasswordChangeRequired?: boolean }) {
   const user = await currentUser();
   if (!user) throw new HttpError(401, 'TIDAK_LOGIN', 'Sesi Anda sudah berakhir. Masuk kembali untuk melanjutkan.');
+  if (user.mustChangePassword && !options?.allowPasswordChangeRequired) {
+    throw new HttpError(403, 'WAJIB_GANTI_SANDI', 'Ganti kata sandi bawaan terlebih dahulu sebelum mengakses aplikasi.');
+  }
   return user;
 }
 

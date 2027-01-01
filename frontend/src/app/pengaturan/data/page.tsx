@@ -6,6 +6,7 @@ import { Card, Notice, PageShell, ReadOnlyNotice, primaryButtonClass, useFlash }
 import { Modal } from '@/components/ui/Modal';
 import { canEdit, toDocument, useFamilyStore } from '@/lib/store/useFamilyStore';
 import { readError } from '@/lib/store/sync';
+import { localDateStamp } from '@/lib/utils/formatters';
 
 const outlineButton =
   'rounded-lg border border-gray-300 px-4 py-2.5 text-[13px] font-semibold text-gray-700 transition-colors hover:bg-gray-50 disabled:opacity-50';
@@ -31,10 +32,8 @@ export default function ManajemenDataPage() {
   const jsonInput = useRef<HTMLInputElement>(null);
   const sqlInput = useRef<HTMLInputElement>(null);
 
-  const stamp = new Date().toISOString().slice(0, 10);
-
   const handleExportJson = () => {
-    download(`saumamizan-${stamp}.json`, JSON.stringify(toDocument(store), null, 2), 'application/json');
+    download(`saumamizan-${localDateStamp()}.json`, JSON.stringify(toDocument(store), null, 2), 'application/json');
   };
 
   const handleImportJson = async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -57,7 +56,7 @@ export default function ManajemenDataPage() {
       setError(await readError(response));
       return;
     }
-    download(`saumamizan-${stamp}.sql`, await response.text(), 'application/sql');
+    download(`saumamizan-${localDateStamp()}.sql`, await response.text(), 'application/sql');
     flash('Cadangan SQL terunduh.');
   };
 

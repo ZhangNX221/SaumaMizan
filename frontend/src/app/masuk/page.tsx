@@ -32,8 +32,9 @@ export default function MasukPage() {
         setError(await readError(response));
         return;
       }
+      const data = (await response.json().catch(() => ({}))) as { user?: { mustChangePassword?: boolean } };
       await loadFamily();
-      router.replace('/dashboard');
+      router.replace(data.user?.mustChangePassword ? '/ganti-sandi' : '/dashboard');
     } catch {
       setError('Tidak bisa menghubungi server.');
     } finally {

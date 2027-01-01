@@ -1,12 +1,7 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import Link from 'next/link';
-import {
-  Hourglass,
-  ArrowLeft,
-  Save,
-} from 'lucide-react';
+import { Hourglass } from 'lucide-react';
 import {
   ResponsiveContainer,
   LineChart,
@@ -17,20 +12,24 @@ import {
   CartesianGrid,
 } from 'recharts';
 import { AppShell } from '@/components/layout/AppShell';
-import { useFamilyStore } from '@/lib/store/useFamilyStore';
+import { CalculatorHeader, DataSourceNotice, MetricCard, SaveCalculationButton } from '@/components/ui/CalculatorShell';
+import { toDocument, useFamilyStore } from '@/lib/store/useFamilyStore';
+import { derivePensionDefaults } from '@/lib/utils/calculatorDefaults';
 import { calculatePension } from '@/lib/engines/pensionEngine';
 import { formatRupiah, formatCompactRupiah, formatPercent } from '@/lib/utils/formatters';
 
 export default function PensionCalculatorPage() {
-  const { settings, saveCalculation } = useFamilyStore();
+  const store = useFamilyStore();
+  const { settings, saveCalculation } = store;
+  const defaults = derivePensionDefaults(toDocument(store));
 
-  // State sliders and inputs
-  const [currentAge, setCurrentAge] = useState<number>(30);
-  const [retirementAge, setRetirementAge] = useState<number>(55);
+  // State sliders and inputs (diisi awal dari data keluarga bila tersedia)
+  const [currentAge, setCurrentAge] = useState<number>(defaults.currentAge);
+  const [retirementAge, setRetirementAge] = useState<number>(defaults.retirementAge);
   const [lifeExpectancy, setLifeExpectancy] = useState<number>(75);
-  const [currentMonthlyExpense, setCurrentMonthlyExpense] = useState<number>(8_000_000);
+  const [currentMonthlyExpense, setCurrentMonthlyExpense] = useState<number>(defaults.currentMonthlyExpense);
   const [replacementRatio, setReplacementRatio] = useState<number>(0.70);
-  const [currentSavings, setCurrentSavings] = useState<number>(50_000_000);
+  const [currentSavings, setCurrentSavings] = useState<number>(defaults.currentSavings);
   const [inflationRate, setInflationRate] = useState<number>(settings.inflationAssumption);
   const [expectedReturn, setExpectedReturn] = useState<number>(0.08);
   const [saveSuccess, setSaveSuccess] = useState<boolean>(false);
@@ -73,69 +72,42 @@ export default function PensionCalculatorPage() {
     <AppShell>
       <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 space-y-8">
         
-        {/* Header */}
-        <div>
-          <Link
-            href="/dashboard"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:underline mb-3"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Kembali ke Dashboard</span>
-          </Link>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl flex items-center gap-2">
-                <Hourglass className="h-7 w-7 text-emerald-600" />
-                Kalkulator Dana Pensiun Syariah
-              </h1>
-              <p className="mt-1 text-xs text-gray-500">
-                Hitung kebutuhan hari tua bebas riba dengan memperhitungkan faktor inflasi, masa pensiun, dan bagi hasil syariah.
-              </p>
-            </div>
+        <CalculatorHeader
+          icon={<Hourglass className="h-7 w-7 text-emerald-600" aria-hidden="true" />}
+          title="Kalkulator Dana Pensiun Syariah"
+          description="Hitung kebutuhan hari tua bebas riba dengan memperhitungkan faktor inflasi, masa pensiun, dan bagi hasil syariah."
+          action={<SaveCalculationButton onClick={handleSave} saved={saveSuccess} label="Simpan Rencana" />}
+        />
 
-            <button
-              onClick={handleSave}
-              className="flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white shadow hover:bg-emerald-800 transition self-start sm:self-auto"
-            >
-              <Save className="h-3.5 w-3.5" />
-              <span>{saveSuccess ? 'Tersimpan!' : 'Simpan Rencana'}</span>
-            </button>
-          </div>
-        </div>
+        <DataSourceNotice
+          fromFamily={defaults.fromFamily}
+          familyMessage="Usia, pengeluaran bulanan, dan dana awal diisi otomatis dari profil, arus kas, dan target/investasi keluarga Anda."
+          exampleMessage="Data keluarga belum lengkap. Parameter awal di bawah menggunakan angka contoh simulasi."
+        />
 
-        {/* 4 Summary Highlight Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-gray-500">Total Dana Pensiun Dibutuhkan</span>
-            <p className="mt-1 text-2xl font-black text-gray-900">{formatCompactRupiah(result.totalFundNeeded)}</p>
-            <span className="text-xs text-gray-400 mt-1 block">
-              Untuk {result.retirementPeriodYears} tahun masa pensiun
-            </span>
-          </div>
-
-          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-gray-500">Nilai Tabungan Saat Pensiun (FV)</span>
-            <p className="mt-1 text-2xl font-black text-emerald-700">{formatCompactRupiah(result.futureValueCurrentSavings)}</p>
-            <span className="text-xs text-gray-400 mt-1 block">
-              Dari modal awal {formatCompactRupiah(currentSavings)}
-            </span>
-          </div>
-
-          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-            <span className="text-[11px] font-semibold text-gray-500">Kekurangan Dana (Gap)</span>
-            <p className="mt-1 text-2xl font-black text-rose-600">{formatCompactRupiah(result.gapAmount)}</p>
-            <span className="text-xs text-gray-400 mt-1 block">
-              Perlu dikejar dalam {result.yearsToRetirement} tahun
-            </span>
-          </div>
-
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm">
-            <span className="text-[11px] font-bold text-emerald-800">Setoran Bulanan yang Dibutuhkan</span>
-            <p className="mt-1 text-2xl font-black text-emerald-700">{formatRupiah(result.monthlySavingNeeded)}</p>
-            <span className="text-xs text-emerald-800/80 mt-1 block font-medium">
-              Investasi rutin per bulan
-            </span>
-          </div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <MetricCard
+            label="Total Dana Pensiun Dibutuhkan"
+            value={formatCompactRupiah(result.totalFundNeeded)}
+            subtext={`Untuk ${result.retirementPeriodYears} tahun masa pensiun`}
+          />
+          <MetricCard
+            label="Nilai Tabungan Saat Pensiun (FV)"
+            value={formatCompactRupiah(result.futureValueCurrentSavings)}
+            subtext={`Dari modal awal ${formatCompactRupiah(currentSavings)}`}
+          />
+          <MetricCard
+            tone="rose"
+            label="Kekurangan Dana (Gap)"
+            value={formatCompactRupiah(result.gapAmount)}
+            subtext={`Perlu dikejar dalam ${result.yearsToRetirement} tahun`}
+          />
+          <MetricCard
+            tone="emerald"
+            label="Setoran Bulanan yang Dibutuhkan"
+            value={formatRupiah(result.monthlySavingNeeded)}
+            subtext="Investasi rutin per bulan"
+          />
         </div>
 
         {/* Inputs & Controls Grid */}

@@ -4,6 +4,7 @@ process.env.SAUMAMIZAN_ADMIN_PASSWORD = 'kata-sandi-uji';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { getDb, hashPassword, verifyPassword } from '../src/db.ts';
+import { createSession, maybePruneExpiredSessions, PRUNE_INTERVAL_MS, pruneExpiredSessions } from '../src/sessions.ts';
 import { parseFamily, readFamily, writeFamily } from '../src/family.ts';
 import { dumpSql, restoreSql } from '../src/backup.ts';
 import { createUser, deleteUser, listUsers, updateUser } from '../src/users.ts';
@@ -99,6 +100,8 @@ test('pemulihan menolak berkas yang memuat perintah di luar daftar izin', () => 
     'PRAGMA writable_schema = ON;',
     'UPDATE users SET role = \'ADMIN\';',
     'INSERT INTO sessions (token_hash, user_id, created_at, expires_at) VALUES (\'a\', \'usr-admin\', \'x\', \'9999\');',
+    'DELETE FROM "schema_migrations";',
+    'INSERT INTO "schema_migrations" ("version", "name", "applied_at") VALUES (99, \'palsu\', \'2026\');',
   ]) {
     assert.throws(
       () => restoreSql(`${header}BEGIN TRANSACTION;\n${jahat}\nCOMMIT;\n`),
@@ -107,9 +110,27 @@ test('pemulihan menolak berkas yang memuat perintah di luar daftar izin', () => 
     );
   }
 
+  assert.ok(!sql.includes('schema_migrations'), 'schema_migrations tidak boleh ikut diekspor');
   assert.throws(() => restoreSql('DROP TABLE users;'), (error) => error.code === 'BUKAN_CADANGAN');
   // Tabel masih utuh setelah semua percobaan di atas.
   assert.equal(listUsers().length >= 1, true);
+});
+
+test('cadangan SQL lama tanpa kolom must_change_password tetap bisa dipulihkan', () => {
+  const sql = dumpSql();
+  const header = sql.slice(0, sql.indexOf('BEGIN TRANSACTION;'));
+  const adminHash = hashPassword('sandi-cadangan-lama');
+  const legacySql = [
+    header + 'BEGIN TRANSACTION;',
+    'DELETE FROM "users";',
+    `INSERT INTO "users" ("id", "username", "name", "email", "phone", "role", "password_hash", "is_active", "notifications", "created_at", "last_seen_at") VALUES ('usr-admin', 'admin', 'Admin Lama', '', '', 'ADMIN', '${adminHash}', 1, '{}', '2026-12-01T00:00:00.000Z', NULL);`,
+    'COMMIT;',
+  ].join('\n');
+
+  assert.doesNotThrow(() => restoreSql(legacySql));
+  const users = listUsers();
+  assert.equal(users.length, 1);
+  assert.equal(users[0].mustChangePassword, false);
 });
 
 test('cadangan SQL tetap utuh walau data memuat tanda kutip dan baris baru', () => {
@@ -169,4 +190,50 @@ test('reset sandi dan penonaktifan mencabut sesi yang sedang berjalan', () => {
   assert.equal(sessionCount(), 0, 'penonaktifan harus mencabut sesi');
 
   deleteUser(user.id, ADMIN);
+});
+
+test('sesi kedaluwarsa dibersihkan secara berkala tanpa menghapus sesi yang masih aktif', () => {
+  const db = getDb();
+  const aktifToken = createSession('usr-admin');
+  assert.ok(aktifToken);
+
+  const lama = new Date(Date.now() - 60_000).toISOString();
+  db.prepare('INSERT INTO sessions (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)')
+    .run('kedaluwarsa-1', 'usr-admin', lama, lama);
+  db.prepare('INSERT INTO sessions (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)')
+    .run('kedaluwarsa-2', 'usr-admin', lama, lama);
+
+  const dihapus = pruneExpiredSessions();
+  assert.equal(dihapus, 2);
+
+  // Dalam jendela interval, pembersihan berkala tidak berulang terus-menerus.
+  db.prepare('INSERT INTO sessions (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)')
+    .run('kedaluwarsa-3', 'usr-admin', lama, lama);
+  assert.equal(maybePruneExpiredSessions(Date.now()), 0);
+  assert.equal(maybePruneExpiredSessions(Date.now() + PRUNE_INTERVAL_MS + 1000), 1);
+
+  const sisaAktif = db.prepare('SELECT COUNT(*) AS n FROM sessions WHERE user_id = ?').get('usr-admin').n;
+  assert.ok(sisaAktif >= 1, 'sesi aktif harus tetap bertahan');
+});
+
+test('catatan pembayaran zakat tersimpan, tervalidasi, dan tercatat di log aktivitas', () => {
+  const { doc, version } = readFamily();
+  const next = structuredClone(doc);
+  next.zakatPayments.push({
+    id: 'zkt-uji',
+    type: 'PROFESI',
+    amount: 500_000,
+    paidAt: '2026-12-28',
+    recipient: 'Dompet Dhuafa',
+  });
+
+  writeFamily(parseFamily(next), version, ADMIN);
+  const reloaded = readFamily().doc;
+  assert.ok(reloaded.zakatPayments.some((z) => z.id === 'zkt-uji' && z.recipient === 'Dompet Dhuafa'));
+
+  const details = readActivity(20).entries.map((e) => e.detail);
+  assert.ok(details.some((d) => d.includes('Menambah pembayaran zakat: Zakat PROFESI (2026-12-28)')));
+
+  // Jenis zakat tidak valid ditolak 422.
+  rejects({ ...valid(), zakatPayments: [{ id: 'z-1', type: 'ASAL', amount: 100, paidAt: '2026-12-01' }] }, 'jenis zakat tidak dikenal');
 });

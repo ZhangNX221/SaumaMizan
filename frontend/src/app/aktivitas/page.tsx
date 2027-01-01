@@ -1,3 +1,4 @@
+import { redirect } from 'next/navigation';
 import { currentUser } from '@/lib/sesi';
 import { readActivity } from '@saumamizan/backend/activity';
 import { Notice, PageShell } from '@/components/ui/PageShell';
@@ -6,6 +7,7 @@ import { LogAktivitas } from './LogAktivitas';
 
 export default async function LogAktivitasPage() {
   const me = await currentUser();
+  if (me?.mustChangePassword) redirect('/ganti-sandi');
 
   if (me?.role !== 'ADMIN') {
     return (

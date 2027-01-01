@@ -7,7 +7,7 @@ import { rateLimit } from '@saumamizan/backend/rateLimit';
 
 export async function POST(request: Request) {
   return handle(async () => {
-    const user = await requireUser();
+    const user = await requireUser({ allowPasswordChangeRequired: true });
     const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
     rateLimit(`sandi:${user.id}`, 10, 5 * 60_000);
 
@@ -21,7 +21,7 @@ export async function POST(request: Request) {
       throw new HttpError(422, 'SANDI_SAMA', 'Kata sandi baru harus berbeda dari yang sekarang.');
     }
 
-    db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(hashPassword(next), user.id);
+    db.prepare('UPDATE users SET password_hash = ?, must_change_password = 0 WHERE id = ?').run(hashPassword(next), user.id);
     // Semua sesi lama dicabut, lalu perangkat ini diberi sesi baru.
     db.prepare('DELETE FROM sessions WHERE user_id = ?').run(user.id);
     await startSession(user.id);
